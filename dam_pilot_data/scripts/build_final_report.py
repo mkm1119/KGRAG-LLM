@@ -53,6 +53,10 @@ MAKE = {'H3': H3, 'H4': H4, 'H5': H5, 'BODY': BODY, 'SQ': SQ, 'CI': CI, 'DS': DS
 FORM = {'H3': form_h3, 'H4': form_h4, 'H5': form_h5}        # 발주처 양식의 제목 번호로 바꾼다
 
 refs, labels, missing_bib = [], {}, set()
+REF_ORDER = os.path.join(ROOT, 'project_khnp', 'final_report', 'ref_order.json')   # 문헌 번호 고정(인공지능학과 4·5장의 번호와 맞춤)
+if os.path.exists(REF_ORDER) and '--freerefs' not in sys.argv:
+    refs += json.load(open(REF_ORDER, encoding='utf-8'))
+if '--freerefs' in sys.argv: sys.argv.remove('--freerefs')
 counters = {}
 
 
@@ -140,4 +144,5 @@ print('저장', OUT)
 print('  목차 %d줄, 표 목차 %d건, 그림 목차 %d건' % toc_n)
 for s in stats:
     print('  %-8s 본문 %6d자  표 %2d  그림 자리 %2d' % s)
+if os.environ.get('DUMP_REFS'): json.dump(refs, open(os.environ['DUMP_REFS'], 'w', encoding='utf-8'), ensure_ascii=False)
 print('  참고문헌 %d건, 서지 없는 인용 %s, 풀리지 않은 표·그림 참조 %s' % (len(refs), sorted(missing_bib), unres))
