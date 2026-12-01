@@ -533,7 +533,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from final_report_drawings import DRAWN                      # 최종보고서의 직접 그린 그림(도형 목록)을 슬라이드 도형으로 다시 그린다
 from final_report_drawings6 import DRAWN6
 DRAWN = dict(DRAWN); DRAWN.update(DRAWN6)
-DRAWN['s23_pipeline'] = DRAWN6['s23_pipeline_deck']         # 사용자 질의가 질의응답 단계로 들어오도록 그린 판
+DRAWN['s23_pipeline'] = DRAWN6['s23_pipeline_deck']; DRAWN['s23_pipeline_demo'] = DRAWN6['s23_pipeline_demo']         # 사용자 질의가 질의응답 단계로 들어오도록 그린 판
 from pptx.enum.shapes import MSO_CONNECTOR
 LINE_C = '5B6B82'
 
@@ -803,7 +803,7 @@ full(F1, '1-1', N11, '운영지식 구조화: 조사한 사례', [
     '운영지식 구조화의 조사 사례', [
     ['구분', '조사한 사례(출처)', '구축·활용 방식'],
     ['서술형 보고서의 구조화', 'DDKG(Huang 외, 2026), 중력댐 결함 진단 KG(Pei 외, 2026), 홍수 온톨로지 반자동 구축(Li 외, 2025)', 'LLM 추출과 온톨로지 제약, 전문가 검토'],
-    ['정형 자료(DB, 건축 정보 모델)의 통합', 'OntoDSMS(Zhou 외, 2023), DSAS 댐 안전 평가 시스템(Shu 외, 2025)', '대응 규칙으로 온톨로지에 연결'],
+    ['정형 자료의 통합\n(DB, 건축 정보 모델)', 'OntoDSMS(Zhou 외, 2023), DSAS 댐 안전 평가 시스템(Shu 외, 2025)', '대응 규칙으로 온톨로지에 연결'],
     ['기준·규정 문장의 구조화', '수리 시공 안전관리 기준 KG(Chen 외, 2024), 수문 기준 적합성 검토 KG(Ding 외, 2026)', '개체 인식 모델과 규칙으로 추출'],
     ['KG의 운영·예측 활용', 'KG 기반 저수지 최적 운영(Tang 외, 2024), LLM-KG-LSTM(Wang·Xu, 2025)', '최적 운영 모형의 구성, 수위 예측의 입력 구성'],
     ['타 분야 사례와 일반 방법', '옹벽 점검보고서 위험도 정량화(성지연 외, 2025), 국방 지휘통제 데이터 통합(김건영 외, 2025), 민감정보 유출 방지 KG 챗봇(유기동, 2024), GraphRAG(Edge 외, 2025), RailMain-KG(Papadakis 외, 2023), GraphAide(Purohit 외, 2024), Ontology Development 101(Noy·McGuinness, 2001) 등', '온톨로지 설계 절차, KG 구축과 질의응답 연결']], [19.9, 54.1, 26])
@@ -1034,7 +1034,7 @@ mixed('1. 시범 구성', '1.', '공개 자료로 구성한 시범 지식기반�
         ['외부 저장소', '측정값 약 87만 행, 규정 원문'],
         ['대상', '댐 4개, 질문 범주 6개'],
         ['생성 모델', '범용 LLM']], [32, 68],
-    's23_pipeline', '시범 구성에 적용한 파이프라인(생성 모델은 범용 LLM)', lw=0.40, label=C3)
+    's23_pipeline_demo', '시범 구성에 적용한 파이프라인(생성 모델은 범용 LLM)', lw=0.40, label=C3)
 s = page(C3, '1. 시범 구성', '질문 하나의 처리 과정(예)', '1.')
 panel(s, L, PY, W, PH, '질의 해석부터 응답까지의 처리 예', [])
 QX, QY, QW = L + 137160, PY + 594360, W - 274320
@@ -1113,7 +1113,7 @@ tcap(s, L + 100584, ty, W - 201168, '단계별 목표와 주요 내용'); ty += 
 ftbl(s, [['단계', '기간', '목표', '주요 내용'],
          ['1단계 기반기술 확보', '1~3년차(3년)', 'RAG·도메인 특화 LLM 기반 통합시스템', '1~2년차 시스템 개발·구축, 3년차 현장 검증·고도화, 3년차 차기 단계 준비(Agentic AI 확장 Framework와 Feasibility·PoC)'],
          ['2단계 시스템 지능화', '4~5년차(2년)', 'Harness Engineering 기반 제한적 Agentic AI', 'KG Action 메타모델(변수·요구정보 → Action → Agent/Tool), 복합 실행경로·권한·검증, WIOS 연계 및 단계적 Context Engineering'],
-         ['3단계 재귀 학습형 AI', '6~7년차(2년, 조건부)', '검증된 운영기록을 활용한 안전한 자기개선', '1~5년차 성과와 당시 기술 성숙도·실현가능성 평가 후 추진, 오프라인 학습 → 검증 → 승인 → 배포']],
+         ['3단계\n재귀 학습형 AI', '6~7년차\n(2년, 조건부)', '검증된 운영기록을 활용한 안전한 자기개선', '1~5년차 성과와 당시 기술 성숙도·실현가능성 평가 후 추진, 오프라인 학습 → 검증 → 승인 → 배포']],
      [15, 13, 24, 48], L + 100584, ty, W - 201168, PY + PH - 91440 - ty)
 order.append(s)
 full(F4, '4.', '단계별 연구내용과 핵심 성과물', '1단계 기반기술 확보(1~3년차)', [

@@ -123,20 +123,20 @@ def action_wide():                                   # 발표자료용 그림 6.
     return sh, px + 40800, 25600
 
 
-def pipeline_deck():                                 # 발표자료용: 사용자 질의가 질의응답 단계로 바깥에서 들어오도록 그린다
+def pipeline_deck(dx=7600, two=False):                                 # 발표자료용: 사용자 질의가 질의응답 단계로 바깥에서 들어오도록 그린다
     from final_report_drawings import pipeline
-    sh0, W_, H_ = pipeline(); dx = 7600; sh = []
+    sh0, W_, H_ = pipeline(); sh = []
     for s in sh0:
         if s[0] == 'text' and s[5] == ['사용자 질의']: continue
         if s[0] == 'arrow' and s[1] == 7400: continue
         if s[0] == 'arrow': sh.append(('arrow', s[1] + dx, s[2], s[3] + dx, s[4]) + tuple(s[5:]))
         else: sh.append((s[0], s[1] + dx) + tuple(s[2:]))
     q = [s for s in sh if s[0] == 'box' and s[5] and s[5][0] == '④ 질의 해석'][0]; ym = q[2] + q[4] // 2
-    sh += [('text', 0, ym - 1100, 6600, 2200, ['사용자 질의']), ('arrow', 6600, ym, q[1], ym)]
+    sh += [('text', 0, ym - 1500, dx - 1000, 3000, ['사용자', '질의'] if two else ['사용자 질의']), ('arrow', dx - 1000, ym, q[1], ym)]
     return sh, W_ + dx, H_
 
 
-DRAWN6 = {'s6_target': target(), 's6_action': action(), 's6_roadmap': roadmap(), 's6_arch': arch(), 's6_roadmap_bars': roadmap_bars(), 's6_target_wide': target_wide(), 's6_action_wide': action_wide(), 's23_pipeline_deck': pipeline_deck()}
+DRAWN6 = {'s6_target': target(), 's6_action': action(), 's6_roadmap': roadmap(), 's6_arch': arch(), 's6_roadmap_bars': roadmap_bars(), 's6_target_wide': target_wide(), 's6_action_wide': action_wide(), 's23_pipeline_deck': pipeline_deck(), 's23_pipeline_demo': pipeline_deck(5600, True)}
 
 if __name__ == '__main__':                           # 미리보기(SVG)와 글자 넘침·높이 점검
     import sys
