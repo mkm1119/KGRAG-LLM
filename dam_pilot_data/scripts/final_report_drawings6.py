@@ -73,7 +73,17 @@ def roadmap():                                       # 그림 6.3
     return sh, FULL, y + h
 
 
-DRAWN6 = {'s6_target': target(), 's6_action': action(), 's6_roadmap': roadmap(), 's6_arch': arch()}
+def roadmap_bars():                                  # 발표자료용: 일정 막대만 가로로 길게
+    WW = 76000; cw = WW // 7; GR = '#BFBFBF'
+    sh = [('text', k * cw, 0, cw, 2200, ['%d년차' % (k + 1)]) for k in range(7)]
+    sh += [('line', min(k * cw, WW - 1), 2200, min(k * cw, WW - 1), 7400, 'SOLID', GR) for k in range(8)]
+    sh += [('box', 200, 2600, 3 * cw - 1800, 2600, ['1단계 · 3년'], B), ('arrow', 3 * cw - 1600, 3900, 3 * cw + 200, 3900),
+           ('box', 3 * cw + 200, 2600, 2 * cw - 1800, 2600, ['2단계 · 2년'], G), ('arrow', 5 * cw - 1600, 3900, 5 * cw + 200, 3900, D),
+           ('box', 5 * cw + 200, 2600, 2 * cw - 400, 2600, ['3단계 · 2년'], P), ('text', 5 * cw - 7000, 5200, 13000, 2200, ['평가 후 조건부 진입'])]
+    return sh, WW, 7400
+
+
+DRAWN6 = {'s6_target': target(), 's6_action': action(), 's6_roadmap': roadmap(), 's6_arch': arch(), 's6_roadmap_bars': roadmap_bars()}
 
 if __name__ == '__main__':                           # 미리보기(SVG)와 글자 넘침·높이 점검
     import sys
