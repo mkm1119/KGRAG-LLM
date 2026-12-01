@@ -4,10 +4,10 @@
 import sys, re, zipfile
 from xml.sax.saxutils import escape
 SRC, OUT = sys.argv[1:3]
-ROWS = [['11. 13.', '실무회의(용역 추진 현황 공유, 최종보고서 작성 방향 논의)', '청수장', '9명', '451,816'],
+ROWS = [['11. 13.', '실무회의(용역 추진 현황 공유, 최종보고서 작성 방향 논의)', '청수장', '9명', '451,819'],
         ['11. 20.', '실무회의(한강수력본부 발표 구성 공유, 준비사항 점검)', '하남돼지집 정릉점', '11명', '491,818'],
         ['11. 24.', '실무회의(최종보고서 초안 검토, 제출 준비사항 논의)', '등촌샤브칼국수 돈암점', '8명', '192,729'],
-        [None, None, None, None, '1,136,363']]
+        [None, None, None, None, '1,136,366']]
 NOTE = '※ 금액은 부가가치세를 제외한 공급가액(결제금액 합계 1,250,000원)'
 z = zipfile.ZipFile(SRC); x = z.read('Contents/section0.xml').decode('utf8')
 i = x.index('회의비 집행 내역'); a = x.index('<hp:tbl ', i); b = x.index('</hp:tbl>', a) + len('</hp:tbl>'); t = x[a:b]
