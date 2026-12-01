@@ -5,6 +5,7 @@ import sys, re, os, html, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import final_report_lib as L
 SRC, HTML, MEDIA, OUT = sys.argv[1:5]
+L._id[0] = 1960000000                               # 보고서에 이미 있는 개체 번호와 겹치지 않게 한다
 KA = '가나다라마바사아자차카타파하'
 # ---- 이 보고서(취합본)의 서식 번호: 2·3장에서 쓰인 값
 P = lambda t, para, style, char, pb=0: L._p(t, para, style, char, pb)
@@ -56,6 +57,7 @@ for m in re.finditer(r'<h1[^>]*>(.*?)</h1>|<h2[^>]*>(.*?)</h2>|<ul>(.*?)</ul>|<t
         elif re.match(r'<strong>6\.\d+ ', p): head2(t)
         elif p.startswith('<strong>'):
             s = re.match(r'<strong>(.*?):?</strong>:?\s*(.*)', p, flags=re.S); out.append(SQ(txt(s.group(1)).rstrip(':'))); out.append(CI(txt(s.group(2))))
+        elif t.startswith('선정된 저·중위험 업무에서'): out.append(CI(t))          # 원고에서 글머리표가 빠진 항목
         elif t: out.append(BODY(t.replace('기본 개념은 그림 6.3과 같으며', '기본 개념은 그림 6.4와 같으며')))
 r.ps = r.ps[:h1 + 1] + out + r.ps[ref:]
 
