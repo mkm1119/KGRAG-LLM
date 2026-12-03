@@ -1024,7 +1024,7 @@ def effect(hl, hr, how, key, kcap, kb, nl, claim, items, vmax, cap, src, nr, fmt
     by = by + check(s, RXI, by, IW, propose, CK) + 27432
     bot2 = bot
     SH = 384048
-    nh = notes(s, RXI, 0, IW, nr, draw_=False)
+    nh = notes(s, RXI, 0, IW, nr, draw_=False) if nr else 0
     ny = bot2 - nh
     bh_ = ny - 283464 - SH - 27432 - by
     if isinstance(items[0], tuple) and len(items[0]) == 4:      # (작은 제목, 막대들, 최댓값, 표기) 여러 개
@@ -1037,7 +1037,8 @@ def effect(hl, hr, how, key, kcap, kb, nl, claim, items, vmax, cap, src, nr, fmt
     _fn[0] += 1
     put(s, 'bold14', RXI, ny - SH - 283464 - 27432, IW, 283464, '그림 %d. %s' % (_fn[0], cap), size=12, color=NAVY, align=PP_ALIGN.CENTER)
     put(s, 'body', RXI, ny - SH - 27432, IW, SH, src, size=10, color=GRAY, align=PP_ALIGN.CENTER)
-    notes(s, RXI + 45720, ny, IW - 45720, nr)
+    if nr: notes(s, RXI + 45720, ny, IW - 45720, nr)
+    return s
 
 
 def wide_fig(num, name, head, ck, key, cap, notes_=None):
@@ -1171,7 +1172,7 @@ effect('미세조정 방식의 원리', '미세조정 방식별 결과',
     '자료: Ren 외(2024), Water\n수문 분야 평가(EvalWater) 10,202문항', [
     '일반 평가: 경량 59.86 → 54.96, 추가 사전학습 76.31 → 68.05',
     '전체 미세조정만 적용한 결과는 이 비교에 포함되지 않음'], '%.2f')
-effect('운영지식 구조화의 원리', '원자료 형태별 구조화 결과',
+s8 = effect('운영지식 구조화의 원리', '원자료 형태별 구조화 결과',
     '', 'f_kg3', '틀에 자료를 채워 KG를 만드는 과정(예: Ding 외, 2026)',
     ('KG = 온톨로지(틀) + 개체와 관계(내용)', '온톨로지는 어떤 대상을 어떤 관계로 담을지 정한 틀이고, KG는 그 틀에 실제 자료를 채운 것'), [
     '온톨로지(틀): 대상의 종류와 그 사이의 관계를 미리 정한 것',
@@ -1183,8 +1184,12 @@ effect('운영지식 구조화의 원리', '원자료 형태별 구조화 결과
     ('비정형 자료(기준·규정)\n개체 인식 F1(%)\n(높을수록 정확)', [('기본 모델', 77.6, GRAYB), ('제안 모델', 86.8, GREENB)], 100, '%.1f')], 0,
     '원자료 형태별 구조화 결과',
     '자료: Zhou 외(2023), Huang 외(2026), Ding 외(2026)\n댐 안전 모니터링 DB, 댐 안전 평가 보고서, 수리 사업 보고서의 기준 검토', [
-    '회색은 비교 기준, 초록색은 조사 사례가 제안한 방법의 결과'], '%.2f')
+    ], '%.2f')
 
+for sh_ in s8.shapes:                               # 관계 이름은 10pt(사용자가 조정한 크기)
+    if sh_.has_text_frame and sh_.text_frame.text.strip() in ('포함', '가짐', '비교', '초과'):
+        for p_ in sh_.text_frame.paragraphs:
+            for r_ in p_.runs: r_.font.size = Pt(10)
 PN_ = '#F6F8FB'
 DRAWN['s13_arch_wide'] = ([
     ('box', 5800, 0, 22400, 5800, [], PN_), ('text', 6000, 50, 9000, 1300, ['검색 계층(RAG)']),
