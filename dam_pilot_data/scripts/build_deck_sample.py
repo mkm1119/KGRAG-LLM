@@ -862,17 +862,44 @@ def flow(key, names, hi=()):
     DRAWN[key] = (sh, 28000, 3000)
 
 
-def effect(hl, hr, how, key, kcap, claim, items, vmax, cap, src, fmt='%s'):
-    """한 쪽: 왼쪽 칸은 원리 도식, 오른쪽 칸은 주장 한 문장과 막대그래프, 출처."""
+NT = 11
+
+
+def notes(s, x, y, w, lines, draw_=True):
+    """설명 줄(▪). 차지한 높이를 돌려준다."""
+    import math
+    n = sum(max(1, math.ceil(sum(1.08 if ord(c) > 0x2E7F else 0.6 for c in '▪ ' + ln) * NT * 12700 / (w - 36576))) for ln in lines)
+    h = int(n * NT * 12700 * 1.55) + 36576
+    if draw_: put(s, 'body', x, y, w, h, '\n'.join('▪ ' + ln for ln in lines), size=NT, color=INK)
+    return h
+
+
+def keybox(s, x, y, w, title, sub):
+    """핵심 정의 상자(과업 3·4의 수식 상자와 같은 형태)."""
+    h = 530352
+    rect(s, x, y, w, h, 'FDF5E2', line='E3D3A4')
+    put(s, 'bold14', x, y + 36576, w, 256032, title, size=13, color=NAVY, align=PP_ALIGN.CENTER)
+    put(s, 'body', x, y + 283464, w, 219456, sub, size=10, color=INK, align=PP_ALIGN.CENTER)
+    return h + 54864
+
+
+def effect(hl, hr, how, key, kcap, kb, nl, claim, items, vmax, cap, src, nr, fmt='%s'):
+    """한 쪽: 왼쪽 칸은 원리(도식, 핵심 정의, 용어 설명), 오른쪽 칸은 효과(막대그래프, 출처, 결과 설명)."""
     s, y0 = two(hl, hr, N13, '1-3')
-    yy = y0 + check(s, IX, y0, IW, how, CK)
-    fig(s, key, IX, yy, IW, PY + PH - 91440 - yy, kcap)
-    by = y0 + check(s, RXI, y0, IW, claim, CK) + 91440
-    SH = 438912
-    bars(s, RXI + 320040, by, IW - 640080, PY + PH - 91440 - 283464 - SH - by, items, vmax, fmt)
+    bot = PY + PH - 91440
+    nh = notes(s, IX, 0, IW, nl, draw_=False)
+    yy = y0 + keybox(s, IX, y0, IW, *kb)
+    fig(s, key, IX, yy, IW, bot - nh - 27432 - yy, kcap)
+    notes(s, IX + 45720, bot - nh, IW - 45720, nl)
+    by = y0 + check(s, RXI, y0, IW, claim, CK) + 45720
+    SH = 384048
+    nh = notes(s, RXI, 0, IW, nr, draw_=False)
+    ny = bot - nh
+    bars(s, RXI + 320040, by, IW - 640080, ny - 283464 - SH - 27432 - by, items, vmax, fmt)
     _fn[0] += 1
-    put(s, 'bold14', RXI, PY + PH - 91440 - 283464 - SH, IW, 283464, '그림 %d. %s' % (_fn[0], cap), size=12, color=NAVY, align=PP_ALIGN.CENTER)
-    put(s, 'body', RXI, PY + PH - 91440 - SH, IW, SH, src, size=10, color=GRAY, align=PP_ALIGN.CENTER)
+    put(s, 'bold14', RXI, ny - SH - 283464 - 27432, IW, 283464, '그림 %d. %s' % (_fn[0], cap), size=12, color=NAVY, align=PP_ALIGN.CENTER)
+    put(s, 'body', RXI, ny - SH - 27432, IW, SH, src, size=10, color=GRAY, align=PP_ALIGN.CENTER)
+    notes(s, RXI + 45720, ny, IW - 45720, nr)
 
 
 N13 = '적용 기술요소 및 모델 제안'
@@ -898,7 +925,7 @@ DRAWN['f_kg'] = ([
     ('box', 14400, 0, 6000, 2600, ['LLM', '1차 응답'], B_), ('arrow', 17400, 2600, 17400, 4300),
     ('text', 17800, 2700, 8000, 1500, ['응답에서 개체 추출']),
     ('box', 6000, 4300, 16000, 8200, [], '#F7FAF5'),
-    ('text', 6200, 4400, 15600, 1400, ['지식그래프(KG): 개체를 관계로 이어 저장']),
+    ('text', 6200, 4400, 15600, 1400, ['KG: 개체를 관계로 이어 저장']),
     ('box', 11800, 7300, 4600, 2000, ['추출한 개체'], Y_),
     ('box', 6600, 6100, 3600, 1800, ['개체'], W_), ('line', 10200, 7000, 11800, 7900), ('text', 10300, 6000, 1900, 1200, ['관계']),
     ('box', 6600, 10000, 3600, 1800, ['개체'], W_), ('line', 10200, 10900, 11800, 8900), ('text', 10300, 10300, 1900, 1200, ['관계']),
@@ -909,17 +936,34 @@ DRAWN['f_kg'] = ([
     ('text', 0, 9900, 5800, 2600, ['이어진 개체와', '관계를 더해 보완']),
 ], 22000, 12500)
 effect('문서 검색의 원리', '문서 검색의 효과',
-    'LLM이 학습한 내용만으로 답하던 것을, 질문과 뜻이 가까운 문단을 찾아 주고 그것을 보고 답하도록 바꿈', 'f_rag', '문서 검색 적용 전후의 응답 과정',
-    '문서 검색을 적용하면 소형 공개 모델의 정답률이 대형 상용 모델 수준으로 상승', [
-    ('소형 모델\n단독', 38.8, GRAYB), ('소형 모델\n+ 문서 검색', 64.1, NAVYB), ('대형 상용 모델\n단독', 64.9, GRAYB)], 100,
+    'LLM이 학습한 내용만으로 답하던 것을, 질문과 뜻이 가까운 문단을 찾아 주고 그것을 보고 답하도록 바꿈',
+    'f_rag', '문서 검색 적용 전후의 응답 과정',
+    ('문서 검색(RAG) = 검색(Retrieval) + 생성(Generation)', 'LLM이 답하기 전에 질문과 뜻이 가까운 문단을 찾아 질문과 함께 입력하는 방식'), [
+    '문단: 문서를 검색하기 좋은 크기로 나눈 단위',
+    '뜻이 가까운 문단: 글을 수치(임베딩)로 바꾸어 비교한 유사도가 높은 문단',
+    '선별: 찾은 문단을 관련도 순으로 다시 정렬하여 상위 10개를 사용'],
+    '문서 검색을 적용하면 소형 공개 모델의 정답률이 대형 상용 모델 단독 수준으로 상승', [
+    ('소형 모델\n단독', 38.8, GRAYB), ('소형 모델\n+ 문서 검색', 64.1, NAVYB), ('대형 상용 모델\n단독', 64.9, GRAYB), ('대형 상용 모델\n+ 문서 검색', 80.5, NAVYB)], 100,
     '문서 검색 적용 전후의 정답률(%)',
-    '자료: Zhai 외(2026), Environmental Science & Technology\n하수 처리 분야 질문 370개, 소형 모델 Llama-3.1-8B, 대형 상용 모델 GPT-4.1', '%.1f')
+    '자료: Zhai 외(2026), Environmental Science & Technology\n하수 처리 분야, 소형 모델 Llama-3.1-8B, 대형 상용 모델 GPT-4.1', [
+    '정답률: 표준 답이 있는 질문 370개 중 맞게 답한 비율',
+    '소형 모델 + 문서 검색(64.1%)이 대형 상용 모델 단독(64.9%)과 비슷',
+    '오류의 38%는 저장소에 답이 든 문서가 없는 경우(수집 범위가 중요)'], '%.1f')
 effect('KG·문서 결합의 원리', 'KG·문서 결합의 효과',
-    '1차 응답에서 뽑은 개체를 KG에서 찾아, 이어진 개체와 관계를 더해 응답을 보완', 'f_kg', 'KG·문서 결합의 응답 과정',
+    '1차 응답에서 뽑은 개체를 KG에서 찾아, 이어진 개체와 관계를 더해 응답을 보완',
+    'f_kg', 'KG·문서 결합의 응답 과정',
+    ('지식그래프(KG) = 개체(점) + 관계(선)', '1차 응답에서 뽑은 개체를 KG에서 찾아, 이어진 개체와 관계를 더해 응답을 보완'), [
+    '개체: 시설, 기준, 작업처럼 이름을 붙일 수 있는 대상',
+    '관계: 개체와 개체 사이의 연결',
+    '2차 응답: KG에서 찾은 개체와 관계를 입력에 더해 다시 만든 응답'],
     '문서 검색에 KG를 결합하면 전문가 평점이 가장 높음', [
     ('LLM 단독', 3.13, GRAYB), ('문서 검색', 4.32, NAVYB), ('KG 조회', 4.15, NAVYB), ('KG·문서 결합', 4.63, GREENB)], 5,
     '구성별 전문가 평점(5점 만점)',
-    '자료: Chen 외(2026), Journal of Construction Engineering and Management\n수력·수리 시공 안전 분야 질문을 전문가가 채점', '%.2f')
+    '자료: Chen 외(2026), Journal of Construction Engineering and Management\n수력·수리 시공 안전 분야', [
+    '평점: 분야 전문가 5명이 응답을 5점 만점으로 채점한 평균',
+    'LLM 단독 3.13점에서 KG·문서 결합 4.63점으로 1.50점 상승',
+    '난이도별 결합형 평점: 어려움 4.58, 중간 4.44, 쉬움 4.83',
+    '중간 난이도에서는 문서 검색(4.56)이 결합형(4.44)보다 높음'], '%.2f')
 
 # ------------------------------------------------------------------ 순서 정리: 기준 발표자료의 나머지 슬라이드는 뺀다
 sldIdLst = prs.slides._sldIdLst
