@@ -573,7 +573,7 @@ def draw(s, key, x, y, w, h):
             if it[0] == 'box' and len(ps) > 1:
                 for r_ in ps[0].runs: r_.font.bold = True
                 for p_ in ps[1:]:
-                    for r_ in p_.runs: r_.font.size = Pt(pt - 1)
+                    for r_ in p_.runs: r_.font.size = Pt(pt)
             elif it[0] == 'text':
                 for p_ in ps:
                     for r_ in p_.runs: r_.font.bold = True; r_.font.color.rgb = RGBColor.from_string(NAVY)
@@ -844,6 +844,19 @@ DRAWN['s11_rag_types'] = ([
     ('box', 0, 15100, 7600, 3600, ['자료 조회형'], B_), ('arrow', 7600, 16900, 9400, 16900), ('box', 9400, 15100, 9800, 3600, ['DB, 실시간 자료', '수위, 유량 등 수치'], '#F8E9E9'), ('arrow', 19200, 16900, 21000, 16900), ('box', 21000, 15100, 5200, 3600, ['LLM'], P_),
 ], 26200, 18700)
 
+def merge_groups(s):
+    """쪽의 마지막 표에서 첫 열이 빈 행을 위 행과 합친다."""
+    t = [sh for sh in s.shapes if sh.has_table][-1].table
+    n = len(t.rows); i = 1
+    while i < n:
+        j = i
+        while j + 1 < n and t.cell(j + 1, 0).text.strip('  ') == '': j += 1
+        if j > i:
+            for k in range(i + 1, j + 1): t.cell(k, 0).text = ''
+            t.cell(i, 0).merge(t.cell(j, 0)); t.cell(i, 0).vertical_anchor = MSO_ANCHOR.MIDDLE
+        i = j + 1
+
+
 # ---- RAG 기반 질의응답 (1/2)
 s, y0 = two('RAG 기반 질의응답 조사 사례', '근거 출처별 구성 유형(4종)')
 yy = y0 + check(s, IX, y0, IW, '수자원 분야 15편을 조사한 결과, 근거를 찾는 곳에 따라 네 가지 구성으로 나뉨', CHECK_PT)
@@ -865,41 +878,61 @@ ptbl(s, IX, yy, IW, 'RAG 기반 질의응답 조사 사례', [
     ['\u00a0', 'IWMS-LLM(He 외, 2025)', '홍수 모의, 수문 자료 조회'],
     ['\u00a0', 'FloodSQL-Bench(Liu 외, 2025)', '홍수 자료 DB 질의']], [21, 47, 32], row_h=187452)
 fig(s, 's11_rag_types', XR + 137160, y0, HW - 274320, PY + PH - 91440 - y0, '근거를 찾는 곳에 따른 RAG의 구성 유형')
+merge_groups(s)
 
-# ---- RAG 기반 질의응답 (2/3, 3/3): 유형마다 사례 하나, 선정 이유, 원문 그림과 결과표, 댐 운영 시사점
-def case_panel(s, x, y0, why, figname, caption, rows, widths, lesson):
-    yb = bottom_check(s, x, IW, lesson)
-    ry = y0 + check(s, x, y0, IW, why, CHECK_PT)
+# ---- RAG 기반 질의응답: 유형마다 한 쪽(왼쪽 구성 방법, 오른쪽 비교 결과와 시사점)
+def type_page(kind, case, how, figm, capm, what, figr, caption, rows, widths, lesson, extra=None):
+    s, y0 = two(kind + '의 구성 방법', '비교 결과와 시사점')
+    yy = y0 + check(s, IX, y0, IW, how, CHECK_PT)
+    fig(s, os.path.join(FIGS, figm), IX, yy, IW, PY + PH - 91440 - yy, capm)
+    yb = bottom_check(s, RXI, IW, '댐 운영 관점에서의 시사점: ' + lesson)
+    ry = y0 + check(s, RXI, y0, IW, what, CHECK_PT)
     th = 283464 + 205740 * len(rows) + 64008
-    pic(s, os.path.join(FIGS, figname), x, ry, IW, yb - ry - th)
-    ptbl(s, x, yb - th + 45720, IW, caption, rows, widths)
+    if extra:
+        eh = 283464 + 205740 * len(extra[1]) + 64008
+        ptbl(s, RXI, ry + 45720, IW, extra[0], extra[1], extra[2])
+        ptbl(s, RXI, ry + eh + 91440, IW, caption, rows, widths)
+    else:
+        pic(s, os.path.join(FIGS, figr), RXI, ry, IW, yb - ry - th)
+        ptbl(s, RXI, yb - th + 45720, IW, caption, rows, widths)
 
 
-s, y0 = two('문서 검색형: WaterRAG(Zhai 외, 2026)', 'KG 조회형: KGL(Yang 외, 2024)')
-case_panel(s, IX, y0, '선정 이유: 문서 검색을 적용한 구성과 LLM 단독을 같은 질문 370개로 비교',
-           'fig_zhai3.png', '답변 모델별 정답률(%, Zhai 외, 2026)', [
+type_page('문서 검색형', 'WaterRAG',
+    '문서를 의미 단위로 나누어 저장하고, 질문과 유사한 부분을 검색하여 LLM에 근거로 전달',
+    'fig_zhai1.png', 'WaterRAG의 구성(Zhai 외, 2026)',
+    'RAG 기반 질의응답과 LLM 단독 사용의 비교 사례(질문 370개)',
+    'fig_zhai3.png', '답변 모델별 정답률(%, Zhai 외, 2026)', [
     ['답변 모델', 'LLM 단독', '문서 검색 적용'],
     ['Llama-3.1-8B', '38.79', '64.12'], ['GPT-4o', '57.82', '77.87'], ['GPT-4.1', '64.91', '80.51']], [34, 33, 33],
-           '댐 운영 시사점: 규정·매뉴얼 검색으로 정답률이 오르며, 문서 수집 범위가 답할 수 있는 범위를 결정')
-case_panel(s, RXI, y0, '선정 이유: KG를 근거로 쓴 구성을 KG 단독 질의응답, LLM 단독과 같은 지표로 비교',
-           'fig_yang4.png', '구성별 검색·응답 지표(Yang 외, 2024)', [
+    '규정·매뉴얼 검색의 적용과 문서 수집 범위의 확보를 고려')
+type_page('KG 조회형', 'KGL',
+    'KG의 관계 경로를 따라 질문을 구체화하고, KG에서 찾은 지식을 LLM에 전달하여 응답',
+    'fig_yang5.png', 'KGL의 구성(Yang 외, 2024)',
+    'KG 기반 질의응답과 KG 단독, LLM 단독 사용의 비교 사례',
+    'fig_yang4.png', '구성별 검색·응답 지표(Yang 외, 2024)', [
     ['구성', 'MRR', 'MAP', '정밀도', '재현율'],
     ['KG + LLM', '0.783', '0.730', '0.737', '0.764'], ['KG 단독', '0.617', '0.665', '0.651', '0.724'],
     ['LLM 단독', '0.604', '0.647', '0.643', '0.701']], [28, 18, 18, 18, 18],
-           '댐 운영 시사점: 시설, 위험, 조치처럼 관계로 이어지는 운영 지식은 KG로 조회하고 문서 검색과 함께 사용')
-
-s, y0 = two('KG·문서 결합형: CSKR-LLM(Chen 외, 2026)', '자료 조회형: WaterCopilot(Vickneswaran 외, 2026)')
-case_panel(s, IX, y0, '선정 이유: LLM 단독, 문서 검색, KG 조회, 결합의 네 구성을 같은 질문으로 전문가가 채점',
-           'fig_chen9.png', '구성별 전문가 평점(5점 만점, Chen 외, 2026)', [
+    '시설, 위험, 조치처럼 관계로 이어지는 운영 지식은 KG 조회의 적용을 고려')
+type_page('KG·문서 결합형', 'CSKR-LLM',
+    '문서 검색으로 1차 응답을 만들고, 그 응답의 개체로 KG를 조회하여 2차 응답을 생성',
+    'fig_chen1.png', 'CSKR-LLM의 구성(Chen 외, 2026)',
+    'LLM 단독, 문서 검색, KG 조회, KG·문서 결합의 네 구성 비교 사례',
+    'fig_chen9.png', '구성별 전문가 평점(5점 만점, Chen 외, 2026)', [
     ['문항', 'LLM 단독', '문서 검색', 'KG 조회', 'KG·문서 결합'],
     ['전체', '3.13', '4.32', '4.15', '4.63'], ['어려움', '3.32', '4.24', '4.00', '4.58'],
     ['중간', '3.11', '4.56', '3.96', '4.44'], ['쉬움', '2.94', '4.46', '4.46', '4.83']], [16, 19, 20, 19, 26],
-           '댐 운영 시사점: 전체 평점이 가장 높은 KG·문서 결합형을 질의응답의 기본 구성으로 적용')
-case_panel(s, RXI, y0, '선정 이유: 문서 검색과 실시간 수문 자료 조회(API)를 하나의 질의응답으로 운영',
-           'fig_wc1.png', '질문 30개의 RAGAS 평가 점수(Vickneswaran 외, 2026)', [
+    'KG·문서 결합형을 질의응답의 기본 구성으로 고려')
+type_page('자료 조회형', 'WaterCopilot',
+    '질문에 따라 문서 검색 도구와 수문 자료 조회(API) 도구를 골라 호출하여 응답',
+    'fig_wc1.png', 'WaterCopilot의 구성(Vickneswaran 외, 2026)',
+    '문서 검색과 실시간 수문 자료 조회를 함께 운영한 사례(질문 30개)',
+    None, 'RAGAS 평가 점수(Vickneswaran 외, 2026)', [
     ['지표', '충실성', '답 관련성', '문맥 정밀도', '문맥 재현율', '종합'],
     ['점수', '0.7877', '0.8571', '0.8009', '0.7763', '0.8043']], [12, 16, 18, 19, 19, 16],
-           '댐 운영 시사점: 수위, 유입량, 방류량 같은 실시간 수치는 DB에서 직접 조회하여 답에 연결')
+    '수위, 유입량, 방류량 같은 실시간 수치는 DB 직접 조회의 연계를 고려',
+    extra=('평가 질문의 구성(Vickneswaran 외, 2026)', [
+    ['단계', '질문 유형', '질문 수'], ['1단계', '직접 사실 검색', '13'], ['2단계', '문서 기반 분석', '8'], ['3단계', '복잡한 실시간 분석', '9']], [20, 55, 25]))
 
 DRAWN['s11_llm_types'] = ([
     ('text', 0, 0, 8200, 1600, ['방식']), ('text', 10000, 0, 7600, 1600, ['학습에 쓰는 자료']), ('text', 19400, 0, 8600, 1600, ['모델에서 바뀌는 부분']),
@@ -925,6 +958,7 @@ yy += ptbl(s, IX, yy, IW, '도메인 특화 LLM 조사 사례', [
     ['\u00a0', 'GSI Agent(Wang, 2026)', '우수 관리 시설 점검']], [26, 42, 32], row_h=219456)
 note(s, IX, yy + 27432, IW, '미세조정: 학습된 모델을 분야 자료로 추가 학습시키는 일\n가중치: 학습으로 정해지는 모델 내부의 값', size=10)
 fig(s, 's11_llm_types', XR + 137160, y0, HW - 274320, PY + PH - 91440 - y0, '분야 지식을 모델에 반영하는 학습 방식')
+merge_groups(s)
 
 # ---- 도메인 특화 LLM (2/2)
 s, y0 = two('학습 방식별 분석', '모델 규모별 성능 비교')
@@ -969,6 +1003,7 @@ ptbl(s, IX, yy, IW, '운영지식 구조화 조사 사례', [
     ['기준·규정의 문장', '안전 기준 KG(Chen 외, 2024)', '수리 시공 안전 규정'],
     ['\u00a0', '적합성 검토 KG(Ding 외, 2026)', '수문 설계 기준']], [26, 42, 32], row_h=237744)
 fig(s, 's11_kg_concept', XR + 137160, y0, HW - 274320, PY + PH - 91440 - y0, '댐 운영 자료를 KG로 이은 예')
+merge_groups(s)
 
 # ---- 운영지식 구조화 (2/2)
 s, y0 = two('구축 방식별 분석', '추출 절차의 단계별 성능')
