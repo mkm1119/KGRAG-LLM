@@ -117,5 +117,29 @@ for k, (q, a_, g, v, ok) in enumerate([('충주댐 제한수위 근거 규정이
 text(450, 470, '세 질문으로 계산하면 정확도 = 2 ÷ 3 = 67%', 12.5, NAVY, bold=True)
 flush('w5', 900, 484)
 
+# ---------------------------------------------------------------- w6. 본 연구: 검증 결과를 시스템의 수정에 쓰는 순환
+rect(20, 12, 860, 30, NAVY, NAVY, 6); text(450, 33, '틀린 답을 원인별로 나누어 해당 부분을 고치고, 같은 평가 자료로 다시 검증한다', 13.5, '#fff', bold=True)
+chip(20, 78, 100, 52, '평가 자료', '#f4faf2', 12.5, GRN, NAVY, True); arrow(121, 104, 148, 104, sw=2.4)
+rect(150, 56, 380, 96, '#fbfbfc', '#9aa3b2', 8, 1.5); text(164, 76, '본 연구의 시스템', 12, NAVY, 'start', True)
+rect(164, 86, 110, 54, '#fdf5e2', rx=8); L(219, 108, ['KG, 저장소'], 12, NAVY, bold=True); text(219, 128, '(KG 구축의 결과)', 9.5, '#555')
+rect(286, 86, 110, 54, '#eef2f8', rx=8); L(341, 108, ['질문 해석,', '조회'], 12, NAVY, bold=True, step=17)
+rect(408, 86, 110, 54, '#f3e9f5', rx=8); L(463, 108, ['계산,', '답변 생성'], 12, NAVY, bold=True, step=17)
+arrow(274, 113, 284, 113, sw=1.6); arrow(396, 113, 406, 113, sw=1.6)
+arrow(531, 104, 558, 104, sw=2.4); chip(560, 78, 110, 52, 'LLM이 판정', '#f3e9f5', 12.5, PUR, NAVY, True); arrow(671, 104, 698, 104, sw=2.4)
+rect(700, 62, 180, 84, '#fbfbfc', '#9aa3b2', 8, 1.5); text(790, 90, '정확도', 14, GRN, bold=True); text(790, 114, '틀린 답의 목록', 12.5, RED, bold=True); text(790, 134, '(그림 4의 검증)', 10, '#555')
+o.append('<line x1="790" y1="146" x2="790" y2="198" stroke="%s" stroke-width="2.4"/><path d="M783,196 l7,12 l7,-12 z" fill="%s"/>' % (RED, RED)); text(800, 178, '원인별로 나눔', 11, RED, 'start', True)
+CA = [(164, '자료 없음', ['답이 든 자료가', 'KG와 저장소에 없음'], 'KG와 저장소에 자료를 넣는다', 219), (350, '찾지 못함', ['자료는 있으나', '시스템이 가져오지 못함'], '질문 해석과 조회를 고친다', 341), (536, '답을 잘못 씀', ['근거는 가져왔으나', '답이 틀림'], '계산과 답변 생성을 고친다', 463)]
+for x, a_, bl, fix, tx in CA:
+    rect(x, 210, 174, 104, '#fff', RED, 8, 1.6); rect(x, 210, 174, 26, '#f6d5d5', RED, 8, 1.6); text(x + 87, 228, a_, 12.5, RED, bold=True); L(x + 87, 256, bl, 11, step=16); text(x + 87, 302, fix, 11, NAVY, bold=True)
+    o.append('<line x1="%s" y1="210" x2="%s" y2="144" stroke="%s" stroke-width="2" stroke-dasharray="6 3"/><path d="M%s,146 l6,-11 l6,11 z" fill="%s"/>' % (x + 87, tx, RED, tx - 6, RED))
+o.append('<path d="M700,262 H716" stroke="%s" stroke-width="2" fill="none"/>' % RED)
+o.append('<path d="M790,210 V262 H712" fill="none" stroke="%s" stroke-width="2"/><path d="M714,256 l-11,6 l11,6 z" fill="%s"/>' % (RED, RED))
+o.append('<path d="M164,262 H70 V132" fill="none" stroke="%s" stroke-width="2.4"/><path d="M63,134 l7,-12 l7,12 z" fill="%s"/>' % (NAVY, NAVY))
+L(28, 284, ['고친 뒤 같은 평가 자료로', '다시 검증하여', '정확도를 비교'], 11, NAVY, 'start', 16, True)
+rect(20, 334, 860, 44, '#fdf5e2', '#b08a2e', 8, 1.2); chip(30, 347, 30, 18, '예', '#f5a623', 10, '#b07a12', '#fff', True)
+text(70, 352, '그림 4의 셋째 질문: 2020년의 운영 기록이 자료에 있는데 "없다"고 답함 → 찾지 못함 → 질문 해석과 조회를 고친 뒤 다시 검증', 11.5, INK, 'start')
+text(70, 369, '세 원인의 구분은 Zhai 외(2026)의 오류 분류를 따른 것이다 (검색 실패 46%, 자료 없음 38%, 추론 오류와 지어낸 답 16%)', 10.5, '#555', 'start')
+flush('w6', 900, 390)
+
 open(os.path.join(OUT, 'sysval_v18.html'), 'w', encoding='utf-8').write(
     "<!doctype html><html><head><meta charset='utf-8'><style>body{margin:0;background:#fff}div{margin-bottom:30px}svg text{font-family:'WenQuanYi Zen Hei','Noto Sans CJK KR',sans-serif}</style></head><body>%s</body></html>" % ''.join(DIVS))
