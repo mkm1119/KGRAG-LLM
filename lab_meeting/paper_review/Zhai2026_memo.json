@@ -1,124 +1,176 @@
 {
  "1": [
   {
-   "lead": "#연구 목적",
-   "ko": "- 하수처리 분야의 질문에 문헌 근거로 답하는 시스템(WaterRAG)을 만들었다\n- 논문 7,637편과 공학 자료 11종을 저장소로 쓴다\n- 질문 370개로 검증했고 답의 정확성 통과율은 80.5%이다\n- LLM만 쓴 경우(GPT-4.1, 64.9%)보다 높다",
-   "anchors": [
-    "S:Therefore, we introduce WaterRAG, a multiagent retrieval-augmented",
-    "S:questions, WaterRAG achieved an 80.5% answer correctness rate"
-   ]
-  },
-  {
    "lead": "#연구 배경",
-   "ko": "- 탄소중립에 필요한 근거가 수천 편의 논문과 공학 문서에 흩어져 있다\n- 일반 LLM은 전문 분야의 지식이 부족하여 복잡한 공학 문제를 풀지 못한다",
+   "ko": "- 탄소중립에 필요한 근거가 수천 편의 논문과 공학 문서에 흩어져 있어 일관된 답을 얻기 어렵다\n- 일반 LLM은 전문 분야의 지식이 부족하여 복잡한 공학 문제를 푸는 능력이 충분하지 않다",
    "anchors": [
-    "S:is scattered across thousands of newly published scientific",
-    "S:Large language models (LLMs) have transformed how"
+    "S:Currently, critical evidence",
+    "S:However, in highly specialized fields"
    ]
   }
  ],
  "2": [
   {
-   "lead": "#미세조정 대신 검색을 쓰는 이유",
-   "ko": "- 미세조정은 지식이 모델 안에 암묵적으로 들어가 학습이 어렵고 지어낸 답이 나오기 쉽다\n- 검색 증강 생성은 밖에서 찾아온 자료를 근거로 답하고 출처를 제시한다\n→ 우리 시스템도 KG와 저장소에서 근거를 찾아 답하고 출처 번호를 붙인다",
+   "lead": "#미세조정의 한계",
+   "ko": "- 큰 모델의 미세조정은 비용이 크고 어렵다\n- 분야 지식이 모델의 내부 값에 암묵적으로 저장되어 효과적으로 학습시키기 어렵다",
    "anchors": [
-    "S:Although recent studies have embedded domain knowledge",
-    "S:Beyond fine-tuning, retrieval-augmented generation (RAG)"
+    "S:Fine-tuning large-scale LLMs is often costly",
+    "S:These issues stem from the fact"
+   ]
+  },
+  {
+   "lead": "#검색 증강 생성(RAG)",
+   "ko": "- 밖에서 찾아온 자료를 근거로 답을 만들어 지어낸 답을 줄이고 출처를 제시한다\n- 하수 부문에는 이러한 프레임워크가 없었다",
+   "anchors": [
+    "S:Unlike fine-tuning, which primarily adapts",
+    "S:However, no such framework has been designed"
+   ]
+  },
+  {
+   "lead": "#연구 목적",
+   "ko": "- 하수처리와 탄소 배출 관리를 위한 다중 에이전트 RAG 프레임워크 WaterRAG를 제안한다",
+   "anchors": [
+    "S:Here, we introduce WaterRAG"
    ]
   }
  ],
  "3": [
   {
-   "lead": "#시스템의 구조",
-   "ko": "- 저장소 구축, 검색, 생성의 세 단계이다\n- 질문과 가까운 조각 30개를 찾고 LLM이 다시 골라 10개를 남긴다\n- 남긴 조각에 충실하게 답하라는 지시와 함께 LLM에 준다",
+   "lead": "#지식 저장소",
+   "ko": "- 논문 7,637편과 공학 문서 11종으로 분야 지식 저장소를 구축했다\n- 문서는 최대 256토큰의 조각으로 나누었다",
    "anchors": [
-    "S:In the retrieval stage, when users posed questions, the system",
-    "S:retrieved chunks, the user’s query, and the prompt instructing faithful"
+    "S:Based on these sources, a comprehensive",
+    "S:The maximum length of each chunk"
+   ]
+  },
+  {
+   "lead": "#검색과 생성",
+   "ko": "- 질문과 유사한 조각을 벡터 색인에서 찾는다\n- 처음 30개를 찾고 재순위화 뒤 10개를 남기는 설정이 가장 좋았다\n- 찾은 조각, 질문, 조각에 충실하게 답하라는 지시를 LLM에 준다",
+   "anchors": [
+    "S:It then searched the vector index",
+    "S:The optimal setting was determined",
+    "S:Subsequently, the retrieved chunks"
    ]
   }
  ],
  "4": [
   {
    "lead": "#비교 대상",
-   "ko": "- 답을 만드는 LLM 세 가지를 검색 없이 단독으로 쓴 경우와 비교했다\n- 단순 RAG, 인터넷 검색을 쓰는 GPT-4.1과도 비교했다\n→ 우리도 같은 평가 자료로 LLM만 쓴 경우와 비교한다",
+   "ko": "- 검색 없이 단독으로 쓴 LLM 세 가지(Llama-3.1-8B, GPT-4o, GPT-4.1)\n- 단순 RAG, 인터넷 검색을 쓰는 GPT-4.1",
    "anchors": [
-    "S:For Q&A tasks requiring rapid response, we conducted a single"
+    "S:For Q&A tasks requiring rapid response",
+    "S:In addition, we compared WaterRAG against"
    ]
   },
   {
-   "lead": "#평가 자료: LLM으로 생성",
-   "ko": "- 표준 답이 있는 질문 370개를 만들었다\n- 138개는 GPT-4.1에 세 주제의 문헌을 주어 생성했다(객관식 90, 서술형 48)\n→ 우리 평가 자료를 LLM으로 만드는 근거",
+   "lead": "#평가 자료",
+   "ko": "- 표준 답이 있는 질문 370개를 구성했다\n- 138개(객관식 90, 서술형 48)는 GPT-4.1에 문헌을 주어 생성했다",
    "anchors": [
-    "S:This study constructed a total of 370 question−answer data sets"
+    "S:This study constructed a total of 370",
+    "S:Among these, 138 literature-derived questions"
    ]
   }
  ],
  "5": [
   {
-   "lead": "#평가 자료: 전문가가 거른다",
-   "ko": "- LLM이 만든 문항을 전문가가 걸렀다: 너무 쉬운 것, 모호한 것, 실무를 대표하지 않는 것을 제외\n- 232개는 기존 문제집에서 모았다(객관식 114, 서술형 118)\n→ 우리도 전문가가 평가 자료를 한 번 검토한다",
+   "lead": "#평가 자료 (계속)",
+   "ko": "- 생성한 문항은 전문가가 걸러, 너무 쉽거나 모호하거나 실무를 대표하지 않는 것을 제외했다\n- 232개(객관식 114, 서술형 118)는 기존 문제집에서 모았다",
    "anchors": [
-    "S:46 questions) and then manually screened by experts to remove items"
+    "S:46 questions) and then manually screened",
+    "S:Additionally, 232 engineering"
    ]
   },
   {
-   "lead": "#검증: LLM이 채점한다",
-   "ko": "- 답을 만든 모델과 별도의 GPT-4.1이 채점자이다\n- 객관식: 고른 선택지를 정답과 맞춰 본다\n- 서술형: LLM 채점 점수가 0.5 이상이면 통과\n- 지표: 정확성 통과율 = 맞은 답의 수 ÷ 전체 문항 수\n→ 우리 검증 방법의 바탕. 우리도 LLM이 시스템의 답을 정답과 비교한다",
+   "lead": "#채점 방법",
+   "ko": "- 답의 품질과 검색의 품질을 LLM이 채점한다(LLM-as-a-Judge)\n- 별도의 GPT-4.1이 정해 둔 기준과 주어진 문맥에 따라 답마다 점수를 매긴다\n- 객관식은 고른 선택지를 정답과 맞춰 보고, 서술형은 LLM 채점 점수 0.5를 기준으로 판정한다",
    "anchors": [
-    "S:sources can be found in Table S5. We employed LLM-as-a-Judge to",
-    "S:questions, correctness was determined by matching the chosen option",
-    "S:answers. The answer correctness pass rate was calculated as the ratio"
+    "S:We employed LLM-as-a-Judge to",
+    "S:In this setup, an independent",
+    "S:For multiple-choice questions, correctness"
    ]
   },
   {
-   "lead": "#LLM 채점을 사람과 대조",
-   "ko": "- 문항의 10%를 무작위로 뽑아 LLM과 사람 전문가가 함께 채점했다\n- 일치도(Cohen의 Kappa)는 약 0.8이다\n→ 우리도 일부 문항을 사람이 함께 채점하여 LLM의 판정을 확인한다",
+   "lead": "#평가지표",
+   "ko": "- 정확성 통과율: 맞은 답의 수를 전체 질문 수로 나눈 값\n- 관련성 통과율: 답을 질문과 비교하여 LLM이 채점, 기준값 0.9\n- 검색의 품질: 충실성, 문맥 정밀도, 문맥 재현율, 문맥 관련성",
    "anchors": [
-    "S:subset of the Q&As (GPT-4.1 as answer generator) was evaluated by",
-    "S:both LLM and human experts. Cohen’s Kappa coefficient (calculated"
+    "S:The answer correctness pass rate was calculated",
+    "S:Answer relevancy pass rate was assessed",
+    "S:Score of faithfulness, context precision"
+   ]
+  },
+  {
+   "lead": "#LLM 채점의 신뢰도",
+   "ko": "- 문항의 10%를 무작위로 뽑아 LLM과 사람 전문가가 함께 평가했다\n- Cohen의 Kappa 계수는 약 0.8로 두 평가가 높게 일치한다",
+   "anchors": [
+    "S:To validate the reliability of LLM-as-a-judge",
+    "S:Cohen’s Kappa coefficient"
    ]
   }
  ],
  "6": [
   {
-   "lead": "#결과",
-   "ko": "- 단독 LLM의 정확성 통과율: 38.79%, 57.82%, 64.91%\n- WaterRAG를 쓰면: 64.12%, 77.87%, 80.51%\n- 작은 모델(Llama-3.1-8B)에서 향상 폭이 가장 크다\n→ 우리는 작은 모델(sLLM)을 쓰므로 근거를 붙이는 효과가 클 수 있다",
+   "lead": "#질의응답 결과",
+   "ko": "- 단독 LLM의 정확성 통과율은 38.79%, 57.82%, 64.91%이고, WaterRAG를 쓰면 64.12%, 77.87%, 80.51%이다\n- 작은 모델(Llama-3.1-8B)에 WaterRAG를 쓰면 단독 GPT-4o를 넘고 단독 GPT-4.1에 가까워진다",
    "anchors": [
-    "S:Compared to the standalone baselines of Llama-3.1−8B"
+    "S:Compared to the standalone baselines",
+    "S:WaterRAG (64.12%) elevates the standalone"
    ]
   },
   {
-   "lead": "#틀린 답의 세 원인",
-   "ko": "- 검색 실패 46%: 답이 든 자료가 있으나 찾지 못함\n- 자료 없음 38%: 저장소에 답이 든 자료가 없음\n- 추론 오류, 지어낸 답 16%\n- 틀린 답의 84%가 근거 부족에서 나왔다\n→ 우리 검증 결과를 수정에 쓸 때 이 세 원인으로 나눈다",
+   "lead": "#틀린 답의 원인",
+   "ko": "- 검색 실패가 46%로 가장 많고, 지식 저장소에 자료가 없는 경우가 38%, 추론 오류나 지어낸 답이 16%이다\n- 검색 실패와 자료 없음이 84%로, 대부분의 실패는 답을 만드는 단계가 아니라 근거의 부족에서 나왔다",
    "anchors": [
-    "S:We further analyzed the incorrect answers generated by"
+    "S:Retrieval failure was the most",
+    "S:Together, retrieval failure and missing knowledge"
    ]
   }
  ],
  "7": [
   {
-   "lead": "#원인별 예",
-   "ko": "- 검색 실패: 질문의 표현과 문헌의 표현이 다른 경우\n- 자료 없음: 매우 구체적인 공학 실무 질문\n- 추론 오류: 계산 문제(단위 환산 등)",
+   "lead": "#원인별 사례",
+   "ko": "- 검색 실패: 질문의 표현과 원문의 표현이 의미상 어긋난 경우가 많았다\n- 자료 없음: 답이 든 조각이 저장소에 없는 경우로, 매우 구체적인 공학 실무 질문에서 나타났다\n- 추론 오류: 주로 계산 문제에서 나타났다",
    "anchors": [
-    "S:Retrieval failure primarily occurred when the initial retrieval",
-    "S:In addition to retrieval failure, 38% of errors were attributed"
+    "S:This was often associated with a semantic",
+    "S:In these cases, no answer-bearing chunks",
+    "S:These mainly occurred in calculation-based"
    ]
   },
   {
-   "lead": "#검색의 효과를 따로 확인",
-   "ko": "- 단순 RAG 72.80%, 인터넷 검색 68.45%, WaterRAG 80.51%\n- 검색 지표 가운데 문맥 재현율이 0.80에서 0.93으로 가장 크게 올랐다\n- 향상이 답을 쓰는 단계가 아니라 검색에서 나왔다고 해석했다",
+   "lead": "#검색 방식의 비교",
+   "ko": "- 단독 GPT-4.1 대비 WaterRAG 15.6, 단순 RAG 7.89, 인터넷 검색 3.54의 향상\n- 문맥 재현율이 단순 RAG 0.80에서 WaterRAG 0.93으로 가장 크게 올랐다",
    "anchors": [
-    "S:achieved an answer correctness pass rate of 80.51%, compared",
-    "S:Given that retrieval quality directly determines RAG"
+    "S:As shown in Figure 3d, WaterRAG, Naive RAG",
+    "S:In particular, compared with Naive RAG"
+   ]
+  }
+ ],
+ "8": [
+  {
+   "lead": "#검색 구성요소의 효과",
+   "ko": "- 의미 단위로 조각을 나누면 성능이 11.94% 오른다\n- 재순위화를 넣으면 12.98% 오른다\n- 문헌에서 만든 138문항 가운데 120문항에서 표준 답과 같은 문헌을 찾았다(단순 RAG는 92문항)",
+   "anchors": [
+    "S:Relative to fixed token-based segmentation",
+    "S:Likewise, enabling reranking",
+    "S:Among the 138 literature-derived questions, WaterRAG"
+   ]
+  }
+ ],
+ "10": [
+  {
+   "lead": "#한계",
+   "ko": "- 사례 연구는 개념 검증이며 현장 적용이나 운영 검증이 아니다\n- 실제 적용 전에 현장 확인, 시범 시험, 운영자의 평가가 필요하다",
+   "anchors": [
+    "S:Notably, WaterRAG provides evidence-grounded",
+    "S:On-site verification, pilot testing"
    ]
   }
  ],
  "11": [
   {
-   "lead": "#우리 검증에 가져올 것과 다른 점",
-   "ko": "가져올 것\n- LLM으로 문항을 만들고 전문가가 거른다\n- LLM이 답을 표준 답과 비교하여 채점하고, 일부를 사람과 대조한다\n- LLM만 쓴 경우와 비교한다\n- 틀린 답을 세 원인으로 나눈다\n\n다른 점\n- 이 논문은 문서 조각을 검색하고, 우리는 KG와 저장소를 조회한다\n- 이 논문에는 자료에 없는 질문(거절해야 하는 질문)이 없다\n- 지표의 세부 정의와 오류 분류표는 부록에 있어 읽지 못했다",
+   "lead": "#향후 과제",
+   "ko": "- 분야 지식의 구조를 강화하고 실무자와의 상호작용과 반복을 늘려야 한다",
    "anchors": [
-    "S:on advances in foundational models. To approach real expertlevel"
+    "S:Strengthening domain knowledge structures"
    ]
   }
  ]
