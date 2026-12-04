@@ -179,11 +179,13 @@ rect(28, 626, 420, 140, '#fff', '#9aa3b2', 10, 1.5); text(42, 648, '답의 통�
 bars(36, 658, [('소형 모델만', 38.8, 0), ('소형 모델 + 제안 시스템', 64.1, 1), ('GPT-4.1만', 64.9, 0), ('GPT-4.1 + 제안 시스템', 80.5, 1)], 2.3, 22, 176)
 text(42, 758, '소형 모델은 Llama-3.1-8B이다', 10.5, '#555', 'start')
 rect(460, 626, 414, 140, '#fff', RED, 10, 1.5); text(474, 648, '틀린 답의 원인', 13, NAVY, 'start', True)
-o.append('<rect x="474" y="662" width="%.1f" height="24" rx="4" fill="%s"/><rect x="%.1f" y="662" width="%.1f" height="24" rx="4" fill="#c9ced8"/>' % (386 * .38, RED, 474 + 386 * .38 + 3, 386 * .62 - 3))
-text(474 + 386 * .19, 679, '38%', 13, '#fff', bold=True); text(474 + 386 * .69, 679, '그 밖의 원인', 12)
-text(474, 708, '38%: 문헌 저장소에 답이 든 자료가 없는 경우', 11.5, INK, 'start')
-text(474, 726, '추론을 잘못하거나 지어낸 답은 적은 비율', 11.5, INK, 'start')
-text(667, 752, '주된 원인은 검색 대상(문헌 저장소)에 있다', 12, NAVY, bold=True)
+x = 474
+for t, v, c, tc in [('검색 실패 46%', 46, RED, '#fff'), ('자료 없음 38%', 38, '#e08a8a', INK), ('16%', 16, '#c9ced8', INK)]:
+    w = 386 * v / 100; o.append('<rect x="%.1f" y="662" width="%.1f" height="24" rx="4" fill="%s"/>' % (x, w - 3, c)); text(x + w / 2, 679, t, 12, tc, bold=True); x += w
+text(474, 706, '검색 실패: 답이 든 조각이 저장소에 있으나 찾지 못함', 11, INK, 'start')
+text(474, 722, '자료 없음: 저장소에 답이 든 자료가 없음', 11, INK, 'start')
+text(474, 738, '16%: 추론을 잘못하거나 지어낸 답', 11, INK, 'start')
+text(667, 758, '틀린 답의 84%는 답 작성 이전 단계에서 발생', 12, NAVY, bold=True)
 flush('m2', W, H)
 
 # ============================================================ m3. Han 외(2026): 전문가가 답을 읽고 판정한다
@@ -282,6 +284,134 @@ for k, (g, a_, v, col, fc, bad) in enumerate(ROWS):
         x = 468 + j * 100; chip(x, y + 5, 88, 22, t, '#f6d5d5' if j in bad else '#f4f5f7', 11, RED if j in bad else '#c9ced8', RED if j in bad else '#8a94a6', j in bad)
 rect(28, 800, 846, 30, '#f4f5f7', '#9aa3b2', 8, 1.2); text(451, 820, '산출하는 값: 정확도(전체, 질문 범주별, 답의 형태별), 근거 일치율, 오류의 단계별 건수', 12, NAVY, bold=True)
 flush('m4', W, H)
+
+# ============================================================ n4. 본 연구: 검증 세트의 구축
+W, H = 900, 878
+band(8, 158); badge(1, 32, '질문 범주와 답의 형태로 표를 짜고, 칸마다 문항 수를 정한다')
+for j, t in enumerate(['값', '목록', '글']): rect(150 + j * 62, 52, 62, 18, '#eef2f8', '#9aa3b2', 0, 1); text(181 + j * 62, 66, t, 11, NAVY, bold=True)
+for i, t in enumerate(['현재 상태', '과거 상태', '운영행위', '방류 승인', '운영기준', '근거']):
+    y = 70 + i * 14; rect(60, y, 90, 14, '#eef2f8', '#9aa3b2', 0, 1); text(105, y + 11, t, 10)
+    for j in range(3): rect(150 + j * 62, y, 62, 14, '#fff', '#9aa3b2', 0, 1)
+arrow(346, 104, 372, 104)
+for k, (a_, b_) in enumerate([('값', '수위, 방류량, 날짜'), ('목록', '승인 건, 운영 기록'), ('글', '비교, 요약, 판단')]):
+    x = 378 + k * 166; rect(x, 60, 158, 52, '#fff'); rect(x, 60, 158, 22, '#eef2f8'); text(x + 79, 76, a_, 12, NAVY, bold=True); text(x + 79, 101, b_, 11)
+text(627, 50, '답의 형태에 따라 정답을 만드는 방법과 채점 방법이 달라진다', 11, '#555')
+rect(378, 122, 490, 32, '#f6e9ef', dash='5 3'); text(623, 143, '자료에 없는 것을 묻는 질문도 칸마다 넣는다 (정답: 자료에 없음)', 11.5)
+
+band(174, 176); badge(2, 198, '범주마다 질문 틀을 만들고, 빈칸에 실제 값을 채워 질문을 만든다')
+rect(28, 226, 290, 42, '#fdf5e2'); o.append('<rect x="40" y="237" width="44" height="20" rx="3" fill="#fff" stroke="#b08a2e" stroke-dasharray="3 2"/>'); text(62, 252, '댐', 11.5, '#b08a2e'); text(90, 252, '의 홍수기 제한수위는 얼마야?', 12, INK, 'start')
+text(173, 220, '질문 틀: 빈칸이 있는 질문 문장', 10.5, '#555')
+cyl(28, 290, 110, 50, '#fdf5e2', 'KG, 저장소', None)
+for k, t in enumerate(['충주댐', '다른 댐', '다른 댐']):
+    rect(152 + k * 58, 304, 52, 22, '#e9f3e6' if k == 0 else '#f4f5f7', rx=11); text(178 + k * 58, 319, t, 11, INK if k == 0 else '#8a94a6')
+arrow(138, 315, 150, 315, GRN, 1.4); arrow(62, 300, 62, 262, GRN, 1.6)
+text(240, 342, '실제로 있는 값만 넣는다', 10.5, '#555')
+arrow(320, 247, 352, 247)
+for k, t in enumerate(['충주댐의 홍수기 제한수위는 얼마야?', '(다른 댐)의 홍수기 제한수위는 얼마야?', '(다른 댐)의 홍수기 제한수위는 얼마야?']):
+    y = 224 + k * 34; rect(356, y, 280, 28, '#fff' if k == 0 else '#f4f5f7', '#44546a' if k == 0 else '#c9ced8', 6); text(496, y + 19, t, 11.5, INK if k == 0 else '#8a94a6')
+text(496, 340, '틀 하나에서 댐만 바꾸어 여러 질문이 나온다', 10.5, '#555')
+rect(654, 224, 220, 96, '#f6e9ef', dash='5 3'); text(764, 244, '자료에 없는 질문', 12, NAVY, bold=True)
+text(764, 266, '빈칸에 KG에 없는 값을', 11); text(764, 282, '넣어 만든다', 11); text(764, 306, '정답: 자료에 없음', 11.5, RED, bold=True)
+
+band(358, 150); badge(3, 382, '질문마다 정답과 근거를 붙인다')
+rect(28, 402, 500, 98, '#f4faf2', '#9aa3b2', 8, 1.5); text(42, 422, '값, 목록: 자료에서 직접 조회 (시스템을 거치지 않음)', 12, NAVY, 'start', True)
+cyl(42, 428, 130, 68, '#fdf5e2', '자료', '측정, 승인 기록, 규정'); arrow(172, 462, 190, 462, GRN)
+rect(194, 432, 322, 60, '#fff')
+chip(202, 438, 40, 20, '정답', '#cfe6cb', 10.5, bold=True); text(250, 453, '138.0 EL.m', 11.5, INK, 'start')
+chip(202, 465, 40, 20, '근거', '#cfe6cb', 10.5, bold=True); text(250, 480, '운영 규정의 별표, 충주댐 홍수기 제한수위 항목', 10.5, INK, 'start')
+rect(540, 402, 334, 98, '#f4faf2', '#9aa3b2', 8, 1.5); text(554, 422, '글: 사람이 확정', 12, NAVY, 'start', True)
+chip(554, 444, 96, 32, 'LLM이 초안 작성', '#f3e9f5', 10.5, col=PUR); arrow(650, 460, 672, 460, GRN); person(698, 444, ''); text(698, 492, '전문가가 확정', 10.5); arrow(724, 460, 746, 460, GRN); chip(750, 444, 112, 32, '정답(글)과 근거', '#cfe6cb', 11, bold=True)
+
+band(516, 84); badge(4, 540, '전문가가 검토한다')
+person(60, 562, ''); 
+chip(100, 558, 370, 30, '질문 전체: 표현이 자연스러운가, 뜻이 모호하지 않은가', '#fff', 11.5)
+chip(482, 558, 392, 30, '글로 쓴 정답: 내용이 옳은가', '#fff', 11.5)
+
+band(608, 262); badge(5, 632, '질문 틀 단위로 세 묶음으로 나눈다', '같은 틀에서 나온 질문은 한 묶음에만 넣는다')
+COL = ['#eef2f8'] * 5 + ['#fdf5e2'] * 2 + ['#cfe6cb'] * 2
+for k in range(9):
+    x = 60 + k * 86 + (16 if k >= 5 else 0) + (16 if k >= 7 else 0); rect(x, 654, 78, 26, COL[k], rx=5); text(x + 39, 672, '틀 %s' % 'ABCDEFGHI'[k], 11.5)
+for x1, x2, cx in [(60, 482, 271), (506, 670, 588), (694, 858, 776)]:
+    o.append('<path d="M%s,686 v8 h%s v-8" fill="none" stroke="#44546a" stroke-width="1.5"/>' % (x1, x2 - x1)); arrow(cx, 694, cx, 712, sw=1.5)
+for x, w, c, a_, b_, c_ in [(60, 422, '#eef2f8', '학습용', 'sLLM에게 보여 주는 질문과 정답', '미세조정 자료나 프롬프트의 예시로 쓴다'), (506, 164, '#fdf5e2', '검증용', '고칠 때마다 채점', '틀린 답을 보고 수정한다'), (694, 164, '#cfe6cb', '시험용', '마지막에 한 번 채점', '이 값을 지표로 보고한다')]:
+    rect(x, 714, w, 78, c); text(x + w / 2, 736, a_, 13.5, NAVY, bold=True); text(x + w / 2, 758, b_, 11.5); text(x + w / 2, 778, c_, 10.5, '#555')
+rect(60, 804, 798, 54, '#fff', '#9aa3b2', 8, 1.2)
+text(459, 825, '같은 틀의 질문이 학습용과 시험용에 함께 있으면, 시스템이 문장의 형태만 익혀도 답을 맞출 수 있다.', 11.5)
+text(459, 845, '이 경우 정확도가 실제보다 높게 나오므로, 틀을 기준으로 묶음을 나눈다.', 11.5, NAVY, bold=True)
+flush('n4', W, H)
+
+# ============================================================ n5. 본 연구: 채점과 판정, 지표
+W, H = 900, 646
+_i = len(o)
+band(250, 312); badge(1, 274, '시스템이 답하고, 답과 근거를 각각 정답과 비교한다')
+rect(28, 298, 846, 100, '#f4f5f7', '#9aa3b2', 10, 1.5); text(42, 318, '본 연구의 시스템', 13.5, NAVY, 'start', True)
+chip(44, 352, 60, 34, '질문')
+ST = [('질의 해석', '#f3e9f5', 'sLLM', PUR), ('근거 조회', '#fdf5e2', '규칙으로 KG와 저장소를 조회', '#44546a'), ('근거 정리', '#eef2f8', '출처 번호를 붙임', '#44546a'), ('응답', '#f3e9f5', 'sLLM', PUR)]
+for k, (t, c, u, uc) in enumerate(ST):
+    x = 140 + k * 186; rect(x, 352, 120, 34, c, rx=6); text(x + 60, 374, t, 12.5); text(x + 60, 344, u, 10.5, uc); arrow(x - 64 if k else 104, 369, x - 2, 369, sw=1.5)
+o.append('<line x1="386" y1="364" x2="386" y2="372" stroke="#44546a" stroke-width="0"/>')
+arrow(386, 386, 386, 420); arrow(758, 386, 758, 420)
+card(291, 422, 190, 40, '#fdf5e2', '시스템이 찾은 근거'); card(663, 422, 190, 40, '#eef2f8', '시스템의 답')
+for cx, t in [(386, '근거가 같은가'), (758, '답이 같은가')]:
+    o.append('<path d="M%s,486 l72,28 l-72,28 l-72,-28 z" fill="#fff" stroke="#1f3a5f" stroke-width="2.2"/>' % cx); text(cx, 519, t, 12, NAVY, bold=True); arrow(cx, 462, cx, 485)
+card(60, 494, 190, 40, '#cfe6cb', '정답의 근거'); arrow(250, 514, 312, 514, GRN)
+card(530, 494, 110, 40, '#cfe6cb', '정답'); arrow(640, 514, 684, 514, GRN)
+text(155, 550, '자료 이름, 대상, 시점, 항목', 10.5, '#555')
+text(720, 556, '값, 목록: 프로그램이 비교 / 글: LLM 채점, 일부는 사람과 대조', 10.5, '#555')
+
+band(580, 300); badge(2, 604, '두 비교의 결과로 판정하고, 틀린 답은 발생한 단계를 구분한다')
+text(84, 634, '근거', 12, NAVY, bold=True); text(160, 634, '답', 12, NAVY, bold=True); text(330, 634, '판정', 12, NAVY, bold=True); text(668, 634, '오류가 발생한 단계', 12, NAVY, bold=True)
+ROWS = [('o', 'o', '정답', GRN, '#cfe6cb', []), ('x', 'x', '질의 해석 또는 근거 조회의 오류', RED, '#f6d5d5', [0, 1]), ('o', 'x', '응답의 오류', RED, '#f6d5d5', [3]), (None, None, '질의 해석의 오류 (범위 확인)', RED, '#f6d5d5', [0])]
+for k, (g, a_, v, col, fc, bad) in enumerate(ROWS):
+    y = 644 + k * 38; rect(28, y, 846, 32, '#fff', '#c9ced8', 6, 1.2)
+    if g: (mo if g == 'o' else mx)(84, y + 16); (mo if a_ == 'o' else mx)(160, y + 16)
+    else: text(122, y + 20, '자료에 없는 질문에 답함', 11)
+    arrow(196, y + 16, 216, y + 16, sw=1.4); chip(220, y + 4, 222, 24, v, fc, 11.5, col, col, True)
+    for j, t in enumerate(['질의 해석', '근거 조회', '근거 정리', '응답']):
+        x = 468 + j * 100; chip(x, y + 5, 88, 22, t, '#f6d5d5' if j in bad else '#f4f5f7', 11, RED if j in bad else '#c9ced8', RED if j in bad else '#8a94a6', j in bad)
+text(451, 812, '산출하는 지표', 12, NAVY, bold=True)
+for k, (a_, b_) in enumerate([('정확도', '정답과 같은 답의 비율'), ('거절 정확도', '자료에 없는 질문을 거절한 비율'), ('근거 일치율', '정답의 근거를 찾은 비율'), ('오류의 단계별 건수', '틀린 답을 단계별로 센 수')]):
+    x = 28 + k * 213; rect(x, 822, 207, 46, '#f4faf2', GRN, 8, 1.4); text(x + 103, 841, a_, 12.5, GRN, bold=True); text(x + 103, 859, b_, 10.5)
+o[_i:] = ['<g transform="translate(0,-242)">'] + o[_i:] + ['</g>']
+flush('n5', W, H)
+
+# ============================================================ n6. 본 연구: 검증 결과의 환류
+W, H = 900, 520
+band(8, 504)
+text(451, 34, '검증 결과에서 틀린 답을 단계별로 나누고, 해당 단계를 고친 뒤 같은 질문으로 다시 채점한다', 13.5, NAVY, bold=True)
+chip(28, 78, 100, 40, '검증용 질문', '#fdf5e2', 12, bold=True)
+rect(150, 52, 560, 92, '#f4f5f7', '#9aa3b2', 10, 1.5); text(164, 72, '본 연구의 시스템', 12.5, NAVY, 'start', True)
+for k, (t, c) in enumerate([('질의 해석', '#f3e9f5'), ('근거 조회', '#fdf5e2'), ('근거 정리', '#eef2f8'), ('응답', '#f3e9f5')]):
+    x = 164 + k * 136; rect(x, 82, 118, 34, c, rx=6); text(x + 59, 104, t, 12.5); arrow(x - 18 if k else 128, 99, x - 2, 99, sw=1.5)
+arrow(690, 99, 732, 99, sw=1.5)
+card(736, 72, 138, 54, '#eef2f8', '채점', '답과 근거를 비교')
+arrow(805, 126, 805, 186)
+rect(722, 188, 152, 96, '#fff', RED, 8, 1.6); text(798, 208, '채점 결과', 12.5, NAVY, bold=True); text(798, 230, '지표', 11.5); text(798, 248, '오류의 단계별 건수', 11.5); text(798, 272, '그림 5의 판정', 10, '#555')
+FX = [(223, '질의 해석의 오류', ['프롬프트와 예시를', '수정한다']), (359, '근거 조회의 오류', ['조회 규칙을 수정하고,', '빠진 자료를 보충한다']), (631, '응답의 오류', ['프롬프트를', '수정한다'])]
+for cx, a_, bl in FX:
+    x = cx - 64; rect(x, 196, 128, 80, '#fff', RED, 8, 1.4); rect(x, 196, 128, 24, '#f6d5d5', RED, 8, 1.4); text(cx, 213, a_, 11.5, RED, bold=True)
+    for j, t in enumerate(bl): text(cx, 242 + j * 16, t, 11)
+    o.append('<line x1="%s" y1="196" x2="%s" y2="124" stroke="%s" stroke-width="2" stroke-dasharray="5 3"/><path d="M%s,126 l6,-10 l6,10 z" fill="%s"/>' % (cx, cx, RED, cx - 6, RED))
+    text(cx + 8, 166, '고침', 10.5, RED, 'start')
+o.append('<line x1="722" y1="236" x2="699" y2="236" stroke="%s" stroke-width="2"/><path d="M701,230 l-10,6 l10,6 z" fill="%s"/>' % (RED, RED))
+for x1, x2 in [(567, 427), (295, 291)]:
+    o.append('<line x1="%s" y1="236" x2="%s" y2="236" stroke="%s" stroke-width="1.6" stroke-dasharray="4 3"/>' % (x1, x2, RED))
+o.append('<path d="M159,236 H78 V124" fill="none" stroke="%s" stroke-width="2.2"/><path d="M72,126 l6,-10 l6,10 z" fill="%s"/>' % (NAVY, NAVY))
+text(84, 262, '고친 뒤 같은', 11, NAVY, bold=True); text(84, 278, '질문으로 다시 채점', 11, NAVY, bold=True)
+rect(28, 312, 846, 184, '#fbfbfc', '#9aa3b2', 10, 1.2)
+text(42, 334, '수정할 때마다 지표를 비교한다', 12.5, NAVY, 'start', True)
+for k, h in enumerate([34, 52, 62, 64]):
+    x = 70 + k * 74; o.append('<rect x="%s" y="%s" width="44" height="%s" rx="3" fill="%s"/>' % (x, 440 - h, h, '#8a94a6' if k < 3 else GRN)); text(x + 22, 458, ['처음', '수정 1', '수정 2', '수정 3'][k], 10.5)
+o.append('<line x1="56" y1="440" x2="370" y2="440" stroke="#44546a" stroke-width="1.5"/>')
+text(210, 480, '막대의 높이는 설명을 위한 모양이며 실제 값이 아니다', 10, '#555')
+arrow(372, 410, 420, 410)
+rect(424, 352, 190, 116, '#fff'); text(519, 376, '지표가 더 오르지 않으면', 12, NAVY, bold=True); text(519, 400, '수정을 멈춘다', 11.5)
+o.append('<line x1="440" y1="414" x2="598" y2="414" stroke="#c9ced8"/>'); text(519, 436, '검증용 질문은 여기까지만', 10.5, '#555'); text(519, 452, '쓴다', 10.5, '#555')
+arrow(614, 410, 650, 410)
+chip(654, 372, 96, 36, '시험용 질문', '#cfe6cb', 12, bold=True); text(702, 428, '한 번만 채점', 11); arrow(750, 390, 772, 390, GRN)
+rect(776, 356, 86, 68, '#f4faf2', GRN, 8, 1.6); text(819, 384, '보고하는', 12, GRN, bold=True); text(819, 402, '지표', 12, GRN, bold=True)
+text(758, 458, '시험용 질문의 결과로는', 10.5, '#555'); text(758, 474, '시스템을 고치지 않는다', 10.5, '#555')
+flush('n6', W, H)
 
 open(os.path.join(OUT, 'sysval_v9.html'), 'w', encoding='utf-8').write(
     "<!doctype html><html><head><meta charset='utf-8'><style>body{margin:0;background:#fff}div{margin-bottom:30px}svg text{font-family:'WenQuanYi Zen Hei','Noto Sans CJK KR',sans-serif}</style></head><body>%s</body></html>" % ''.join(DIVS))
