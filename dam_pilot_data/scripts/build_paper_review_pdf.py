@@ -173,6 +173,10 @@ def anchor_finder(src, W):
     pdf = PDF(src); pages = pdf.pages()
     COLS = ((37.6, 289.0), (306.6, 557.7))
     TOP = 745
+    two = os.environ.get('PR_COLS')            # 2단 편집에서 열의 위치가 다른 학술지(예: ACS): "왼쪽열 시작,끝,오른쪽열 시작,끝" (예: 51.5,288.6,315.4,552.5)
+    if two:
+        a0, a1, b0, b1 = (float(x) for x in two.split(','))
+        COLS = ((a0, a1), (b0, b1))
     one = os.environ.get('PR_ONECOL')          # 1단 편집 논문(예: CEUR): "왼쪽끝,오른쪽끝,머리말경계" (예: 72,523,790)
     if one:
         OL, OR, TOP = (float(x) for x in one.split(','))

@@ -3,6 +3,7 @@
 Zhai, M., Zeng, Q., Qiu, R., Li, J., Zhu, Q., Waite, T. D., Ni, B.-J., Duan, H. (2026). WaterRAG: A Multiagent Retrieval-Augmented Generation
 Framework to Support Water Industry Transitions to Net-Zero. Environmental Science & Technology, 60, 11529-11541. https://doi.org/10.1021/acs.est.5c15806
 사용: python3 zhai2026_review.py <요지.json> <메모.json> <메모_정리.md>
+PDF를 만들 때는 열 위치를 PR_COLS=51.5,288.6,315.4,552.5 로 준다(ACS 2단 편집).
 요지는 문단마다 전문을 옮기지 않고 요지만 적었다. 메모의 anchors 'S:문구'는 원문에서 그 문구가 있는 문단을 형광펜으로 칠한다.
 읽은 범위: 본문 1~11쪽. 부록(Supporting Information)은 읽지 않았다."""
 import json, sys
@@ -53,6 +54,9 @@ P(11, '#시사점', '일반 LLM은 하수처리 분야에서 지식의 한계가
 E(1, '연구 목적',
   '- 하수처리 분야의 질문에 문헌 근거로 답하는 시스템(WaterRAG)을 만들었다\n- 논문 7,637편과 공학 자료 11종을 저장소로 쓴다\n- 질문 370개로 검증했고 답의 정확성 통과율은 80.5%이다\n- LLM만 쓴 경우(GPT-4.1, 64.9%)보다 높다',
   'S:Therefore, we introduce WaterRAG, a multiagent retrieval-augmented', 'S:questions, WaterRAG achieved an 80.5% answer correctness rate')
+E(1, '연구 배경',
+  '- 탄소중립에 필요한 근거가 수천 편의 논문과 공학 문서에 흩어져 있다\n- 일반 LLM은 전문 분야의 지식이 부족하여 복잡한 공학 문제를 풀지 못한다',
+  'S:is scattered across thousands of newly published scientific', 'S:Large language models (LLMs) have transformed how')
 E(2, '미세조정 대신 검색을 쓰는 이유',
   '- 미세조정은 지식이 모델 안에 암묵적으로 들어가 학습이 어렵고 지어낸 답이 나오기 쉽다\n- 검색 증강 생성은 밖에서 찾아온 자료를 근거로 답하고 출처를 제시한다\n→ 우리 시스템도 KG와 저장소에서 근거를 찾아 답하고 출처 번호를 붙인다',
   'S:Although recent studies have embedded domain knowledge', 'S:Beyond fine-tuning, retrieval-augmented generation (RAG)')
