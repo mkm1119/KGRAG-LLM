@@ -105,9 +105,9 @@ X_G, W_G = 10230000, 1230000                    # 모의실행
 
 # 위쪽 구분 띠
 rect(BX, HY, DIV - 40000 - BX, HH, BASE, BASE_LN)
-text(BX, HY, DIV - 40000 - BX, HH, ['본 용역에서 제시한 구성'])
+text(BX, HY, DIV - 40000 - BX, HH, ['본 용역에서 제시한 통합 파이프라인(안)'])
 rect(DIV + 40000, HY, BX + BW - DIV - 40000, HH, ADD, ADD_LN, 12700)
-text(DIV + 40000, HY, BX + BW - DIV - 40000, HH, ['후속 연구개발에서 추가하는 구성'])
+text(DIV + 40000, HY, BX + BW - DIV - 40000, HH, ['후속 연구개발에서 확장하는 구성'])
 
 # 세 계층
 for y, h, name in zip(BY, BH, ['지식기반 계층', '검색 계층', '응답 계층']):
@@ -164,7 +164,7 @@ line(X_C, M3, X_A + W_A, M3)
 # 머리 띠 문장
 head = [s for s in slide.shapes if s.shape_id == 1604][0]
 r = head.text_frame.paragraphs[0].runs
-r[0].text = '본 용역의 통합 파이프라인(안) 위에 KG 기반 Context Engineering과 Agent Harness, 계산·모의실행 Tool을 더한 구조'
+r[0].text = '본 용역의 통합 파이프라인(안)을 KG 기반 Context Engineering, Agent Harness, 계산·모의실행 Tool로 확장한 구조'
 for x in r[1:]:
     x.text = ''
 
