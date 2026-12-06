@@ -52,11 +52,11 @@ def run(t, bold, color='2B2B2B', sz=1100):
             f'<a:t>{t}</a:t></a:r>')
 
 
-def text(x, y, w, h, lines, algn='ctr', anchor='ctr', bold_first=True, color='2B2B2B', sz=1100):
+def text(x, y, w, h, lines, algn='ctr', anchor='ctr', bold_first=True, color='2B2B2B', sz=1100, sub=1000, bold_all=False):
     ps = ''
     for i, t in enumerate(lines):
-        ps += (f'<a:p><a:pPr algn="{algn}"><a:lnSpc><a:spcPct val="125000"/></a:lnSpc><a:buNone/></a:pPr>'
-               f'{run(t, bold_first and i == 0, color, sz)}</a:p>')
+        ps += (f'<a:p><a:pPr algn="{algn}"><a:lnSpc><a:spcPct val="110000"/></a:lnSpc><a:buNone/></a:pPr>'
+               f'{run(t, bold_all or (bold_first and i == 0), color, sz if (i == 0 and bold_first) else min(sz, sub))}</a:p>')
     put(f'<p:sp {NS}><p:nvSpPr><p:cNvPr id="{nid()}" name="Text"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>'
         f'<p:spPr><a:xfrm><a:off x="{x}" y="{y}"/><a:ext cx="{w}" cy="{h}"/></a:xfrm>'
         f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>'
@@ -83,76 +83,83 @@ def line(x1, y1, x2, y2, head=True, tail=False, dash=False):
         f'<a:ln w="15875"><a:solidFill><a:srgbClr val="{LINE}"/></a:solidFill>{d}{he}{te}</a:ln></p:spPr></p:cxnSp>')
 
 
-# ── 배치 ──────────────────────────────────────────────
-BX, BW, BH, GAP = 603504, 10981944, 1080000, 70000
-BY = [2112264 + i * (BH + GAP) for i in range(3)]
-H = 740000
-RY = [y + 250000 for y in BY]                 # 각 계층 안의 상자 위쪽
-MID = [y + H // 2 for y in RY]
+# ── 배치: 왼쪽 = 본 용역에서 제시한 구성, 오른쪽 = 후속 연구개발에서 추가하는 구성 ──
+BX, BW = 603504, 10981944
+DIV = 5540000                                   # 좌우 경계
+HY, HH = 2112264, 260000                        # 위쪽 구분 띠
+BH = [890000, 1380000, 720000]
+BY = [2422264, 2422264 + 890000 + 40000, 2422264 + 890000 + 1380000 + 80000]
+H1 = H2 = H3 = 580000
+B1 = BY[0] + 250000                             # 지식기반 계층 상자(위에 묶음 이름 자리)
+T2 = BY[1] + 70000                              # 검색 계층 윗줄
+U2 = T2 + H2 + 80000                            # 검색 계층 아랫줄
+B3 = BY[2] + 70000                              # 응답 계층 상자
 
-X_OP, W_OP = 740778, 1350000
-X_LLM, W_LLM = 2290778, 1600000
-X_PLAN, W_PLAN = 4090778, 1450000
-X_HAR, W_HAR = 5690778, 1750000
-W_T, G_T = 1230000, 50000
-X_T = [7590778 + i * (W_T + G_T) for i in range(3)]
-T_END = X_T[2] + W_T
+X_A, W_A = 1440000, 1290000                     # 지식기반 구성 / 운영자 인터페이스
+X_B, W_B = 2790000, 1300000                     # 문서·관측·예측자료 / 검색·조회
+X_C, W_C = 4200000, 1250000                     # 댐 운영 KG / 도메인 특화 LLM
+X_D, W_D = 5640000, 1250000                     # Action / 실행계획
+X_E, W_E = 7020000, 1700000                     # Agent Harness
+X_F, W_F = 8850000, 1280000                     # 계산·비교
+X_G, W_G = 10230000, 1230000                    # 모의실행
+
+# 위쪽 구분 띠
+rect(BX, HY, DIV - 40000 - BX, HH, BASE, BASE_LN)
+text(BX, HY, DIV - 40000 - BX, HH, ['본 용역에서 제시한 구성'])
+rect(DIV + 40000, HY, BX + BW - DIV - 40000, HH, ADD, ADD_LN, 12700)
+text(DIV + 40000, HY, BX + BW - DIV - 40000, HH, ['후속 연구개발에서 추가하는 구성'])
 
 # 세 계층
-for y, name in zip(BY, ['지식기반 계층', '검색 계층', '응답 계층']):
-    rect(BX, y, BW, BH, 'F6F8FB')
-    text(BX + 45758, y + 20000, 1500000, 205911, [name], algn='l', color='003B71')
+for y, h, name in zip(BY, BH, ['지식기반 계층', '검색 계층', '응답 계층']):
+    rect(BX, y, BW, h, 'F6F8FB')
+    text(BX + 30000, y, 820000, h, name.split(), bold_all=True, color='003B71', sub=1100)
+line(DIV, BY[0], DIV, BY[2] + BH[2], head=False, dash=True)
 
-# KG 기반 Context Engineering 묶음(지식기반 계층의 KG와 검색 계층의 LLM)
-CX, CW = X_LLM - 70000, (X_PLAN + W_PLAN) - X_LLM + 140000
-rect(CX, BY[0] + 15000, CW, RY[1] + H + 60000 - (BY[0] + 15000), None, ADD_LN, 15875, dash=True)
-text(X_LLM, BY[0] + 20000, CW - 140000, 205911, ['KG 기반 Context Engineering'], color='7A5A12')
+# KG 기반 Context Engineering 묶음
+CX, CY = X_C - 60000, BY[0] + 15000
+rect(CX, CY, X_D + W_D + 60000 - CX, T2 + H2 + 25000 - CY, None, ADD_LN, 15875, dash=True)
+text(X_C, BY[0] + 30000, X_D + W_D - X_C, 205911, ['KG 기반 Context Engineering'], color='7A5A12')
 
 # 1) 지식기반 계층
-box(X_OP, RY[0], W_OP, H, ['지식기반 구성', '원자료 수집', '전처리'])
-box(X_LLM, RY[0], W_LLM, H, ['댐 운영 KG', '변수·요구정보', '근거 연결'])
-box(X_LLM + W_LLM, RY[0], X_PLAN + W_PLAN - X_LLM - W_LLM, H, ['Action', '입력 의존관계'], kind='add', bold_first=False)
-box(X_T[0], RY[0], W_T, H, ['문서·관측', '예측자료'], bold_first=False)
-box(X_T[1], RY[0], W_T, H, ['계산 함수', '운영기준'], kind='add', bold_first=False)
-box(X_T[2], RY[0], W_T, H, ['WIOS 모형', '시나리오'], kind='add', bold_first=False)
-line(X_OP + W_OP, MID[0], X_LLM, MID[0])
+box(X_A, B1, W_A, H1, ['지식기반 구성', '원자료 수집', '전처리'])
+box(X_B, B1, W_B, H1, ['문서·관측·예측자료'], bold_first=False)
+box(X_C, B1, W_C, H1, ['댐 운영 KG', '변수·요구정보', '근거 연결'])
+box(X_D, B1, W_D, H1, ['Action', '입력 의존관계'], kind='add', bold_first=False)
+box(X_F, B1, W_F, H1, ['계산 함수', '운영기준'], kind='add', bold_first=False)
+box(X_G, B1, W_G, H1, ['WIOS 모형', '시나리오'], kind='add', bold_first=False)
+line(X_A + W_A, B1 + H1 // 2, X_B, B1 + H1 // 2)
+line(X_C + W_C, B1 + H1 // 2, X_D, B1 + H1 // 2, head=False)
 
 # 2) 검색 계층
-OP_H = RY[2] + H - RY[1]
-box(X_OP, RY[1], W_OP, H, ['운영자 인터페이스', '질문·조건 입력'], kind='plain')
-box(X_LLM, RY[1], W_LLM, H, ['도메인 특화 LLM', '질문 해석', '필요 정보 식별'])
-box(X_PLAN, RY[1], W_PLAN, H, ['실행계획', '후보 구성'], kind='add')
-box(X_HAR, RY[1], W_HAR, OP_H,
-    ['Agent Harness', '자료·입력·권한·조건 검증', '→ 승인된 Action 실행', '출력 검증·호출한도', '실행 기록'], kind='add', sz=1000)
-rect(X_T[0] - 45000, RY[1] - 45000, T_END - X_T[0] + 90000, H + 90000, 'FFFFFF')
-box(X_T[0], RY[1], W_T, H, ['검색·조회', '검색 Agent', '조회 Tool'])
-box(X_T[1], RY[1], W_T, H, ['계산·비교', '계산 Tool', '비교 Agent'], kind='add')
-box(X_T[2], RY[1], W_T, H, ['모의실행', 'WIOS Adapter'], kind='add')
-line(X_OP + W_OP, MID[1], X_LLM, MID[1])
-line(X_LLM + W_LLM, MID[1], X_PLAN, MID[1])
-line(X_PLAN + W_PLAN, MID[1], X_HAR, MID[1])
-line(X_HAR + W_HAR, MID[1], X_T[0] - 45000, MID[1])
-for x in (X_LLM + W_LLM // 2, X_PLAN + W_PLAN // 2):        # KG ↔ LLM
-    line(x, RY[0] + H, x, RY[1], head=False)
-for x in X_T:                                               # Tool ↔ 자료
-    line(x + W_T // 2, RY[0] + H, x + W_T // 2, RY[1] - 45000, head=False)
+M2, N2 = T2 + H2 // 2, U2 + H2 // 2
+box(X_A, T2, W_A, H2, ['운영자 인터페이스', '질문·조건 입력'], kind='plain')
+box(X_C, T2, W_C, H2, ['도메인 특화 LLM', '질문 해석', '필요 정보 식별'])
+box(X_B, U2, W_B, H2, ['검색·조회', '검색 Agent', '조회 Tool'])
+box(X_D, T2, W_D, H2, ['실행계획', '후보 구성'], kind='add')
+box(X_E, T2, W_E, U2 + H2 - T2,
+    ['Agent Harness', '자료·입력·권한·조건 검증', '→ 승인된 Action 실행', '출력 검증·호출한도', '실행 기록'], kind='add')
+box(X_F, T2, W_F, H2, ['계산·비교', '계산 Tool', '비교 Agent'], kind='add')
+box(X_G, T2, W_G, H2, ['모의실행', 'WIOS Adapter'], kind='add')
+box(X_F, U2, W_F, H2, ['확인 요청', '또는 보류'], kind='add')
+line(X_A + W_A, M2, X_C, M2)
+line(X_C + W_C, M2, X_D, M2)
+line(X_D + W_D, M2, X_E, M2)
+line(X_E + W_E, M2, X_F, M2)
+line(X_F + W_F, M2, X_G, M2, head=False)
+line(X_E, N2, X_B + W_B, N2)                                # Harness → 검색·조회
+line(X_E + W_E, N2, X_F, N2)                                # Harness → 확인 요청
+line(X_B + W_B // 2, B1 + H1, X_B + W_B // 2, U2, head=False)
+for x in (X_C + W_C // 2, X_D + W_D // 2, X_F + W_F // 2, X_G + W_G // 2):
+    line(x, B1 + H1, x, T2, head=False)
 
 # 3) 응답 계층
-box(X_OP, RY[2], W_OP, H, ['운영자 인터페이스', '근거·결과 확인'], kind='plain')
-box(X_PLAN, RY[2], W_PLAN, H, ['검증된 결과', '근거·실행 기록'], kind='add')
-box(X_LLM, RY[2], W_LLM, H, ['근거 기반 응답', '출처 번호 포함'])
-box(X_T[0], RY[2], W_T, H, ['확인 요청', '또는 보류'], kind='add')
-line(X_HAR, MID[2], X_PLAN + W_PLAN, MID[2])
-line(X_PLAN, MID[2], X_LLM + W_LLM, MID[2])
-line(X_LLM, MID[2], X_OP + W_OP, MID[2])
-line(X_HAR + W_HAR, MID[2], X_T[0], MID[2])
-
-# 범례
-LX, LW, LH = X_T[1], T_END - X_T[1], 300000
-rect(LX, RY[2], LW, LH, BASE, BASE_LN)
-text(LX, RY[2], LW, LH, ['본 용역에서 제시한 구성'], bold_first=False)
-rect(LX, RY[2] + H - LH, LW, LH, ADD, ADD_LN, 12700)
-text(LX, RY[2] + H - LH, LW, LH, ['후속 연구개발에서 추가하는 구성'], bold_first=False)
+M3 = B3 + H3 // 2
+box(X_A, B3, W_A, H3, ['운영자 인터페이스', '근거·결과 확인'], kind='plain')
+box(X_C, B3, W_C, H3, ['근거 기반 응답', '출처 번호 포함'])
+box(X_E, B3, W_E, H3, ['검증된 결과', '근거·실행 기록'], kind='add')
+line(X_E + W_E // 2, U2 + H2, X_E + W_E // 2, B3)
+line(X_E, M3, X_C + W_C, M3)
+line(X_C, M3, X_A + W_A, M3)
 
 # 머리 띠 문장
 head = [s for s in slide.shapes if s.shape_id == 1604][0]
