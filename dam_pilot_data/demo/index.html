@@ -81,6 +81,8 @@ form button:disabled{background:#9aa6b5;cursor:default}
  <aside>
   <h1>댐 운영 질의응답 <span id="mode" class="mode">live</span></h1>
   <p class="lead">질문을 범용 LLM이 해석하면, 지식그래프(KG)와 측정·문서 저장소에서 근거를 찾아 출처 번호를 붙여 답합니다. 출처 번호를 누르면 원문이 보입니다.</p>
+  <h2>예시 질문 (누르면 질문합니다)</h2>
+  <div class="ex" id="ex"></div>
   <h2>답변 범위</h2>
   <table class="scope">
    <tr><th>분야</th><td>댐 운영 (K-water 댐 4개)</td></tr>
@@ -118,6 +120,8 @@ let busy=false;
 fetch('/api/config').then(r=>r.json()).then(c=>{
   $('#mode').textContent=c.mode==='live'?'실시간 실행':'재생 모드'; if(c.mode!=='live')$('#mode').classList.add('replay');
   $('#scope').innerHTML='<tr><th>댐</th><th>측정값</th><th>승인</th><th>운영<br>행위</th><th>제한<br>수위</th></tr>'+c.scope.map(d=>'<tr><th>'+esc(d.dam)+'</th><td>'+esc(d.mea).replace(' ~ ','<br>~ ')+'</td><td>'+(d.apr?d.apr+'건<br><small>'+esc(d.apr_range).replace(' ~ ','~')+'</small>':'없음')+'</td><td>'+(d.opr?d.opr+'건':'없음')+'</td><td>'+(d.cri?'있음':'없음')+'</td></tr>').join('');
+  $('#ex').innerHTML=(c.examples||[]).map(q=>'<button type="button">'+esc(q)+'</button>').join('');
+  $('#ex').querySelectorAll('button').forEach(x=>x.onclick=()=>{if(!busy)ask(x.textContent)});
   if(c.latest)$('#notes').innerHTML=$('#notes').innerHTML.replace('저장된 마지막 시각','저장된 마지막 시각('+esc(c.latest)+')');
 });
 $('#f').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)ask(q)};
