@@ -100,7 +100,40 @@ def intent_llm(question):
             raw += '\n--- 시점 재시도 ---\n' + raw2
             if j2 is not None and not d2:
                 j = j2
+    if os.environ.get('INTENT_REFINE') == '1' and j and j.get('intent'):
+        j, notes = refine_intent(question, j)
+        if notes:
+            raw += '\n--- 코드 보정 ---\n' + '\n'.join(notes)
     return raw, j
+
+
+# 질문 해석 보정(환경변수 INTENT_REFINE=1일 때만). LLM이 고른 의도에 답에 필요한 짝을 채우고, 질문에 없는 기간을 지어낸 경우 "전체"로 되돌린다.
+EVENT_TIME = re.compile(r'(방류|개방|수문\s*조작)[^?.]{0,12}(했을\s*때|할\s*때|시작했|시작할|당시|시점)')
+TIME_WORD = re.compile(r'\d{2,4}\s*년|\d{1,2}\s*월|\d{1,2}\s*일|\d{1,2}\s*시|\d{4}-\d{1,2}|오늘|어제|그제|그저께|내일|지난|작년|재작년|올해|금년|이번|저번|최근|요즘|일주일|한\s*달|개월|며칠|이맘때'
+                       r'|\d+\s*(주|달|년)|현재|지금|방금|홍수기|장마|여름|겨울|봄|가을')
+ORDER = ['CQ1', 'CQ2', 'CQ3', 'CQ4', 'CQ5', 'CQ6']
+
+
+def refine_intent(question, j):
+    its = list(j.get('intent') or []); notes = []
+
+    def add(c, why):
+        if c not in its:
+            its.append(c); notes.append('%s 추가: %s' % (c, why))
+    if re.search('비슷|유사', question):
+        if re.search('지금|현재', question):
+            add('CQ1', '비슷한 과거 사례를 찾으려면 현재 상태가 필요')
+        for c in ('CQ2', 'CQ3', 'CQ4'):
+            add(c, '비슷한 과거 사례는 운영행위, 그 시각의 상태, 승인이 함께 필요')
+    if 'CQ2' in its and 'CQ3' not in its and EVENT_TIME.search(question):
+        add('CQ3', '운영 시점의 상태를 물었으므로 운영행위의 시각이 필요')
+    if '승인' in question and ('CQ2' in its or 'CQ3' in its):
+        add('CQ4', '질문이 승인을 언급')
+    out = dict(j); out['intent'] = [c for c in ORDER if c in its]
+    if isinstance(j.get('period'), dict) and not TIME_WORD.search(question):
+        out['period'] = '전체'; out.pop('period2', None)
+        notes.append('period를 "전체"로: 질문에 시점이 없는데 %s가 나옴' % json.dumps(j['period'], ensure_ascii=False))
+    return out, notes
 
 
 TAG = re.compile(r'\[([^\[\]\n]{1,60})\]')
