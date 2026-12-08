@@ -165,7 +165,47 @@ def answer_llm(question, bundle):
         LAST_CITE.update({'retry': True, 'bad_final': bad2, 'n_ok_final': len(ok2)})
         if len(bad2) < len(bad) or (ok2 and not ok):
             ans = ans2
+    if os.environ.get('ANSWER_CLEAN') == '1':
+        ans, removed = clean_answer(ans, bundle)
+        LAST_CITE.update({'cleaned': removed})
     return ans
+
+
+# 답변 다듬기(환경변수 ANSWER_CLEAN=1일 때만). 근거 묶음에 없는 출처 표시를 지우고, 판단 부분에서 추정 표현이 든 줄을 지운다.
+GUESS = re.compile(r'것으로 보(인|입)|추정|가능성|때문|일반적으로|[으]?로 판단(된|됩)|의미한다|의미합니다|필요함을|필요합니다|필요하다|해야 (한다|합니다)')
+JUDGE_HEAD = re.compile(r'^[\s#*>\-\d.]*판단[\s*:：]*$')
+OTHER_HEAD = re.compile(r'^[\s#*>\-]*(근거|참고|기타)[^\n]{0,12}$')
+
+
+def clean_answer(answer, bundle):
+    _, _, valid = cite_check(answer, bundle)
+    removed = {'cites': [], 'lines': []}
+
+    def drop(m):
+        x = m.group(1)
+        if x in valid or not (ID.match(x) or re.match(r'^(CQ\d|근거\s*\d|원칙|자료에 없음|출처)', x)):
+            return m.group(0)
+        removed['cites'].append(x); return ''
+    out, in_judge = [], False
+    for line in (answer or '').split('\n'):
+        line = TAG.sub(drop, line)
+        line = re.sub(r'\(\s*근거\s*[:：]?\s*[,\s]*\)', '', line)                 # 번호가 다 지워진 "(근거: )"
+        line = re.sub(r',\s*(?=[,)])|(?<=[(:])\s*,\s*', '', line)                   # 남은 쉼표
+        bare = re.sub(r'[*_`]', '', line).strip()
+        if JUDGE_HEAD.match(bare):
+            in_judge = True
+        elif in_judge and (bare.startswith('#') or bare == '---') and '판단' not in bare and OTHER_HEAD.match(bare):
+            in_judge = False
+        if in_judge and not JUDGE_HEAD.match(bare) and GUESS.search(bare):
+            removed['lines'].append(bare[:80]); continue
+        out.append(line)
+    # 판단 제목 아래에 내용이 하나도 남지 않으면 제목도 지운다
+    res = []
+    for i, line in enumerate(out):
+        if JUDGE_HEAD.match(re.sub(r'[*_`]', '', line).strip()) and not any(re.sub(r'[\s\-*#>]', '', x) for x in out[i + 1:]):
+            break
+        res.append(line)
+    return '\n'.join(res).rstrip(), removed
 
 
 def mock(examples):
