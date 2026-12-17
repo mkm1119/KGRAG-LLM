@@ -1,0 +1,344 @@
+﻿entity_id,property,value,datatype,rule,note
+ACT:A1,actionName,저장 측정값 읽기,string,MR-ACT-DEF,행위 정의표
+ACT:A1,actionType,조회,string,MR-ACT-DEF,행위 정의표
+ACT:A1,output,"지정한 시각의 측정값, 단위, 출처 번호 [MEA:관측소코드:시각]",string,MR-ACT-DEF,행위 정의표
+ACT:A1,inputSchema,"{""var"": [""<변수 이름>""], ""at"": [""<시각>"", ""...""], ""at_entity"": ""<승인 또는 운영행위의 출처 번호(at 대신)>"", ""start"": ""<시작(at 대신)>"", ""end"": ""<끝>""}",json,MR-ACT-DEF,행위 정의표
+ACT:A1,precondition,시각이 그 변수의 저장 기간 안에 있을 것. 기간으로 읽을 때는 120행까지,string,MR-ACT-DEF,행위 정의표
+ACT:A1,tool,measure,string,MR-ACT-DEF,행위 정의표
+ACT:A1,needsDam,true,boolean,MR-ACT-DEF,행위 정의표
+ACT:A1,available,true,boolean,MR-ACT-DEF,행위 정의표
+ACT:A1,timeEntityClass,"Approval,Operation",string,MR-ACT-DEF,행위 정의표
+ACT:A2,actionName,실시간 측정값 읽기,string,MR-ACT-DEF,행위 정의표
+ACT:A2,actionType,조회,string,MR-ACT-DEF,행위 정의표
+ACT:A2,output,"가장 최근 관측값, 관측 시각, 출처",string,MR-ACT-DEF,행위 정의표
+ACT:A2,inputSchema,"{""var"": [""<변수 이름>""]}",json,MR-ACT-DEF,행위 정의표
+ACT:A2,precondition,질문이 지금의 값을 물을 것. 실시간 자료원에 연결되어 있을 것,string,MR-ACT-DEF,행위 정의표
+ACT:A2,tool,realtime,string,MR-ACT-DEF,행위 정의표
+ACT:A2,needsDam,true,boolean,MR-ACT-DEF,행위 정의표
+ACT:A2,available,false,boolean,MR-ACT-DEF,행위 정의표
+ACT:A2,timeEntityClass,,string,MR-ACT-DEF,행위 정의표
+ACT:A3,actionName,기간 집계,string,MR-ACT-DEF,행위 정의표
+ACT:A3,actionType,계산,string,MR-ACT-DEF,행위 정의표
+ACT:A3,output,"기간의 합계·평균·최대·최소·변동폭, 계산 표시 [CALC:번호]",string,MR-ACT-DEF,행위 정의표
+ACT:A3,inputSchema,"{""var"": ""<변수 이름>"", ""start"": ""<시작>"", ""end"": ""<끝>"", ""start_entity"": ""<승인 또는 운영행위의 출처 번호(start 대신)>"", ""hours"": ""<start_entity부터의 시간 수>"", ""agg"": [""<min|max|mean|sum|range|first|last>""]}",json,MR-ACT-DEF,행위 정의표
+ACT:A3,precondition,기간이 그 변수의 저장 기간과 겹칠 것. 계산 종류가 그 변수에 허용된 것일 것,string,MR-ACT-DEF,행위 정의표
+ACT:A3,tool,measure,string,MR-ACT-DEF,행위 정의표
+ACT:A3,needsDam,true,boolean,MR-ACT-DEF,행위 정의표
+ACT:A3,available,true,boolean,MR-ACT-DEF,행위 정의표
+ACT:A3,timeEntityClass,"Approval,Operation",string,MR-ACT-DEF,행위 정의표
+ACT:A4,actionName,묶음 세기와 찾기,string,MR-ACT-DEF,행위 정의표
+ACT:A4,actionType,계산,string,MR-ACT-DEF,행위 정의표
+ACT:A4,output,"날·달·해 단위 묶음의 계산값, 조건에 맞는 묶음의 수, 가장 큰(작은) 묶음, 계산 표시",string,MR-ACT-DEF,행위 정의표
+ACT:A4,inputSchema,"{""var"": ""<변수 이름>"", ""start"": ""<시작>"", ""end"": ""<끝>"", ""every"": ""<day|month|year>"", ""agg"": [""<min|max|mean|sum|range|first|last>""], ""having"": {""agg"": ""<계산>"", ""op"": ""<>=|>|<=|<>"", ""value"": ""<숫자>""}, ""order"": {""agg"": ""<계산>"", ""desc"": true}, ""limit"": ""<개수>""}",json,MR-ACT-DEF,행위 정의표
+ACT:A4,precondition,A3과 같음,string,MR-ACT-DEF,행위 정의표
+ACT:A4,tool,measure,string,MR-ACT-DEF,행위 정의표
+ACT:A4,needsDam,true,boolean,MR-ACT-DEF,행위 정의표
+ACT:A4,available,true,boolean,MR-ACT-DEF,행위 정의표
+ACT:A4,timeEntityClass,,string,MR-ACT-DEF,행위 정의표
+ACT:A5,actionName,값의 계산,string,MR-ACT-DEF,행위 정의표
+ACT:A5,actionType,계산,string,MR-ACT-DEF,행위 정의표
+ACT:A5,output,"사칙연산의 결과, 계산 표시 [CALC:번호]",string,MR-ACT-DEF,행위 정의표
+ACT:A5,inputSchema,"{""expr"": ""<숫자와 + - * / 괄호>"", ""unit"": ""<단위(생략 가능)>""}",json,MR-ACT-DEF,행위 정의표
+ACT:A5,precondition,"식의 숫자가 근거 묶음, 앞선 행위의 결과, 질문에 있는 값일 것",string,MR-ACT-DEF,행위 정의표
+ACT:A5,tool,calc,string,MR-ACT-DEF,행위 정의표
+ACT:A5,needsDam,false,boolean,MR-ACT-DEF,행위 정의표
+ACT:A5,available,true,boolean,MR-ACT-DEF,행위 정의표
+ACT:A5,timeEntityClass,,string,MR-ACT-DEF,행위 정의표
+ACT:A6,actionName,규정 조문 검색,string,MR-ACT-DEF,행위 정의표
+ACT:A6,actionType,조회,string,MR-ACT-DEF,행위 정의표
+ACT:A6,output,"조문 원문, 조항, 출처 번호 [LAW:문서:조]",string,MR-ACT-DEF,행위 정의표
+ACT:A6,inputSchema,"{""query"": ""<찾을 내용>""}",json,MR-ACT-DEF,행위 정의표
+ACT:A6,precondition,문서 저장소에 있는 규정·법령일 것,string,MR-ACT-DEF,행위 정의표
+ACT:A6,tool,law_search,string,MR-ACT-DEF,행위 정의표
+ACT:A6,needsDam,false,boolean,MR-ACT-DEF,행위 정의표
+ACT:A6,available,true,boolean,MR-ACT-DEF,행위 정의표
+ACT:A6,timeEntityClass,,string,MR-ACT-DEF,행위 정의표
+HMS:1003110:수위,unit,EL.m,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:수위,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:수위,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:수위,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:저수량,unit,MCM,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:저수량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:저수량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:저수량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:강우량,unit,mm,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:강우량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:강우량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:강우량,allowedAggregation,"min,max,mean,range,first,last,count,sum",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:유입량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:유입량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:유입량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:유입량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:총방류량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:총방류량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:총방류량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:총방류량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:저수율,unit,%,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:저수율,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:저수율,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:저수율,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:수위,unit,EL.m,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:수위,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:수위,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:수위,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:저수량,unit,MCM,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:저수량,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:저수량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:저수량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:강우량,unit,mm,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:강우량,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:강우량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:강우량,allowedAggregation,"min,max,mean,range,first,last,count,sum",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:유입량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:유입량,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:유입량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:유입량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:총방류량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:총방류량,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:총방류량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:총방류량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:저수율,unit,%,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:저수율,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:저수율,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:저수율,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:수위,unit,EL.m,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:수위,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:수위,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:수위,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:저수량,unit,MCM,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:저수량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:저수량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:저수량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:강우량,unit,mm,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:강우량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:강우량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:강우량,allowedAggregation,"min,max,mean,range,first,last,count,sum",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:유입량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:유입량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:유입량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:유입량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:총방류량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:총방류량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:총방류량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:총방류량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:저수율,unit,%,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:저수율,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:저수율,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:저수율,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:수위,unit,EL.m,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:수위,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:수위,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:수위,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:저수량,unit,MCM,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:저수량,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:저수량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:저수량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:강우량,unit,mm,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:강우량,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:강우량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:강우량,allowedAggregation,"min,max,mean,range,first,last,count,sum",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:유입량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:유입량,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:유입량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:유입량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:총방류량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:총방류량,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:총방류량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:총방류량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:저수율,unit,%,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:저수율,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:저수율,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:저수율,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+APR:279,releaseStartTime,2010-09-10T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:279,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:394,releaseStartTime,2010-09-20T17:50,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:394,requestedDischarge,40,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:418,releaseStartTime,2010-09-22T15:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:418,requestedDischarge,2000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:473,releaseStartTime,2011-06-24T18:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:473,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:504,releaseStartTime,2011-06-27T18:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:504,requestedDischarge,2000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:574,releaseStartTime,2011-07-01T18:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:574,requestedDischarge,2000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:597,releaseStartTime,2011-07-04T06:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:597,requestedDischarge,3000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:612,releaseStartTime,2011-07-04T10:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:612,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:626,releaseStartTime,2011-07-05T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:626,requestedDischarge,4000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:813,releaseStartTime,2011-07-27T10:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:813,requestedDischarge,1500,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:814,releaseStartTime,2011-07-27T14:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:814,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:842,releaseStartTime,2011-07-28T00:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:842,requestedDischarge,200,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1102,releaseStartTime,2011-08-17T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1102,requestedDischarge,50,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1103,releaseStartTime,2011-08-17T18:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1103,requestedDischarge,1300,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1114,releaseStartTime,2011-08-18T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1114,requestedDischarge,1500,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1368,releaseStartTime,2012-08-24T15:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1368,requestedDischarge,2000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1369,releaseStartTime,2012-08-24T15:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1369,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1445,releaseStartTime,2012-09-14T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1445,requestedDischarge,2000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1446,releaseStartTime,2012-09-14T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1446,requestedDischarge,150,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1580,releaseStartTime,2013-07-13T13:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1580,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1669,releaseStartTime,2013-07-15T08:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1669,requestedDischarge,300,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1670,releaseStartTime,2013-07-15T13:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1670,requestedDischarge,500,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1687,releaseStartTime,2013-07-15T15:40,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1687,requestedDischarge,800,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:1992,releaseStartTime,2013-07-22T16:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:1992,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2218,releaseStartTime,2016-07-04T18:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2218,requestedDischarge,200,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2219,releaseStartTime,2016-07-04T18:40,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2219,requestedDischarge,200,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2327,releaseStartTime,2016-07-16T12:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2327,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2344,releaseStartTime,2016-08-29T00:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2344,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2350,releaseStartTime,2016-10-02T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2350,requestedDischarge,200,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2368,releaseStartTime,2017-07-04T06:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2368,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2428,releaseStartTime,2017-07-11T09:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2428,requestedDischarge,200,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2516,releaseStartTime,2017-07-21T19:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2516,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2657,releaseStartTime,2017-08-16T16:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2657,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2713,releaseStartTime,2017-08-23T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2713,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2714,releaseStartTime,2017-08-23T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2714,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2754,releaseStartTime,2017-08-25T14:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2754,requestedDischarge,1500,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2755,releaseStartTime,2017-08-25T14:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2755,requestedDischarge,2000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2804,releaseStartTime,2017-08-25T14:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2804,requestedDischarge,1500,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2866,releaseStartTime,2017-08-23T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2866,requestedDischarge,200,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2990,releaseStartTime,2018-06-29T16:30,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2990,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:2994,releaseStartTime,2018-06-30T12:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:2994,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3034,releaseStartTime,2018-07-06T12:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3034,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3052,releaseStartTime,2018-08-23T22:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3052,requestedDischarge,300,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3091,releaseStartTime,2018-08-23T22:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3091,requestedDischarge,300,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3142,releaseStartTime,2018-08-31T18:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3142,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3178,releaseStartTime,2018-09-05T14:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3178,requestedDischarge,1500,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3196,releaseStartTime,2018-10-05T10:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3196,requestedDischarge,450,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3227,releaseStartTime,2019-06-20T18:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3227,requestedDischarge,10,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3228,releaseStartTime,2019-07-19T13:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3228,requestedDischarge,80,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3262,releaseStartTime,2019-08-06T14:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3262,requestedDischarge,80,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3270,releaseStartTime,2019-08-14T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3270,requestedDischarge,80,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3271,releaseStartTime,2019-09-03T21:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3271,requestedDischarge,80,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3293,releaseStartTime,2019-09-20T16:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3293,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3297,releaseStartTime,2019-09-20T16:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3297,requestedDischarge,400,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3299,releaseStartTime,2019-10-02T13:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3299,requestedDischarge,300,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3349,releaseStartTime,2020-06-29T18:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3349,requestedDischarge,120,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3365,releaseStartTime,2020-07-23T16:30,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3365,requestedDischarge,150,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3377,releaseStartTime,2020-07-23T16:30,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3377,requestedDischarge,150,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3412,releaseStartTime,2020-08-02T18:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3412,requestedDischarge,3000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3451,releaseStartTime,2020-08-03T16:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3451,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3475,releaseStartTime,2020-08-04T15:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3475,requestedDischarge,300,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3503,releaseStartTime,2020-08-05T15:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3503,requestedDischarge,3000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3519,releaseStartTime,2020-08-02T18:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3519,requestedDischarge,7000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3646,releaseStartTime,2020-08-05T15:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3646,requestedDischarge,3000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3647,releaseStartTime,2020-08-06T06:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3647,requestedDischarge,7000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3648,releaseStartTime,2020-08-04T15:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3648,requestedDischarge,300,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3663,releaseStartTime,2020-08-03T16:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3663,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3732,releaseStartTime,2020-08-26T16:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3732,requestedDischarge,50,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3733,releaseStartTime,2020-08-26T19:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3733,requestedDischarge,70,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3742,releaseStartTime,2020-08-29T11:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3742,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3758,releaseStartTime,2020-09-01T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3758,requestedDischarge,190,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3767,releaseStartTime,2020-08-29T11:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3767,requestedDischarge,300,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3770,releaseStartTime,2020-09-03T12:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3770,requestedDischarge,1000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3771,releaseStartTime,2020-09-03T12:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3771,requestedDischarge,2000,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3773,releaseStartTime,2020-09-03T07:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3773,requestedDischarge,400,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3862,releaseStartTime,2020-07-14T13:30,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3862,requestedDischarge,50,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3863,releaseStartTime,2020-08-03T16:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3863,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3899,releaseStartTime,2021-07-03T14:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3899,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3918,releaseStartTime,2021-07-03T14:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3918,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+APR:3919,releaseStartTime,2021-07-03T14:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
+APR:3919,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
+EVI:LAW:지구단위홍수방어기준,sourceTitle,지구단위홍수방어기준,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:지구단위홍수방어기준,sourceType,행정규칙,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:지구단위홍수방어기준,sourceLocator,admrul_2100000093672_지구단위홍수방어기준_시행20170726.xml,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐시설최소유지관리기준,sourceTitle,댐시설최소유지관리기준,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐시설최소유지관리기준,sourceType,행정규칙,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐시설최소유지관리기준,sourceLocator,admrul_2100000264992_댐시설최소유지관리기준_시행20251001.xml,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:수문자료의공인및저장배포활용기준,sourceTitle,수문자료의공인및저장배포활용기준,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:수문자료의공인및저장배포활용기준,sourceType,행정규칙,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:수문자료의공인및저장배포활용기준,sourceLocator,admrul_2100000266718_수문자료의공인및저장배포활용기준_시행20251007.xml,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:홍수조절지및저류지관리규정,sourceTitle,홍수조절지및저류지관리규정,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:홍수조절지및저류지관리규정,sourceType,행정규칙,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:홍수조절지및저류지관리규정,sourceLocator,admrul_2100000267012_홍수조절지및저류지관리규정_시행20251105.xml,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:수문조사업무규정,sourceTitle,수문조사업무규정,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:수문조사업무규정,sourceType,행정규칙,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:수문조사업무규정,sourceLocator,admrul_2100000267736_수문조사업무규정_시행20251111.xml,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐과보등의연계운영규정,sourceTitle,댐과보등의연계운영규정,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐과보등의연계운영규정,sourceType,행정규칙,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐과보등의연계운영규정,sourceLocator,admrul_2100000282102_댐과보등의연계운영규정_현행20260708.xml,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:저수지댐의안전관리및재해예방에관한법률,sourceTitle,저수지댐의안전관리및재해예방에관한법률,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:저수지댐의안전관리및재해예방에관한법률,sourceType,법령,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:저수지댐의안전관리및재해예방에관한법률,sourceLocator,law_276329_저수지댐의안전관리및재해예방에관한법률_시행20251001.xml,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐건설관리및주변지역지원등에관한법률,sourceTitle,댐건설관리및주변지역지원등에관한법률,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐건설관리및주변지역지원등에관한법률,sourceType,법령,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐건설관리및주변지역지원등에관한법률,sourceLocator,law_284331_댐건설관리및주변지역지원등에관한법률_시행20260918.xml,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:하천법,sourceTitle,하천법,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:하천법,sourceType,법령,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:하천법,sourceLocator,law_284435_하천법_시행20260918.xml,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:하천법시행령,sourceTitle,하천법시행령,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:하천법시행령,sourceType,법령,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:하천법시행령,sourceLocator,law_289703_하천법시행령_시행20260918.xml,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐건설관리및주변지역지원등에관한법률시행령,sourceTitle,댐건설관리및주변지역지원등에관한법률시행령,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐건설관리및주변지역지원등에관한법률시행령,sourceType,법령,string,MR-EVI-LAW,01_raw/Law의 원문
+EVI:LAW:댐건설관리및주변지역지원등에관한법률시행령,sourceLocator,law_289707_댐건설관리및주변지역지원등에관한법률시행령_시행20260918.xml,string,MR-EVI-LAW,01_raw/Law의 원문

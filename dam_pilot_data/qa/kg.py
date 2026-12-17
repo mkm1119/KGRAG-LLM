@@ -15,18 +15,20 @@ def _rows(name):
 
 
 class KG:
-    def __init__(self):
-        self.ent = {r['entity_id']: {'id': r['entity_id'], 'class': r['class'], 'label': r['label'], 'props': {}} for r in _rows('kgv4_entities.csv')}
-        self.dtype = {}
-        for r in _rows('kgv4_properties.csv'):
-            e = self.ent[r['entity_id']]; e['props'][r['property']] = r['value']
-            self.dtype[(e['class'], r['property'])] = r['datatype']
-        self.out, self.inn = {}, {}
-        self.rel_types = set()
-        for r in _rows('kgv4_relations.csv'):
-            s, p, o = r['subject'], r['relation'], r['object']
-            self.out.setdefault(s, []).append((p, o)); self.inn.setdefault(o, []).append((p, s))
-            self.rel_types.add((self.ent[s]['class'], p, self.ent[o]['class']))
+    def __init__(self, layers=('kgv4',)):
+        """layers: 읽을 층의 파일 머리. 기본은 기존 KG만. 행위 층까지 읽으려면 ('kgv4', 'kgv4_action')."""
+        self.ent, self.dtype, self.out, self.inn, self.rel_types = {}, {}, {}, {}, set()
+        for L in layers:
+            for r in _rows(L + '_entities.csv'):
+                self.ent[r['entity_id']] = {'id': r['entity_id'], 'class': r['class'], 'label': r['label'], 'props': {}}
+        for L in layers:
+            for r in _rows(L + '_properties.csv'):
+                e = self.ent[r['entity_id']]; e['props'][r['property']] = r['value']
+                self.dtype[(e['class'], r['property'])] = r['datatype']
+            for r in _rows(L + '_relations.csv'):
+                s, p, o = r['subject'], r['relation'], r['object']
+                self.out.setdefault(s, []).append((p, o)); self.inn.setdefault(o, []).append((p, s))
+                self.rel_types.add((self.ent[s]['class'], p, self.ent[o]['class']))
         self.classes = sorted({e['class'] for e in self.ent.values()})
         self.props = {c: sorted(p for (k, p) in self.dtype if k == c) for c in self.classes}
         # 온톨로지 주석(한글 이름, 다른 이름, 설명). 질문과 무관하게 KG와 함께 관리한다

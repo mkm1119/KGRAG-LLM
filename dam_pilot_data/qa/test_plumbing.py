@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""세 구조(baseline, tooluse, freepath)의 배관 점검. LLM을 부르지 않고, 미리 적어 둔 출력을 차례로 돌려주는 가짜 LLM으로 돌린다.
+"""네 구조(baseline, actionkg, tooluse, freepath)의 배관 점검. LLM을 부르지 않고, 미리 적어 둔 출력을 차례로 돌려주는 가짜 LLM으로 돌린다.
 확인하는 것은 코드 쪽이다(입력 확인, 조회, 근거 묶음, 도구 실행, 호출 검증과 거부, 답변의 출처·숫자 대조).
 LLM이 의도나 도구를 제대로 고르는지는 여기서 알 수 없다. 이 결과를 시스템의 성능으로 쓰지 말 것.
 기존 구조는 Neo4j 대신, 같은 KG CSV에서 다섯 템플릿과 같은 결과를 돌려주는 대역으로 점검한다.
@@ -10,6 +10,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import freepath as A
 import tooluse as U
+import actionkg as K
 import baseline as B
 import tools as T
 
@@ -150,6 +151,35 @@ for title, q, outs, intent, same, must in TOOLUSE:
     if tr['bundle_baseline'] != base['bundle'] or (tr['bundle'] == base['bundle']) != same or miss or tr['status'] != base['status']:
         fail += 1; print('  !! 기대와 다름. 근거 묶음에 없는 것 %s' % miss)
 
+# ---- 기존 구조 + 도구 호출 + 행위 KG
+I3 = J(intent=['CQ4'], dam='충주댐', period={'at': '2012-08-24'})
+I4 = J(intent=[], reason='의도 목록에 없음')
+ACTKG = [
+    ('행위를 부르지 않으면 근거 묶음이 기존 구조와 같음', '충주댐 현재 수위가 제한수위보다 높아?', [I2, J(finish=True), '(답변 자리)'], I2, True, [], 'answered'),
+    ('승인 개체의 시각으로 측정값을 읽음. 다른 댐의 승인은 거부', '충주댐 2012년 8월 24일 승인된 방류의 시작 시각에 수위와 유입량은?',
+     [I3, J(action='A1', args={'var': ['수위'], 'at_entity': 'APR:813'}), J(action='A1', args={'var': ['수위', '유입량'], 'at_entity': 'APR:1368'}), J(finish=True), '(답변 자리)'],
+     I3, False, ['[APR:1368]의 시각 2012-08-24 15:00 기준', '수위 134.17 EL.m, 유입량 1107.905 CMS'], 'answered'),
+    ('변수에 허용되지 않은 계산과 저장 기간 밖의 시각은 거부, 강우량 합계는 실행', '충주댐 2012년 8월 강우량 합계는?',
+     [I1, J(action='A3', args={'var': '수위', 'start': '2012-08-01', 'end': '2012-08-31', 'agg': ['sum']}), J(action='A1', args={'var': '수위', 'at': '2005-07-01T00:00'}),
+      J(action='A3', args={'var': '강우량', 'start': '2012-08-01', 'end': '2012-08-31', 'agg': ['sum']}), J(finish=True), '(답변 자리)'], I1, False, ['강우량 sum 325.1868 mm'], 'answered'),
+    ('쓸 수 없는 행위(실시간)와 KG에 없는 행위는 거부', '충주댐 현재 수위는?', [I2, J(action='A2', args={'var': '수위'}), J(action='A9', args={}), J(finish=True), '(답변 자리)'], I2, True, [], 'answered'),
+    ('댐이 없는 질문도 규정 조문 검색은 할 수 있음', '비상방류는 누가 누구에게 요청할 수 있어?',
+     [I4, J(action='A3', args={'var': '수위', 'start': '2020-01-01', 'end': '2020-01-02', 'agg': ['max']}), J(action='A6', args={'query': '비상방류 요청'}), J(finish=True), '(답변 자리)'],
+     I4, False, ['[LAW:댐과보등의연계운영규정:제14조]', '정해진 절차로는 조회되지 않음', '근거 사용 원칙'], 'answered'),
+    ('범위 밖의 댐: 행위를 부르지 않으면 기존과 같이 질의 불가', '팔당댐의 현재 수위는?', [J(intent=[], reason='목록 밖의 댐'), J(finish=True), '(답변 자리)'], J(intent=[], reason='목록 밖의 댐'), True, [], 'refused'),
+]
+for title, q, outs, intent, same, must, want in ACTKG:
+    tr = K.run(q, llm=scripted(outs), cy=fake_cypher)
+    base = B.run(q, llm=scripted([intent, '(답변 자리)']), cy=fake_cypher)
+    print('=' * 100); print('[%s] %s' % (title, q))
+    for s in tr['steps']:
+        if s.get('action'):
+            print('  행위 %s %s -> %s' % (s['action'], json.dumps(s['args'], ensure_ascii=False)[:100], '실행' if s['ok'] else s['observation'][:110]))
+    print('  상태:', tr['status'], '| 행위 단계', tr['tool_stage'], '| 행위 %d회, LLM %d회 | 근거 묶음이 기존과 같음: %s' % (tr['tool_calls'], tr['llm_calls'], tr['bundle'] == base['bundle']))
+    miss = [m for m in must if m not in tr['bundle']]
+    if tr['bundle_baseline'] != base['bundle'] or (tr['bundle'] == base['bundle']) != same or miss or tr['status'] != want:
+        fail += 1; print('  !! 기대와 다름. 상태 %s, 근거 묶음에 없는 것 %s' % (tr['status'], miss))
+
 for title, q, outs, want in CASES:
     tr = A.run(q, llm=scripted(outs))
     print('=' * 100); print('[%s] %s' % (title, q))
@@ -163,4 +193,4 @@ for title, q, outs, want in CASES:
     print('  답:', (tr.get('answer') or tr.get('reason') or '')[:260].replace('\n', ' / '))
     if want and tr['status'] != want:
         fail += 1; print('  !! 기대한 상태 %s와 다름' % want)
-print('=' * 100); print('배관 점검 %d건(기존 %d, 도구 호출 %d, 참고용 %d), 기대와 다른 것 %d건' % (len(BASE) + len(TOOLUSE) + len(CASES), len(BASE), len(TOOLUSE), len(CASES), fail)); sys.exit(1 if fail else 0)
+print('=' * 100); print('배관 점검 %d건(기존 %d, 도구 호출 %d, 행위 KG %d, 참고용 %d), 기대와 다른 것 %d건' % (len(BASE) + len(TOOLUSE) + len(ACTKG) + len(CASES), len(BASE), len(TOOLUSE), len(ACTKG), len(CASES), fail)); sys.exit(1 if fail else 0)

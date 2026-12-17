@@ -2,7 +2,8 @@
 """질문 파일을 한 구조로 돌려 기록을 남긴다.
 사용:
   python3 qa/run.py --structure baseline --questions-file qa/dev_questions.json     # 기존 구조(Neo4j 필요: NEO4J_HOME)
-  python3 qa/run.py --structure tooluse  --questions-file qa/dev_questions.json     # 기존 구조 + 도구 호출(Neo4j 필요)
+  python3 qa/run.py --structure actionkg --questions-file qa/eval/questions_dev.json   # 기존 구조 + 도구 호출 + 행위 KG(Neo4j 필요). 개선 구조
+  python3 qa/run.py --structure tooluse  --questions-file qa/dev_questions.json     # 기존 구조 + 도구 호출(행위 KG 없음)
   python3 qa/run.py --structure freepath --questions-file qa/dev_questions.json     # 참고용: LLM이 길을 정하는 구조
   python3 qa/run.py --structure tooluse --question "..."
 tooluse의 답변 검증은 기본이 끔이다. 켜려면 환경변수 QA_VERIFY=1
@@ -17,7 +18,7 @@ import common as C
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--structure', required=True, choices=['baseline', 'tooluse', 'freepath'])
+    ap.add_argument('--structure', required=True, choices=['baseline', 'actionkg', 'tooluse', 'freepath'])
     ap.add_argument('--question'); ap.add_argument('--questions-file'); ap.add_argument('--out'); ap.add_argument('--final', action='store_true')
     a = ap.parse_args()
     if a.questions_file and 'questions_test' in os.path.basename(a.questions_file) and not a.final:

@@ -8,7 +8,10 @@
 |---|---|
 | `common.py` | 두 구조가 함께 쓰는 부분: LLM 연결, 기준 시각, 시각 읽기, 측정·문서 저장소, 출처 번호 표기, 실행 기록 |
 | `baseline.py` | 기존 구조(고정 절차). 랩미팅 자료의 다섯 과정 |
-| `tooluse.py` | 기존 구조 + 도구 호출. baseline의 함수를 그대로 부르고 도구 단계만 더한다 |
+| `actionkg.py`, `actions.py` | **개선 구조.** 기존 구조 + 도구 호출 + 행위 KG. 행위의 목록과 제약을 KG에서 읽어 호출을 실행 전에 대조한다 |
+| `actions/ACTION_DEFINITION.md` | 행위 정의(개발용 결과에서 뽑은 것) |
+| `eval/` | 평가 자료(개발용 90, 평가용 90), 정답 계산, 판정 |
+| `tooluse.py` | 기존 구조 + 도구 호출(행위 KG 없음). 먼저 만든 것 |
 | `tools.py`, `kg.py` | 도구(measure, calc 등), KG를 CSV에서 읽기 |
 | `freepath.py` | 참고용: LLM이 길을 정하는 구조 |
 | `prompts/intent.md` | 기존 구조의 의도·값 추출 지시문(2026-10-14 판) |
@@ -65,6 +68,25 @@
 
 근거 문헌: 계산을 LLM 밖에서 하는 것(Kong 외, 2026; Gao 외, 2022), 도구를 번갈아 부르는 방식(Yao 외, 2023), 문서 검색과 자료 조회를 도구 호출로 붙인 사례(WaterCopilot, 2026).
 
+## 개선 구조: 기존 구조 + 도구 호출 + 행위 KG (`actionkg.py`)
+
+과정 1~4와 5는 기존 구조와 같고, 답변 앞에 행위 호출 단계가 하나 있다. `tooluse.py`와 다른 점은 다음과 같다.
+- 부를 수 있는 행위, 입력 형식, 읽을 수 있는 변수, 변수의 저장 기간과 허용되는 계산, 시각을 받을 수 있는 개체가 코드가 아니라 KG의 행위 층에 있다. 지시문의 행위 목록도 KG에서 만들어 넣는다.
+- 호출은 실행 전에 KG와 대조한다(`actions.py` 머리의 여덟 가지). 맞지 않으면 실행하지 않고 이유를 돌려준다.
+- 시각을 KG의 승인·운영행위 개체에서 받을 수 있다. 승인의 방류 시작 시각과 접수방류량은 `approvalContent`를 나눠 속성으로 더했다.
+- 규정 조문 검색(A6)이 있다. 받아 둔 규정·법령 11건의 조문 430개와 별표 3을 글자 겹침으로 찾는다(임베딩 모델을 쓰지 않는다).
+- 실시간 측정값 읽기(A2)는 KG에 정의만 있고 쓸 수 없는 상태(available=false)다. 자료원과 인증키가 정해지면 `actions.a2`에 연결하고 KG의 값을 바꾼다.
+
+행위 층 (기존 KG 파일은 바꾸지 않는다)
+
+| 파일 | 내용 |
+|---|---|
+| `03_normalized/kgv4_action_entities.csv`, `_properties.csv`, `_relations.csv` | 행위 6개, 규정·법령 출처 11개, 더한 속성과 관계. `scripts/build_action_kg.py`가 만든다 |
+| `03_normalized/kgv4_law_articles.csv` | 조문 단위의 문서 저장소. `scripts/build_law_articles.py`가 원문 XML에서 만든다 |
+| `03_normalized/kgv4_action_validation.csv` | 검증 결과 9개 항목. `scripts/validate_action_kg.py` |
+
+행위 층은 CSV에서 읽는다(`kg.KG(layers=('kgv4', 'kgv4_action'))`). Neo4j에는 올리지 않았다. 기존 구조의 다섯 템플릿은 그대로 Neo4j를 조회한다.
+
 ## 참고용 구조 (`freepath.py`)
 용어 대조 → LLM이 KG 도구(resolve, kg_find, kg_neighbors, document)와 measure, calc를 골라 부름 → 답변 → 답변 검증. 의도 목록과 Cypher 템플릿을 쓰지 않는다. 자세한 것은 파일 머리의 설명을 본다.
 
@@ -74,8 +96,8 @@
 export LLM_BASE_URL=http://localhost:8000/v1 LLM_MODEL=Qwen/Qwen3-32B-AWQ LLM_NO_THINK=1
 python3 dam_pilot_data/qa/test_plumbing.py | tail -1                                   # 코드 점검(LLM 없음)
 export NEO4J_HOME=<neo4j 폴더>; bash dam_pilot_data/scripts/neo4j_up.sh                 # baseline과 tooluse에 필요
-python3 dam_pilot_data/qa/run.py --structure baseline --questions-file dam_pilot_data/qa/dev_questions.json
-python3 dam_pilot_data/qa/run.py --structure tooluse  --questions-file dam_pilot_data/qa/dev_questions.json
+python3 dam_pilot_data/qa/run.py --structure baseline --questions-file dam_pilot_data/qa/eval/questions_dev.json
+python3 dam_pilot_data/qa/run.py --structure actionkg --questions-file dam_pilot_data/qa/eval/questions_dev.json
 ```
 기록은 `qa/runs/<구조>_<시각>/<id>.json`에 저장된다.
 

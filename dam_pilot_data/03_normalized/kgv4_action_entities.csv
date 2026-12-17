@@ -1,0 +1,18 @@
+﻿entity_id,class,label
+ACT:A1,Action,저장 측정값 읽기
+ACT:A2,Action,실시간 측정값 읽기
+ACT:A3,Action,기간 집계
+ACT:A4,Action,묶음 세기와 찾기
+ACT:A5,Action,값의 계산
+ACT:A6,Action,규정 조문 검색
+EVI:LAW:지구단위홍수방어기준,EvidenceSource,지구단위홍수방어기준
+EVI:LAW:댐시설최소유지관리기준,EvidenceSource,댐시설최소유지관리기준
+EVI:LAW:수문자료의공인및저장배포활용기준,EvidenceSource,수문자료의공인및저장배포활용기준
+EVI:LAW:홍수조절지및저류지관리규정,EvidenceSource,홍수조절지및저류지관리규정
+EVI:LAW:수문조사업무규정,EvidenceSource,수문조사업무규정
+EVI:LAW:댐과보등의연계운영규정,EvidenceSource,댐과보등의연계운영규정
+EVI:LAW:저수지댐의안전관리및재해예방에관한법률,EvidenceSource,저수지댐의안전관리및재해예방에관한법률
+EVI:LAW:댐건설관리및주변지역지원등에관한법률,EvidenceSource,댐건설관리및주변지역지원등에관한법률
+EVI:LAW:하천법,EvidenceSource,하천법
+EVI:LAW:하천법시행령,EvidenceSource,하천법시행령
+EVI:LAW:댐건설관리및주변지역지원등에관한법률시행령,EvidenceSource,댐건설관리및주변지역지원등에관한법률시행령
