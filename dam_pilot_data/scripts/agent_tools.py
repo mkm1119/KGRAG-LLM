@@ -138,7 +138,7 @@ def t_measure(a, n):
         raise ToolError('한 번의 호출에는 한 댐의 변수만 넣는다')
     code = codes.pop(); vs = [h['props']['variableType'] for h in hs]
     s, e = _period(a)
-    every = a.get('every') or 'raw'
+    every = a.get('every') or ('all' if a.get('agg') else 'raw')
     if every not in EVERY:
         raise ToolError('every는 %s 가운데 하나' % ', '.join(EVERY))
     st = r9.store(); lo, hi = st.range(code)
@@ -248,7 +248,7 @@ def _ev(node, used):
         v = _ev(node.operand, used); return -v if isinstance(node.op, ast.USub) else v
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ('abs', 'max', 'min', 'round') and not node.keywords:
         return {'abs': abs, 'max': max, 'min': min, 'round': round}[node.func.id](*[_ev(x, used) for x in node.args])
-    raise ToolError('expr에는 숫자, + - * /, 괄호, abs·max·min·round만 쓸 수 있음')
+    raise ToolError('expr에는 숫자, + - * /, 괄호, abs·max·min·round만 쓸 수 있음. 크고 작음은 차이(예: 174.99 - 178.2)를 계산해 부호로 본다')
 
 
 def t_calc(a, n, known=()):

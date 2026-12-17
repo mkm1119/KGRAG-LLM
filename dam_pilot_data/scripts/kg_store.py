@@ -65,7 +65,8 @@ class KG:
 
     def check_prop(self, cls, prop):
         if prop not in self.props[cls]:
-            raise ValueError('%s에 없는 속성 %r. 있는 속성: %s' % (cls, prop, ', '.join(self.props[cls])))
+            hint = ' %r는 관계이므로 where가 아니라 related에 [관계, 상대 개체 id]로 넣는다.' % prop if prop in {p for _, p, _ in self.rel_types} else ''
+            raise ValueError('%s에 없는 속성 %r. 있는 속성: %s.%s' % (cls, prop, ', '.join(self.props[cls]), hint))
 
     def find(self, cls, where=(), related=(), limit=50):
         """클래스의 개체를 조건으로 찾는다. where: [[속성, 연산, 값]], related: [[관계, 상대 개체 id]] (방향은 온톨로지에서 정한다)."""

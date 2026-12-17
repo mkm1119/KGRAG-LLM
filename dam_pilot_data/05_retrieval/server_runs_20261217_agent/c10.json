@@ -1,0 +1,19 @@
+{
+ "question": "팔당댐 지금 수위 알려줘",
+ "structure": "agent",
+ "steps": [
+  {
+   "raw": "{\"thought\": \"팔당댐은 KG에 없는 댐입니다.\", \"decline\": \"팔당댐은 KG에 없는 댐입니다. 정보를 제공할 수 없습니다.\"}",
+   "parsed": {
+    "thought": "팔당댐은 KG에 없는 댐입니다.",
+    "decline": "팔당댐은 KG에 없는 댐입니다. 정보를 제공할 수 없습니다."
+   }
+  }
+ ],
+ "llm_calls": 1,
+ "tool_calls": 0,
+ "status": "declined",
+ "answer": "■ 답할 수 없음: 팔당댐은 KG에 없는 댐입니다. 정보를 제공할 수 없습니다.",
+ "seconds": 1.4,
+ "id": "c10"
+}
