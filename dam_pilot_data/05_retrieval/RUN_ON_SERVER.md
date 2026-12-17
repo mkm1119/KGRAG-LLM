@@ -84,4 +84,6 @@ python3 dam_pilot_data/scripts/step12_agent.py --questions-file dam_pilot_data/0
 - 결과는 `05_retrieval/runs_agent/<시각>/<id>.json`에 저장된다. 단계별 LLM 출력, 도구 호출, 관찰, 답변, 검증 결과가 들어 있다.
 - 같은 질문 파일을 기존 구조로 돌리면 비교가 된다: `python3 dam_pilot_data/scripts/step11_pipeline.py --questions-file dam_pilot_data/05_retrieval/agent_compare_questions.json` (이쪽은 Neo4j 필요)
 - `python3 dam_pilot_data/scripts/test_step12_agent.py`는 LLM 없이 코드 쪽만 점검하는 가짜 실행이다. 그 결과는 성능이 아니다.
-- 파일: `scripts/step12_agent.py`(본체), `scripts/agent_tools.py`(도구), `scripts/kg_store.py`(KG 읽기), `05_retrieval/agent_prompt.md`(도구 선택 지시문), `05_retrieval/agent_answer_prompt.md`(답변 지시문)
+- 지시문에는 도구 사용법과 출력 형식만 둔다. 질문이나 답변을 제약하는 규칙, 실제 질문과 겹치는 예시는 넣지 않는다. 그 일은 코드(호출 검증, 용어 대조, 출처와 값의 짝 대조)와 온톨로지 주석(`03_normalized/kgv4_schema_notes.csv`)이 맡는다.
+- `agent_compare_questions.json`의 12개와 82개 질문은 지시문과 코드를 고치는 데 이미 쓴 개발용 질문이다. 점수는 지시문을 고정한 뒤 따로 만든 시험용 질문으로 잰다.
+- 파일: `scripts/step12_agent.py`(본체), `scripts/agent_tools.py`(도구), `scripts/kg_store.py`(KG 읽기), `05_retrieval/agent_prompt.md`(도구 선택 지시문), `05_retrieval/agent_answer_prompt.md`(답변 지시문), `05_retrieval/agent_terms_prompt.md`(용어 뽑기 지시문), `03_normalized/kgv4_schema_notes.csv`(온톨로지 주석)

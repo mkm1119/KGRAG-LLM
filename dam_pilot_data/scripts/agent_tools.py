@@ -110,8 +110,14 @@ def t_document(a, n):
 
 # ---------------------------------------------------------------- 측정자료 도구
 def _period(a):
+    if a.get('at_id'):
+        e = kg().ent.get(a['at_id'])
+        tp = next((p for p in (e or {}).get('props', {}) if kg().dtype.get((e['class'], p)) == 'datetime'), None) if e else None
+        if not tp:
+            raise ToolError('at_id는 시각 속성(datetime)이 있는 KG 개체의 id여야 함(예: 운영행위 id)')
+        a = dict(a, at=e['props'][tp])
     if not a.get('start') and not a.get('at'):
-        raise ToolError('start와 end(또는 at)가 필요함. 예: "start": "2020-08-01", "end": "2020-08-31"')
+        raise ToolError('start와 end, 또는 at, 또는 at_id가 필요함')
     try:
         s, e, _ = r9.norm_period({'at': a['at']} if a.get('at') else {'start': a['start'], 'end': a.get('end') or a['start']})
     except Exception as x:
@@ -139,10 +145,14 @@ def t_measure(a, n):
     code = codes.pop(); vs = [h['props']['variableType'] for h in hs]
     s, e = _period(a)
     every = a.get('every') or ('all' if a.get('agg') else 'raw')
+    if a.get('at_id'):
+        head0 = '[%s]의 시각 %s 기준. ' % (a['at_id'], s.strftime('%Y-%m-%d %H:%M'))
+    else:
+        head0 = ''
     if every not in EVERY:
         raise ToolError('every는 %s 가운데 하나' % ', '.join(EVERY))
     st = r9.store(); lo, hi = st.range(code)
-    head = '%s, 기간 %s ~ %s (끝 시각 제외), 저장된 자료 %s ~ %s' % (', '.join(vs), s.strftime('%Y-%m-%d %H:%M'), e.strftime('%Y-%m-%d %H:%M'),
+    head = head0 + '%s, 기간 %s ~ %s (끝 시각 제외), 저장된 자료 %s ~ %s' % (', '.join(vs), s.strftime('%Y-%m-%d %H:%M'), e.strftime('%Y-%m-%d %H:%M'),
                                                          lo.strftime('%Y-%m-%d %H:%M'), hi.strftime('%Y-%m-%d %H:%M'))
     rows = st.span(code, max(s, lo), min(e, hi + timedelta(hours=1))) if s <= hi and e > lo else []
     if not rows:
@@ -267,6 +277,25 @@ def t_calc(a, n, known=()):
     if bad:
         raise ToolError('expr의 숫자 %s는 앞선 도구 결과나 질문에 없는 값임. 결과에 나온 값을 그대로 넣는다' % ', '.join(num(b) for b in bad))
     return '[CALC:%d] %s = %s (코드가 계산한 값%s)' % (n, expr, num(round(v, 4)), ', ' + str(a['unit']) if a.get('unit') else '')
+
+
+def ground_terms(dams, items):
+    """질문에서 뽑은 댐 이름과 항목 이름을 KG 용어집과 대조한다. 반환: (관찰 글, 같은 이름이 없는 용어 목록)"""
+    o, miss = ['질문의 용어를 KG와 대조한 결과(코드가 대조):'], []
+    for d in dams or []:
+        st, c = kg().ground(d); c = [x for x in c if x[1] == 'Dam']
+        if st == 'exact' and c:
+            o.append('- 댐 "%s" → [%s] %s' % (d, c[0][2], c[0][0]))
+        else:
+            miss.append(d); o.append('- 댐 "%s" → KG에 없음. KG에 있는 댐: %s' % (d, ', '.join(e['label'] for e in kg().ent.values() if e['class'] == 'Dam')))
+    for t in items or []:
+        st, c = kg().ground(t)
+        if st == 'exact':
+            o.append('- 항목 "%s" → %s' % (t, '; '.join(sorted({'%s(%s)' % (x[2], x[1]) for x in c}))))
+        else:
+            miss.append(t); c = [x for x in c if x[1] != 'class']
+            o.append('- 항목 "%s" → KG에 같은 이름의 항목이 없음.%s' % (t, ' 이름이 일부 겹치는 다른 항목: ' + ', '.join(sorted({x[2] for x in c})) if c else ''))
+    return '\n'.join(o), miss
 
 
 TOOLS = {'resolve': t_resolve, 'kg_find': t_kg_find, 'kg_neighbors': t_kg_neighbors, 'document': t_document, 'measure': t_measure, 'calc': t_calc}

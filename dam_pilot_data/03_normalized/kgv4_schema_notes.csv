@@ -1,0 +1,28 @@
+kind,name,label_ko,aliases,note
+class,Dam,댐,,댐 시설
+class,HydrometeorologicalState,측정 변수,수문기상 상태;수문 상태,댐 지점의 시간 측정 변수. 값은 KG에 넣지 않고 측정자료 저장소에 두며 stationCode가 조회 키다
+class,Approval,방류 승인,승인;승인 기록,한강홍수통제소의 댐 방류 승인 기록
+class,Operation,운영행위,방류 조작;운영,승인 기록에 적힌 방류 조작
+class,Criterion,운영기준,기준,댐 운영에 적용하는 기준값
+class,EvidenceSource,근거 출처,근거;출처,개체의 근거가 되는 자료나 문서
+property,approvalTime,승인일,,승인한 날짜. 방류 시작 시각과 다른 값이다
+property,approvalContent,승인 내용,,방류 시작 시각과 접수 방류량과 비고를 적은 글. 접수 방류량은 승인된 양이며 실제로 방류한 양이 아니다
+property,operationTime,운영 시각,,승인 기록에 적힌 시각. 실제로 수행한 시각으로 확인된 값이 아니다
+property,operationType,운영 종류,,
+property,criterionType,기준 종류,,
+property,criterionValue,기준값,,
+property,unit,단위,,
+property,stationCode,관측소 코드,,측정자료 저장소의 조회 키
+property,variableType,변수 종류,,
+property,sourceLocator,출처 위치,,원문 저장소의 조회 키
+property,sourceTitle,출처 제목,,
+property,sourceType,출처 종류,,
+property,damName,댐 이름,,
+property,damType,댐 종류,,
+value,총방류량,총방류량,방류량;실제 방류량,댐에서 실제로 방류한 양의 측정값
+value,수위,수위,저수위;댐 수위,
+value,유입량,유입량,,
+value,강우량,강우량,강수량;비,
+value,저수량,저수량,,
+value,저수율,저수율,,
+value,홍수기 제한수위,홍수기 제한수위,제한수위,

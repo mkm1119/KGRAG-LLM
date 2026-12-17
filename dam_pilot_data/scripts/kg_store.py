@@ -29,13 +29,59 @@ class KG:
             self.rel_types.add((self.ent[s]['class'], p, self.ent[o]['class']))
         self.classes = sorted({e['class'] for e in self.ent.values()})
         self.props = {c: sorted(p for (k, p) in self.dtype if k == c) for c in self.classes}
+        # 온톨로지 주석(한글 이름, 다른 이름, 설명). 질문과 무관하게 KG와 함께 관리한다
+        self.notes = {}
+        f = os.path.join(N, 'kgv4_schema_notes.csv')
+        if os.path.exists(f):
+            for r in csv.DictReader(open(f, encoding='utf-8-sig')):
+                self.notes[(r['kind'], r['name'])] = {'label': r['label_ko'], 'aliases': [a for a in r['aliases'].split(';') if a], 'note': r['note']}
+        # 값의 종류가 적은 글 속성은 실제 값을 나열한다(용어 대조에 쓴다)
+        self.values = {}
+        for (c, p), dt in self.dtype.items():
+            if dt == 'string':
+                vs = {e['props'][p] for e in self.ent.values() if e['class'] == c and p in e['props']}
+                if len(vs) <= 10 and all(len(v) <= 20 for v in vs):
+                    self.values[(c, p)] = sorted(vs)
+
+    def vocab(self):
+        """KG의 용어집: (용어, 종류, 대상). 댐 이름, 속성값(변수 종류, 기준 종류 등), 클래스의 한글 이름과 다른 이름."""
+        v = []
+        for e in self.ent.values():
+            if e['class'] == 'Dam':
+                v.append((e['label'], 'Dam', e['id']))
+        for (c, p), vals in self.values.items():
+            if c in ('Dam', 'EvidenceSource'):
+                continue
+            for x in vals:
+                v.append((x, '%s.%s' % (c, p), x))
+                for a in self.notes.get(('value', x), {}).get('aliases', []):
+                    v.append((a, '%s.%s' % (c, p), x))
+        for c in self.classes:
+            n = self.notes.get(('class', c))
+            if n:
+                for a in [n['label']] + n['aliases']:
+                    v.append((a, 'class', c))
+        return v
+
+    def ground(self, term):
+        """질문의 용어를 KG 용어집과 대조한다. 반환: (상태, 후보 목록). 상태: exact(같은 이름이 있음), similar(포함 관계만 있음), none."""
+        q = re.sub(r'\s+', '', str(term)); V = self.vocab()
+        ex = [x for x in V if re.sub(r'\s+', '', x[0]) == q or (x[1] == 'Dam' and q + '댐' == x[0])]
+        if ex:
+            return 'exact', ex
+        sim = [x for x in V if q and (q in re.sub(r'\s+', '', x[0]) or re.sub(r'\s+', '', x[0]) in q)]
+        return ('similar', sim) if sim else ('none', [])
 
     # ---- 온톨로지 설명(LLM에 보여 주는 지도)
     def schema_text(self):
         o = ['클래스와 속성:']
         for c in self.classes:
-            n = sum(1 for e in self.ent.values() if e['class'] == c)
-            o.append('- %s (%d개): %s' % (c, n, ', '.join('%s(%s)' % (p, self.dtype[(c, p)]) for p in self.props[c])))
+            n = sum(1 for e in self.ent.values() if e['class'] == c); nt = self.notes.get(('class', c), {})
+            o.append('- %s%s (%d개)%s' % (c, ' = ' + nt['label'] if nt.get('label') else '', n, ': ' + nt['note'] if nt.get('note') else ''))
+            for p in self.props[c]:
+                pn = self.notes.get(('property', p), {})
+                vals = ' 있는 값: ' + ', '.join(self.values[(c, p)]) + '.' if (c, p) in self.values and c not in ('Dam', 'EvidenceSource') else ''
+                o.append('    %s (%s)%s%s%s' % (p, self.dtype[(c, p)], ' ' + pn['label'] + '.' if pn.get('label') else '', ' ' + pn['note'] + '.' if pn.get('note') else '', vals))
         o.append('관계(주어 클래스 -관계-> 목적어 클래스):')
         for s, p, t in sorted(self.rel_types):
             o.append('- %s -%s-> %s' % (s, p, t))
