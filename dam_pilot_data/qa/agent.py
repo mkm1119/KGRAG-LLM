@@ -25,15 +25,17 @@ def system_prompt():
 
 
 def parse_step(txt):
-    """LLM 출력에서 JSON 객체 하나를 읽는다. 못 읽으면 None."""
-    m = re.search(r'\{.*\}', txt or '', flags=re.S)
-    if not m:
+    """LLM 출력에서 첫 JSON 객체 하나를 읽는다. 뒤에 다른 글이 붙어 있어도 첫 객체만 읽고, 닫는 괄호가 모자라면 채워 본다. 못 읽으면 None."""
+    txt = txt or ''; i = txt.find('{')
+    if i < 0:
         return None
-    try:
-        j = json.loads(m.group(0), strict=False)
-    except Exception:
-        return None
-    return j if isinstance(j, dict) else None
+    for tail in ('', '}', '}}'):
+        try:
+            j, _ = json.JSONDecoder(strict=False).raw_decode(txt[i:].rstrip() + tail)
+        except Exception:
+            continue
+        return j if isinstance(j, dict) else None
+    return None
 
 
 # ---- 답변 검증: 출처 번호와 숫자를 관찰과 대조한다

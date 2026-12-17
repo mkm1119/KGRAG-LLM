@@ -1,0 +1,99 @@
+{
+ "question": "충주댐 계획홍수위가 얼마야?",
+ "structure": "agent",
+ "steps": [
+  {
+   "raw": "{\"thought\": \"질문에서 '계획홍수위'는 KG에 직접적으로 해당하는 항목이 없으나, '수위'와 관련이 있을 수 있습니다. '충주댐'에 적용되는 운영기준 중 '홍수기 제한수위'를 확인해볼 수 있습니다.\", \"tool\": \"kg_find\", \"args\": {\"class\": \"Criterion\", \"where\": [[\"criterionType\", \"=\", \"홍수기 제한수위\"], [\"appliesToDam\", \"=\", \"DAM:1003110\"]], \"related\": [[\"supportedBy\", \"EvidenceSource\"]], \"limit\": 1}}",
+   "parsed": {
+    "thought": "질문에서 '계획홍수위'는 KG에 직접적으로 해당하는 항목이 없으나, '수위'와 관련이 있을 수 있습니다. '충주댐'에 적용되는 운영기준 중 '홍수기 제한수위'를 확인해볼 수 있습니다.",
+    "tool": "kg_find",
+    "args": {
+     "class": "Criterion",
+     "where": [
+      [
+       "criterionType",
+       "=",
+       "홍수기 제한수위"
+      ],
+      [
+       "appliesToDam",
+       "=",
+       "DAM:1003110"
+      ]
+     ],
+     "related": [
+      [
+       "supportedBy",
+       "EvidenceSource"
+      ]
+     ],
+     "limit": 1
+    }
+   },
+   "tool": "kg_find",
+   "args": {
+    "class": "Criterion",
+    "where": [
+     [
+      "criterionType",
+      "=",
+      "홍수기 제한수위"
+     ],
+     [
+      "appliesToDam",
+      "=",
+      "DAM:1003110"
+     ]
+    ],
+    "related": [
+     [
+      "supportedBy",
+      "EvidenceSource"
+     ]
+    ],
+    "limit": 1
+   },
+   "ok": true,
+   "observation": "Criterion 개체 1개(코드가 센 값 [CALC:1])\n[CRI:CR-02] 충주댐 홍수기 제한수위 (Criterion) criterionType=홍수기 제한수위, criterionValue=138.0, unit=EL.m\n    -> supportedBy [EVI:LAW:별표3] 댐과 보 등의 연계운영규정 별표3 (EvidenceSource) sourceTitle=댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08), sourceType=규정, sourceLocator=별표 3"
+  },
+  {
+   "raw": "{\"thought\": \"충주댐의 '홍수기 제한수위'는 138.0 EL.m로 확인되었습니다. 이는 질문에서 말하는 '계획홍수위'에 해당하는 값으로 추정됩니다.\", \"finish\": true}",
+   "parsed": {
+    "thought": "충주댐의 '홍수기 제한수위'는 138.0 EL.m로 확인되었습니다. 이는 질문에서 말하는 '계획홍수위'에 해당하는 값으로 추정됩니다.",
+    "finish": true
+   }
+  }
+ ],
+ "llm_calls": 4,
+ "tool_calls": 1,
+ "terms": {
+  "raw": "{\"dams\": [\"충주댐\"], \"items\": [\"계획홍수위\"]}",
+  "parsed": {
+   "dams": [
+    "충주댐"
+   ],
+   "items": [
+    "계획홍수위"
+   ]
+  },
+  "missing": [
+   "계획홍수위"
+  ],
+  "observation": "질문의 용어를 KG와 대조한 결과(코드가 대조):\n- 댐 \"충주댐\" → [DAM:1003110] 충주댐\n- 항목 \"계획홍수위\" → KG에 같은 이름의 항목이 없음. 이름이 일부 겹치는 다른 항목: 수위"
+ },
+ "status": "answered",
+ "answer": "※ 코드 검증: 질문의 용어 가운데 KG에 같은 이름이 없는 것: 계획홍수위\n\n**근거**:  \n- \"계획홍수위\"라는 항목은 KG에 존재하지 않음.  \n- KG에 있는 관련 항목은 \"홍수기 제한수위\"로, [CRI:CR-02]에 따르면 138.0 EL.m이다.  \n- 이 값은 [EVI:LAW:별표3] 댐과 보 등의 연계운영규정 별표3에 근거한다.  \n\n**판단**:  \n질문에서 사용된 \"계획홍수위\"라는 용어는 KG에 정의되어 있지 않으나, 관련된 항목으로는 \"홍수기 제한수위\"가 있으며, 이는 138.0 EL.m이다. 이 값은 운영 규정에 명시된 수치로 사용될 수 있다. (근거: [CRI:CR-02], [EVI:LAW:별표3])",
+ "verify": {
+  "first": {
+   "n_tags": 4,
+   "bad_tags": [],
+   "bad_numbers": [],
+   "no_tags": false,
+   "bad_pairs": []
+  },
+  "retry": false,
+  "fallback": false
+ },
+ "seconds": 12.8,
+ "id": "c11"
+}

@@ -1,0 +1,153 @@
+{
+ "question": "소양강댐의 홍수기 제한수위는 얼마이고 그 근거는 무엇인가?",
+ "structure": "agent",
+ "steps": [
+  {
+   "raw": "{\"thought\": \"소양강댐의 홍수기 제한수위를 찾기 위해, 먼저 소양강댐에 적용되는 운영기준(Criterion)을 찾아야 합니다.\", \"tool\": \"kg_find\", \"args\": {\"class\": \"Criterion\", \"where\": [[\"criterionType\", \"=\", \"홍수기 제한수위\"], [\"appliesToDam\", \"=\", \"DAM:1012110\"]], \"related\": [[\"supportedBy\", \"ES:...\"]]}}",
+   "parsed": {
+    "thought": "소양강댐의 홍수기 제한수위를 찾기 위해, 먼저 소양강댐에 적용되는 운영기준(Criterion)을 찾아야 합니다.",
+    "tool": "kg_find",
+    "args": {
+     "class": "Criterion",
+     "where": [
+      [
+       "criterionType",
+       "=",
+       "홍수기 제한수위"
+      ],
+      [
+       "appliesToDam",
+       "=",
+       "DAM:1012110"
+      ]
+     ],
+     "related": [
+      [
+       "supportedBy",
+       "ES:..."
+      ]
+     ]
+    }
+   },
+   "tool": "kg_find",
+   "args": {
+    "class": "Criterion",
+    "where": [
+     [
+      "criterionType",
+      "=",
+      "홍수기 제한수위"
+     ],
+     [
+      "appliesToDam",
+      "=",
+      "DAM:1012110"
+     ]
+    ],
+    "related": [
+     [
+      "supportedBy",
+      "ES:..."
+     ]
+    ]
+   },
+   "ok": false,
+   "observation": "호출 거부: KG에 없는 개체 id 'ES:...'. related의 둘째 칸에는 개체 id를 넣거나, 이어진 개체를 함께 보려면 클래스 이름을 넣는다"
+  },
+  {
+   "raw": "{\"thought\": \"소양강댐에 적용되는 '홍수기 제한수위' 기준을 찾습니다.\", \"tool\": \"kg_find\", \"args\": {\"class\": \"Criterion\", \"where\": [[\"criterionType\", \"=\", \"홍수기 제한수위\"], [\"appliesToDam\", \"=\", \"DAM:1012110\"]]}}",
+   "parsed": {
+    "thought": "소양강댐에 적용되는 '홍수기 제한수위' 기준을 찾습니다.",
+    "tool": "kg_find",
+    "args": {
+     "class": "Criterion",
+     "where": [
+      [
+       "criterionType",
+       "=",
+       "홍수기 제한수위"
+      ],
+      [
+       "appliesToDam",
+       "=",
+       "DAM:1012110"
+      ]
+     ]
+    }
+   },
+   "tool": "kg_find",
+   "args": {
+    "class": "Criterion",
+    "where": [
+     [
+      "criterionType",
+      "=",
+      "홍수기 제한수위"
+     ],
+     [
+      "appliesToDam",
+      "=",
+      "DAM:1012110"
+     ]
+    ]
+   },
+   "ok": true,
+   "observation": "Criterion 개체 1개(코드가 센 값 [CALC:2])\n[CRI:CR-01] 소양강댐 홍수기 제한수위 (Criterion) criterionType=홍수기 제한수위, criterionValue=190.3, unit=EL.m"
+  },
+  {
+   "raw": "{\"thought\": \"소양강댐의 홍수기 제한수위는 [CRI:CR-01]에 연결된 근거 출처(EvidenceSource)를 확인해야 합니다.\", \"tool\": \"kg_neighbors\", \"args\": {\"id\": \"CRI:CR-01\", \"relation\": \"supportedBy\"}}",
+   "parsed": {
+    "thought": "소양강댐의 홍수기 제한수위는 [CRI:CR-01]에 연결된 근거 출처(EvidenceSource)를 확인해야 합니다.",
+    "tool": "kg_neighbors",
+    "args": {
+     "id": "CRI:CR-01",
+     "relation": "supportedBy"
+    }
+   },
+   "tool": "kg_neighbors",
+   "args": {
+    "id": "CRI:CR-01",
+    "relation": "supportedBy"
+   },
+   "ok": true,
+   "observation": "-> supportedBy [EVI:LAW:별표3] 댐과 보 등의 연계운영규정 별표3 (EvidenceSource) sourceTitle=댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08), sourceType=규정, sourceLocator=별표 3"
+  },
+  {
+   "raw": "{\"thought\": \"소양강댐의 홍수기 제한수위는 190.3 EL.m이며, 근거는 [EVI:LAW:별표3] '댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)'입니다.\", \"finish\": true}",
+   "parsed": {
+    "thought": "소양강댐의 홍수기 제한수위는 190.3 EL.m이며, 근거는 [EVI:LAW:별표3] '댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)'입니다.",
+    "finish": true
+   }
+  }
+ ],
+ "llm_calls": 6,
+ "tool_calls": 3,
+ "terms": {
+  "raw": "{\"dams\": [\"소양강댐\"], \"items\": [\"홍수기 제한수위\"]}",
+  "parsed": {
+   "dams": [
+    "소양강댐"
+   ],
+   "items": [
+    "홍수기 제한수위"
+   ]
+  },
+  "missing": [],
+  "observation": "질문의 용어를 KG와 대조한 결과(코드가 대조):\n- 댐 \"소양강댐\" → [DAM:1012110] 소양강댐\n- 항목 \"홍수기 제한수위\" → 홍수기 제한수위(Criterion.criterionType)"
+ },
+ "status": "answered",
+ "answer": "**근거**:  \n- 소양강댐의 홍수기 제한수위는 190.3 EL.m이다. [CRI:CR-01]  \n- 이 수치는 댐과 보 등의 연계운영규정 별표3에 근거한다. [EVI:LAW:별표3]  \n\n**판단**:  \n소양강댐의 홍수기 제한수위는 190.3 EL.m이며, 이는 댐과 보 등의 연계운영규정 별표3에 명시된 기준이다. (근거: [CRI:CR-01], [EVI:LAW:별표3])",
+ "verify": {
+  "first": {
+   "n_tags": 4,
+   "bad_tags": [],
+   "bad_numbers": [],
+   "no_tags": false,
+   "bad_pairs": []
+  },
+  "retry": false,
+  "fallback": false
+ },
+ "seconds": 16.4,
+ "id": "c09"
+}
