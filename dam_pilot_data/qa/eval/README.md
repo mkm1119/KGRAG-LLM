@@ -8,6 +8,7 @@
 | `check_gold.py` | 자체 점검. 정답을 다른 계산 경로로 다시 구해 맞춰 보고, 답이 하나로 정해지지 않는 질문을 찾는다 |
 | `questions_dev.json` | 개발용 질문 90개. 기존 구조를 돌려 틀린 질문을 찾고, 필요한 도구와 행위 KG를 정하고 고치는 데 쓴다 |
 | `questions_test.json` | 평가용 질문 90개. 구조를 다 만들고 고정한 뒤에 한 번만 돌린다. 그 전에는 돌리지도, 답을 읽지도 않는다 |
+| `judge.py` | 실행 기록의 답을 정답과 비교해 판정하고 정확도를 낸다. 판정 지시문은 `qa/prompts/judge.md` |
 | `gold.json` | 질문별 정답, 정답의 핵심 수치, 정답을 구한 방법, 묶음, 판정 방법 |
 | `review.csv` | 검토용 표(엑셀로 열림). 검토 칸에 유지/수정/삭제를 적는다 |
 
@@ -63,4 +64,15 @@
 ## 한계
 - 질문을 쓴 LLM이 평가용 질문과 정답도 보았다. 평가용을 "보지 않는다"는 것은 시스템을 평가용으로 돌려 보거나 그 답을 보고 고치지 않는다는 뜻이다.
 - 자체 점검은 계산과 인용이 원자료와 맞는지를 본 것이다. 질문이 운영자가 실제로 묻는 질문인지, 정답의 해석이 실무에 맞는지는 점검하지 못했다. 연구자 본인이 훑어보는 것으로 하며, 12/04 자료의 "전문가 검토"와는 다르다.
-- 답을 정답과 비교하는 판정 코드(LLM 판정, 일부는 사람도 채점)는 아직 만들지 않았다.
+- 판정하는 LLM은 서버의 Qwen이다. 답을 쓴 모델과 같은 모델이므로, 사람 대조(human_sheet.csv)로 판정이 믿을 만한지 확인해야 한다.
+- 실시간 질문의 참고값을 기록하는 코드는 아직 만들지 않았다.
+
+## 돌리는 순서 (개발용)
+
+```bash
+python3 dam_pilot_data/qa/run.py --structure baseline --questions-file dam_pilot_data/qa/eval/questions_dev.json
+python3 dam_pilot_data/qa/eval/judge.py dam_pilot_data/qa/runs/<실행 폴더>
+```
+- `judge.py`는 실행 폴더에 `judged.json`(문항별 판정), `summary.json`(전체와 파트별 정확도), `human_sheet.csv`(사람이 볼 표)를 쓴다.
+- `human_sheet.csv`에는 실시간 질문 전부, LLM 판정과 수치 확인이 어긋난 문항 전부, 나머지에서 난수로 뽑은 10문항이 실린다. "사람 판정" 칸을 채운 뒤 `judge.py <실행 폴더> --human <채운 파일>`로 합치면 정확도가 다시 나오고 LLM 판정과 사람 판정의 일치 수가 함께 나온다.
+- 평가용(`questions_test.json`)은 `run.py`에 `--final`을 붙여야 돈다.
