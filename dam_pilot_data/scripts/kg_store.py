@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""KG 저장소(메모리): kgv4_entities/properties/relations CSV를 읽어 개체, 속성, 관계를 올린다. stdlib만 사용.
+Neo4j에 올린 것과 같은 CSV이며, 에이전트 구조(step12_agent.py)가 KG를 읽는 유일한 통로다.
+온톨로지(클래스, 속성, 관계의 목록)는 CSV에 실제로 있는 것에서 뽑는다. 여기에 없는 이름으로는 조회할 수 없다.
+"""
+import csv, os, re
+from datetime import datetime
+
+N = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '03_normalized')
+OPS = ('=', '!=', '>=', '>', '<=', '<', 'contains')
+
+
+def _rows(name):
+    return list(csv.DictReader(open(os.path.join(N, name), encoding='utf-8-sig')))
+
+
+class KG:
+    def __init__(self):
+        self.ent = {r['entity_id']: {'id': r['entity_id'], 'class': r['class'], 'label': r['label'], 'props': {}} for r in _rows('kgv4_entities.csv')}
+        self.dtype = {}
+        for r in _rows('kgv4_properties.csv'):
+            e = self.ent[r['entity_id']]; e['props'][r['property']] = r['value']
+            self.dtype[(e['class'], r['property'])] = r['datatype']
+        self.out, self.inn = {}, {}
+        self.rel_types = set()
+        for r in _rows('kgv4_relations.csv'):
+            s, p, o = r['subject'], r['relation'], r['object']
+            self.out.setdefault(s, []).append((p, o)); self.inn.setdefault(o, []).append((p, s))
+            self.rel_types.add((self.ent[s]['class'], p, self.ent[o]['class']))
+        self.classes = sorted({e['class'] for e in self.ent.values()})
+        self.props = {c: sorted(p for (k, p) in self.dtype if k == c) for c in self.classes}
+
+    # ---- 온톨로지 설명(LLM에 보여 주는 지도)
+    def schema_text(self):
+        o = ['클래스와 속성:']
+        for c in self.classes:
+            n = sum(1 for e in self.ent.values() if e['class'] == c)
+            o.append('- %s (%d개): %s' % (c, n, ', '.join('%s(%s)' % (p, self.dtype[(c, p)]) for p in self.props[c])))
+        o.append('관계(주어 클래스 -관계-> 목적어 클래스):')
+        for s, p, t in sorted(self.rel_types):
+            o.append('- %s -%s-> %s' % (s, p, t))
+        return '\n'.join(o)
+
+    # ---- 값 비교
+    def _cmp(self, cls, prop, op, have, want):
+        if have is None:
+            return False
+        if op == 'contains':
+            return str(want) in have
+        dt = self.dtype.get((cls, prop), 'string')
+        try:
+            if dt in ('date', 'datetime', 'dateTime'):
+                a, b = _t(have), _t(str(want))
+            elif dt in ('decimal', 'float', 'double', 'integer', 'int'):
+                a, b = float(have), float(want)
+            else:
+                a, b = have, str(want)
+        except Exception:
+            raise ValueError('%s.%s 값을 %r와 비교할 수 없음(자료형 %s)' % (cls, prop, want, dt))
+        return {'=': a == b, '!=': a != b, '>=': a >= b, '>': a > b, '<=': a <= b, '<': a < b}[op]
+
+    def check_class(self, cls):
+        if cls not in self.classes:
+            raise ValueError('온톨로지에 없는 클래스 %r. 있는 클래스: %s' % (cls, ', '.join(self.classes)))
+
+    def check_prop(self, cls, prop):
+        if prop not in self.props[cls]:
+            raise ValueError('%s에 없는 속성 %r. 있는 속성: %s' % (cls, prop, ', '.join(self.props[cls])))
+
+    def find(self, cls, where=(), related=(), limit=50):
+        """클래스의 개체를 조건으로 찾는다. where: [[속성, 연산, 값]], related: [[관계, 상대 개체 id]] (방향은 온톨로지에서 정한다)."""
+        self.check_class(cls)
+        conds = []
+        for w in where or ():
+            if not (isinstance(w, (list, tuple)) and len(w) == 3):
+                raise ValueError('where 항목은 [속성, 연산, 값] 세 칸이어야 함: %r' % (w,))
+            p, op, v = w
+            self.check_prop(cls, p)
+            if op not in OPS:
+                raise ValueError('연산 %r는 쓸 수 없음. 쓸 수 있는 연산: %s' % (op, ' '.join(OPS)))
+            conds.append((p, op, v))
+        links = []
+        for r in related or ():
+            if not (isinstance(r, (list, tuple)) and len(r) == 2):
+                raise ValueError('related 항목은 [관계, 상대 개체 id] 두 칸이어야 함: %r' % (r,))
+            rel, oid = r
+            if oid not in self.ent:
+                raise ValueError('KG에 없는 개체 id %r' % (oid,))
+            oc = self.ent[oid]['class']
+            if (cls, rel, oc) in self.rel_types:
+                links.append(('out', rel, oid))
+            elif (oc, rel, cls) in self.rel_types:
+                links.append(('in', rel, oid))
+            else:
+                ok = sorted('%s -%s-> %s' % x for x in self.rel_types if cls in (x[0], x[2]))
+                raise ValueError('온톨로지에 %s와 %s 사이의 관계 %r가 없음. %s의 관계: %s' % (cls, oc, rel, cls, '; '.join(ok)))
+        hit = []
+        for e in self.ent.values():
+            if e['class'] != cls:
+                continue
+            if not all(self._cmp(cls, p, op, e['props'].get(p), v) for p, op, v in conds):
+                continue
+            if not all(((rel, oid) in self.out.get(e['id'], ())) if d == 'out' else ((rel, oid) in self.inn.get(e['id'], ())) for d, rel, oid in links):
+                continue
+            hit.append(e)
+        key = next((p for p in ('approvalTime', 'operationTime') if p in self.props[cls]), None)
+        hit.sort(key=lambda e: (e['props'].get(key, '') if key else '', e['id']))
+        return hit[:limit], len(hit)
+
+    def neighbors(self, eid, relation=None):
+        """개체에서 관계로 이어진 개체들. 반환: [(방향, 관계, 개체)]"""
+        if eid not in self.ent:
+            raise ValueError('KG에 없는 개체 id %r' % (eid,))
+        if relation is not None and relation not in {p for _, p, _ in self.rel_types}:
+            raise ValueError('온톨로지에 없는 관계 %r. 있는 관계: %s' % (relation, ', '.join(sorted({p for _, p, _ in self.rel_types}))))
+        o = [('->', p, self.ent[x]) for p, x in self.out.get(eid, ()) if relation in (None, p)]
+        o += [('<-', p, self.ent[x]) for p, x in self.inn.get(eid, ()) if relation in (None, p)]
+        return o
+
+    def resolve(self, name):
+        """질문 속 이름을 KG 개체로 바꾼다. id가 정확히 같거나, 라벨·이름 속성이 같거나, 한쪽이 다른 쪽을 포함하면 후보다."""
+        q = re.sub(r'\s+', '', str(name))
+        if name in self.ent:
+            return [self.ent[name]]
+        exact, part = [], []
+        for e in self.ent.values():
+            if e['class'] in ('EvidenceSource', 'HydrometeorologicalState'):
+                continue
+            names = {re.sub(r'\s+', '', e['label'])} | {re.sub(r'\s+', '', v) for p, v in e['props'].items() if p.endswith('Name')}
+            if q in names:
+                exact.append(e)
+            elif e['class'] == 'Dam' and any(q and (q in n or n in q or q + '댐' == n) for n in names):
+                part.append(e)
+        return exact or part
+
+
+def _t(v):
+    v = str(v).strip().rstrip('Z')
+    for f in ('%Y-%m-%dT%H:%M:%S', '%Y-%m-%dT%H:%M', '%Y-%m-%d %H:%M', '%Y-%m-%d', '%Y-%m', '%Y'):
+        try:
+            return datetime.strptime(v[:len(datetime(2000, 1, 1).strftime(f))], f)
+        except ValueError:
+            pass
+    raise ValueError('시각으로 읽을 수 없는 값 %r' % v)

@@ -69,3 +69,19 @@ ssh -L 8765:127.0.0.1:8765 <사용자>@<서버>
 - 인터넷이 안 될 때·화면 점검: `--replay <실행 기록 폴더>`로 LLM·Neo4j 없이 미리 받아 둔 답변을 재생한다(노트북에서도 실행 가능, 측정 저장소 파일만 있으면 됨).
 - 질문 해석에서 범위 밖(다른 댐, 두 댐, 이유 질문 등)이면 LLM 답변 없이 범위 안내를 보여 준다.
 - 질문과 결과는 `dam_pilot_data/05_retrieval/demo_logs/<날짜>/`에 남는다(저장소에 올리지 않음). 현장 질문 수집에 쓴다.
+
+## 에이전트 구조 실행하기 (step12, 12/17 추가)
+
+기존 고정 절차(step11)와 비교하려고 따로 둔 구조다. LLM이 도구를 하나씩 고르고, 코드가 호출을 온톨로지와 대조한 뒤 실행한다.
+계산(묶기, 최대·최소·평균·변동폭, 조건, 세기, 사칙연산)은 코드가 하고, 답변의 출처 번호와 숫자는 도구 결과와 대조한다.
+Neo4j가 필요 없다(KG는 `03_normalized/kgv4_*.csv`를 직접 읽는다). vLLM만 떠 있으면 된다.
+
+```bash
+export LLM_BASE_URL=http://localhost:8000/v1 LLM_MODEL=Qwen/Qwen3-32B-AWQ LLM_NO_THINK=1
+python3 dam_pilot_data/scripts/step12_agent.py --question "충주댐에서 2010년부터 2020년 사이에 하루 동안 수위가 2m 이상 변동된 날이 몇 건이야?"
+python3 dam_pilot_data/scripts/step12_agent.py --questions-file dam_pilot_data/05_retrieval/agent_compare_questions.json
+```
+- 결과는 `05_retrieval/runs_agent/<시각>/<id>.json`에 저장된다. 단계별 LLM 출력, 도구 호출, 관찰, 답변, 검증 결과가 들어 있다.
+- 같은 질문 파일을 기존 구조로 돌리면 비교가 된다: `python3 dam_pilot_data/scripts/step11_pipeline.py --questions-file dam_pilot_data/05_retrieval/agent_compare_questions.json` (이쪽은 Neo4j 필요)
+- `python3 dam_pilot_data/scripts/test_step12_agent.py`는 LLM 없이 코드 쪽만 점검하는 가짜 실행이다. 그 결과는 성능이 아니다.
+- 파일: `scripts/step12_agent.py`(본체), `scripts/agent_tools.py`(도구), `scripts/kg_store.py`(KG 읽기), `05_retrieval/agent_prompt.md`(도구 선택 지시문), `05_retrieval/agent_answer_prompt.md`(답변 지시문)
