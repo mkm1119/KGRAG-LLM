@@ -1,51 +1,27 @@
 #!/usr/bin/env python3
-"""STEP 12: KG를 거치는 에이전트 구조. 기존 고정 절차(step11_pipeline.py)와 같은 질문으로 비교하려고 따로 둔다. stdlib만 사용.
+"""개선 구조(KG를 거치는 에이전트). 기존 구조(baseline.py)와 같은 KG, 같은 저장소, 같은 답변 지시문을 쓰고 질문 해석과 근거 조회만 다르다. stdlib만 사용.
 
-흐름
-  질문 -> (LLM) 질문의 댐 이름과 항목 이름을 뽑음 -> (코드) KG 용어집과 대조(같은 이름이 없는 용어는 답 앞에 알림)
-       -> (LLM) 도구 하나를 고름 -> (코드) 온톨로지와 대조해 검증하고 실행 -> 관찰을 LLM에 돌려줌 -> ... 반복(최대 MAX_STEPS)
-       -> (LLM) 관찰만으로 답변 작성 -> (코드) 답변의 출처 번호와 숫자를 관찰과 대조 -> 실패하면 한 번 다시 쓰게 하고, 또 실패하면 관찰을 그대로 제시
-          대조는 두 가지다. (1) 숫자와 출처 번호가 관찰에 있는가 (2) 문장에 붙인 출처 번호의 관찰 줄에 그 문장의 숫자와 시각이 있는가(짝 대조)
-지시문에는 도구 사용법과 출력 형식만 둔다. 질문이나 답변을 제약하는 규칙은 지시문에 넣지 않고 코드 검증과 온톨로지 주석으로 다룬다.
-도구: resolve, kg_find, kg_neighbors, document, measure, calc (agent_tools.py). Neo4j 없이 KG CSV를 직접 읽는다.
+  과정 1. 용어 대조          (LLM) 질문의 댐 이름과 항목 이름을 뽑음 -> (코드) KG 용어집과 대조. 같은 이름이 없는 용어는 답 앞에 알린다
+  과정 2. 도구 호출의 반복   (LLM) 도구 하나를 고름 -> (코드) 온톨로지와 대조해 검증하고 실행 -> 결과를 LLM에 돌려줌 (최대 MAX_STEPS번)
+                             계산(묶기, 최대·최소·평균·합·변동폭, 조건, 세기, 사칙연산)은 도구가 한다
+  과정 3. 답변               (LLM) 도구 결과를 근거 묶음으로 받아 기존 구조와 같은 지시문으로 답을 쓴다
+  과정 4. 답변 검증          (코드) 답의 출처 번호와 숫자가 근거 묶음에 있는지, 문장에 붙인 출처 번호의 줄에 그 숫자와 시각이 있는지 본다
+                             실패하면 한 번 다시 쓰게 하고, 또 실패하면 근거 묶음을 그대로 제시한다
 
-환경변수: LLM_BASE_URL, LLM_MODEL, LLM_API_KEY(선택), LLM_NO_THINK(선택), PIPELINE_TODAY(선택, 오늘 날짜 고정)
-사용:
-  python3 scripts/step12_agent.py --question "충주댐에서 2010~2020년에 하루 수위 변동이 2m 이상인 날이 몇 건이야?"
-  python3 scripts/step12_agent.py --questions-file 05_retrieval/question_set_tasks82.json
-전 과정(단계별 LLM 출력, 호출, 관찰, 답변, 검증)을 05_retrieval/runs_agent/<시각>/에 저장한다.
+근거 문헌: 자료 접근을 온톨로지로 제약하고 호출을 실행 전에 검증(Davletiyarov 외, 2026), 계산을 LLM 밖에서 하고 답의 숫자를 대조(Kong 외, 2026),
+도구를 번갈아 부르는 방식(Yao 외, 2023).
+도구 선택 지시문에는 도구 사용법과 출력 형식만 둔다. 질문이나 답변을 제약하는 규칙과 실제 질문과 겹치는 예시는 넣지 않는다.
 """
-import argparse, importlib.util, json, os, re, sys, time, urllib.request
-from datetime import datetime
+import json, re, time
 
-HERE = os.path.dirname(os.path.abspath(__file__)); R5 = os.path.join(HERE, '..', '05_retrieval')
-_s = importlib.util.spec_from_file_location('agent_tools', os.path.join(HERE, 'agent_tools.py')); T = importlib.util.module_from_spec(_s); _s.loader.exec_module(T)
+import common as C
+import tools as T
+
 MAX_STEPS = 8
-WEEK = '월화수목금토일'
-
-
-def chat(messages, temperature=0.0, max_tokens=1200):
-    base, model = os.environ['LLM_BASE_URL'].rstrip('/'), os.environ['LLM_MODEL']
-    body = {'model': model, 'messages': messages, 'temperature': temperature, 'max_tokens': max_tokens}
-    if os.environ.get('LLM_NO_THINK'):
-        body['chat_template_kwargs'] = {'enable_thinking': False}
-    req = urllib.request.Request(base + '/chat/completions', data=json.dumps(body).encode('utf-8'),
-                                 headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + os.environ.get('LLM_API_KEY', 'none')})
-    out = json.loads(urllib.request.urlopen(req, timeout=600).read().decode('utf-8'))
-    return re.sub(r'<think>.*?</think>', '', out['choices'][0]['message']['content'] or '', flags=re.S).strip()
-
-
-def today():
-    v = os.environ.get('PIPELINE_TODAY')
-    return datetime.strptime(v, '%Y-%m-%d') if v else datetime.now()
 
 
 def system_prompt():
-    t = today(); st = T.r9.store()
-    now = ['- 오늘 날짜: %s (%s요일). "어제", "지난달" 같은 말은 이 날짜로 계산해 실제 날짜로 바꾼다.' % (t.strftime('%Y-%m-%d'), WEEK[t.weekday()]),
-           '- 측정자료는 실시간이 아니고 저장된 자료다. 가장 최근 값의 시각: ' + ', '.join('%s %s' % (n, st.latest(c).strftime('%Y-%m-%d %H:%M')) for c, n in T.M.CODES.items())]
-    p = open(os.path.join(R5, 'agent_prompt.md'), encoding='utf-8').read()
-    return p.replace('{SCHEMA}', T.kg().schema_text()).replace('{MAX_STEPS}', str(MAX_STEPS)).replace('{NOW}', '\n'.join(now))
+    return C.prompt('agent').replace('{SCHEMA}', T.kg().schema_text()).replace('{MAX_STEPS}', str(MAX_STEPS)).replace('{NOW}', C.now_block())
 
 
 def parse_step(txt):
@@ -139,8 +115,9 @@ def verify(answer, obs_text, question):
 
 def answer_step(question, observations, llm):
     obs_text = '\n\n'.join('■ 관찰 %d (%s)\n%s' % (k + 1, o['tool'], o['text']) for k, o in enumerate(observations))
-    msgs = [{'role': 'system', 'content': open(os.path.join(R5, 'agent_answer_prompt.md'), encoding='utf-8').read()},
-            {'role': 'user', 'content': '■ 질문: %s\n\n%s' % (question, obs_text)}]
+    # 답변 지시문은 기존 구조와 같은 것(prompts/answer.md)을 쓴다. 도구 결과가 근거 묶음이다. 계산값 표시에 대한 한 줄만 덧붙인다
+    msgs = [{'role': 'system', 'content': C.prompt('answer').rstrip() + '\n- `[CALC:...]`가 붙은 값은 코드가 계산한 값이다. 그대로 옮기고 다시 계산하지 않는다.\n'},
+            {'role': 'user', 'content': '■ 질문: %s\n\n■ 근거 묶음 (도구가 돌려준 결과)\n%s' % (question, obs_text)}]
     ans = llm(msgs, max_tokens=2000); chk = verify(ans, obs_text, question); out = {'first': chk, 'retry': False, 'fallback': False}
     hard = lambda c: c['bad_tags'] or c['bad_numbers'] or c['no_tags']
     if hard(chk) or chk['bad_pairs']:
@@ -165,7 +142,7 @@ def answer_step(question, observations, llm):
     return ans, out
 
 
-def run(question, llm=chat):
+def run(question, llm=C.chat):
     """질문 하나를 처리한다. 반환: 기록(dict). status: answered, fallback, declined, asked, failed"""
     t0 = time.time()
     tr = {'question': question, 'structure': 'agent', 'steps': [], 'llm_calls': 0, 'tool_calls': 0}
@@ -179,7 +156,7 @@ def run(question, llm=chat):
     # 앞 단계: 질문의 용어를 뽑아(LLM) KG 용어집과 대조한다(코드)
     miss = []
     try:
-        raw = call([{'role': 'system', 'content': open(os.path.join(R5, 'agent_terms_prompt.md'), encoding='utf-8').read()},
+        raw = call([{'role': 'system', 'content': C.prompt('agent_terms')},
                     {'role': 'user', 'content': question}], max_tokens=200)
         tj = parse_step(raw) or {}
         text, miss = T.ground_terms([x for x in tj.get('dams') or [] if isinstance(x, str)], [x for x in tj.get('items') or [] if isinstance(x, str)])
@@ -222,26 +199,3 @@ def run(question, llm=chat):
         msgs.append({'role': 'user', 'content': '관찰 %d%s:\n%s' % (n, '' if ok else ' (실패)', text)})
     tr['seconds'] = round(time.time() - t0, 1)
     return tr
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--question'); ap.add_argument('--questions-file'); ap.add_argument('--out')
-    a = ap.parse_args()
-    qs = [{'id': 'q1', 'question': a.question}] if a.question else json.load(open(a.questions_file, encoding='utf-8'))
-    qs = [dict(q, id=q.get('id', 'q%d' % (n + 1))) for n, q in enumerate(qs)]
-    run_dir = a.out or os.path.join(R5, 'runs_agent', datetime.now().strftime('%Y%m%d_%H%M%S')); os.makedirs(run_dir, exist_ok=True)
-    for q in qs:
-        try:
-            tr = run(q['question'])
-        except Exception as e:
-            tr = {'question': q['question'], 'structure': 'agent', 'status': 'failed', 'reason': '%s: %s' % (type(e).__name__, e)}
-        tr['id'] = q['id']
-        json.dump(tr, open(os.path.join(run_dir, q['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        print('[%s] %s -> %s (도구 %s회, LLM %s회, %s초)' % (q['id'], q['question'][:40], tr.get('status'), tr.get('tool_calls'), tr.get('llm_calls'), tr.get('seconds')))
-        print('   ', (tr.get('answer') or tr.get('reason') or '')[:300].replace('\n', ' '))
-    print('저장:', run_dir)
-
-
-if __name__ == '__main__':
-    main()

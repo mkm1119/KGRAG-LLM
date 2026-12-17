@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""에이전트 구조의 도구. LLM은 호출 요청(JSON)만 내고, 실행과 검증은 여기서 한다. stdlib만 사용.
+"""개선 구조(agent.py)의 도구. LLM은 호출 요청(JSON)만 내고, 실행과 검증은 여기서 한다. stdlib만 사용.
 원칙
  1) 자료로 가는 길은 KG 하나다. 측정자료는 KG의 HydrometeorologicalState 개체 id(그 안의 stationCode가 조회 키)로만 부를 수 있다.
  2) 호출은 실행 전에 온톨로지와 대조한다. 온톨로지에 없는 클래스·속성·관계·개체로는 실행하지 않고 이유를 돌려준다.
@@ -7,18 +7,13 @@
  4) 결과가 크면 잘라서 넘기지 않고, 묶어서 계산하거나 기간을 좁히라고 돌려준다.
  5) 결과의 모든 항목에 출처 번호를 붙인다. 측정 원값 [MEA:관측소코드:시각], KG 개체는 자기 id, 코드가 계산한 값은 [CALC:호출번호(:묶음)].
 """
-import ast, importlib.util, operator, os, re
-from datetime import datetime, timedelta
+import ast, operator, re
+from datetime import timedelta
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+import common as C
+import kg as kgs
 
-
-def _load(name, fname):
-    s = importlib.util.spec_from_file_location(name, os.path.join(HERE, fname)); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-
-
-kgs, r9 = _load('kg_store', 'kg_store.py'), _load('r9', 'step9_retrieve.py')
-M = r9.M
+M = C.M
 RAW_CAP = 120          # 원값 행을 그대로 넘기는 상한. 넘으면 묶어서 계산하게 한다
 GROUP_SHOW = 40        # 묶음 결과를 그대로 보여 주는 상한. 개수는 항상 전체를 센다
 DOC_CAP = 3000
@@ -43,8 +38,7 @@ def num(x):
     return ('%.4f' % x).rstrip('0').rstrip('.') if isinstance(x, float) else str(x)
 
 
-def mea_tag(code, t):
-    return '[MEA:%s:%s]' % (code, t.strftime('%Y%m%d%H'))
+mea_tag = C.mea_tag
 
 
 def ent_line(e, props=True):
@@ -65,7 +59,7 @@ def t_resolve(a, n):
     for e in hit[:8]:
         o.append(ent_line(e))
         if e['class'] == 'Dam':
-            st = r9.store()
+            st = C.store()
             for _, _, h in kg().neighbors(e['id'], 'hasHydrometeorologicalState'):
                 lo, hi = st.range(h['props']['stationCode'])
                 o.append('  측정 변수 [%s] %s, 단위 %s, 시간 자료 %s ~ %s' % (h['id'], h['props']['variableType'], M.UNITS[h['props']['variableType']],
@@ -105,7 +99,7 @@ def t_document(a, n):
     e = kg().ent.get(a.get('id'))
     if not e or e['class'] != 'EvidenceSource':
         raise ToolError('id는 KG의 EvidenceSource 개체 id여야 함(kg_neighbors로 supportedBy를 따라가면 얻는다)')
-    d = r9.document(e['props'].get('sourceLocator'))
+    d = C.document(e['props'].get('sourceLocator'))
     if not d:
         return '[%s] %s: 저장된 원문 없음(출처 정보만 있음: %s)' % (e['id'], e['props'].get('sourceTitle'), e['props'].get('sourceLocator'))
     txt = d['text']
@@ -123,7 +117,7 @@ def _period(a):
     if not a.get('start') and not a.get('at'):
         raise ToolError('start와 end, 또는 at, 또는 at_id가 필요함')
     try:
-        s, e, _ = r9.norm_period({'at': a['at']} if a.get('at') else {'start': a['start'], 'end': a.get('end') or a['start']})
+        s, e = C.period({'at': a['at']} if a.get('at') else {'start': a['start'], 'end': a.get('end') or a['start']})
     except Exception as x:
         raise ToolError('시점 형식 오류: %s' % x)
     return s, e
@@ -155,10 +149,13 @@ def t_measure(a, n):
         head0 = ''
     if every not in EVERY:
         raise ToolError('every는 %s 가운데 하나' % ', '.join(EVERY))
-    st = r9.store(); lo, hi = st.range(code)
+    st = C.store(); lo, hi = st.range(code)
     head = head0 + '%s, 기간 %s ~ %s (끝 시각 제외), 저장된 자료 %s ~ %s' % (', '.join(vs), s.strftime('%Y-%m-%d %H:%M'), e.strftime('%Y-%m-%d %H:%M'),
                                                          lo.strftime('%Y-%m-%d %H:%M'), hi.strftime('%Y-%m-%d %H:%M'))
-    rows = st.span(code, max(s, lo), min(e, hi + timedelta(hours=1))) if s <= hi and e > lo else []
+    if (a.get('at') or a.get('at_id')) and C.parse_t(a['at'] if a.get('at') else kg().ent[a['at_id']]['props'][next(p for p in kg().ent[a['at_id']]['props'] if kg().dtype.get((kg().ent[a['at_id']]['class'], p)) == 'datetime')])[2] == 'time':
+        rows = st.at(code, s)                           # 한 시각: 정각이면 그 행, 아니면 앞뒤 정시 두 행
+    else:
+        rows = st.span(code, max(s, lo), min(e, hi + timedelta(hours=1))) if s <= hi and e > lo else []
     if not rows:
         return head + '\n해당 기간의 측정값 없음(저장된 자료의 범위 밖이거나 결측)'
     fl = lambda v: float(v) if v not in ('', None) else None

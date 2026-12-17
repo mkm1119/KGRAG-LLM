@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """KG 저장소(메모리): kgv4_entities/properties/relations CSV를 읽어 개체, 속성, 관계를 올린다. stdlib만 사용.
-Neo4j에 올린 것과 같은 CSV이며, 에이전트 구조(step12_agent.py)가 KG를 읽는 유일한 통로다.
+Neo4j에 올린 것과 같은 CSV이며, 개선 구조(agent.py)가 KG를 읽는 유일한 통로다. 기존 구조(baseline.py)는 같은 CSV를 올린 Neo4j를 조회한다.
 온톨로지(클래스, 속성, 관계의 목록)는 CSV에 실제로 있는 것에서 뽑는다. 여기에 없는 이름으로는 조회할 수 없다.
 """
 import csv, os, re
