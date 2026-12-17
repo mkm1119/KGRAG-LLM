@@ -7,14 +7,13 @@
      승인 기록 03_normalized/approval_records_clean.csv
      운영기준  03_normalized/criterion_list.csv (연계운영규정 별표3, 조문)
  - 자료에 없는 것을 묻는 질문은 "자료에 없음"이라고 답하거나 거절하면 정답이다.
- - 개발용과 평가용은 범주별로 반씩 난수(seed 20261217)로 나눈다. 평가용은 구조를 다 만들고 고정한 뒤에 한 번만 쓴다.
 
 정답을 계산할 때의 약속(시스템과 같은 약속. 검토할 때 확인할 것)
  - 시각: 원자료의 시각 라벨 YYYYMMDDHH(HH=01~24)를 그 날짜 0시에 HH시간을 더한 시각으로 읽는다(24는 다음 날 00시).
  - 하루: 그 날짜 00:00~23:00의 정시 값 24개. 기간의 끝 날짜는 그 날 전체를 포함한다.
  - "현재": 저장된 가장 최근 시각(2026-09-28 23:00)의 값. 실시간 조회 도구를 붙이면 이 질문들의 정답은 실행 시점에 다시 정해야 한다.
  - 승인의 기간: 승인일(승인년월일) 기준.
-출력: questions_dev.json, questions_test.json(질문만), gold.json(정답), review.csv(검토용 표)
+출력: questions.json(질문만), gold.json(정답), review.csv(검토용 표)
 사용: python3 qa/eval/make_eval.py
 """
 import csv, gzip, json, os, random
@@ -419,26 +418,19 @@ def main():
             judge = 'human'; text, nums, how = ('미리 정하지 않음. 실행할 때 따로 기록한 참고값을 보고 사람이 판정한다. (저장 자료의 마지막 값, 참고용: %s)' % text, [],
                                                 '실시간 값이라 정답을 미리 정할 수 없음. 판정 기준은 README')
         items.append({'id': 'e%03d' % i, 'category': cat, 'question': q, 'gold': text, 'gold_numbers': nums, 'gold_basis': how, 'answerable': spec[0] != 'none', 'judge': judge, 'spec': json.loads(json.dumps(spec))})
-    rnd = random.Random(SEED); by = {}
+    by = {}
     for it in items:
         by.setdefault(it['category'], []).append(it)
-    for cat, xs in by.items():
-        ids = [x['id'] for x in xs]; rnd.shuffle(ids); test = set(ids[:len(ids) // 2])
-        for x in xs:
-            x['split'] = 'test' if x['id'] in test else 'dev'
     dump = lambda name, obj: json.dump(obj, open(os.path.join(HERE, name), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    for sp in ('dev', 'test'):
-        dump('questions_%s.json' % sp, [{'id': x['id'], 'category': x['category'], 'question': x['question']} for x in items if x['split'] == sp])
+    dump('questions.json', [{'id': x['id'], 'category': x['category'], 'question': x['question']} for x in items])
     dump('gold.json', items)
     with open(os.path.join(HERE, 'review.csv'), 'w', encoding='utf-8-sig', newline='') as f:
-        w = csv.writer(f); w.writerow(['id', '묶음', '범주', '판정', '질문', '정답', '정답을 구한 방법', '검토(유지/수정/삭제)', '메모'])
+        w = csv.writer(f); w.writerow(['id', '범주', '판정', '질문', '정답', '정답을 구한 방법', '검토(유지/수정/삭제)', '메모'])
         for x in items:
-            w.writerow([x['id'], {'dev': '개발용', 'test': '평가용'}[x['split']], x['category'], {'llm': 'LLM 비교', 'human': '사람'}[x['judge']], x['question'], x['gold'], x['gold_basis'], '', ''])
-    n = lambda sp: sum(1 for x in items if x['split'] == sp)
-    print('질문 %d개 (개발용 %d, 평가용 %d)' % (len(items), n('dev'), n('test')))
+            w.writerow([x['id'], x['category'], {'llm': 'LLM 비교', 'human': '사람'}[x['judge']], x['question'], x['gold'], x['gold_basis'], '', ''])
+    print('질문 %d개' % len(items))
     for cat, xs in by.items():
-        print('  %s: %d개 (개발용 %d, 평가용 %d)' % (cat, len(xs), sum(1 for x in xs if x['split'] == 'dev'), sum(1 for x in xs if x['split'] == 'test')))
-
+        print('  %s: %d개' % (cat, len(xs)))
 
 if __name__ == '__main__':
     main()

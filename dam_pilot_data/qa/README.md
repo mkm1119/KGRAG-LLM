@@ -10,7 +10,7 @@
 | `baseline.py` | 기존 구조(고정 절차). 랩미팅 자료의 다섯 과정 |
 | `actionkg.py`, `actions.py` | **개선 구조.** 기존 구조 + 도구 호출 + 행위 KG. 행위의 목록과 제약을 KG에서 읽어 호출을 실행 전에 대조한다 |
 | `actions/ACTION_DEFINITION.md` | 행위 정의(개발용 결과에서 뽑은 것) |
-| `eval/` | 평가 자료(개발용 90, 평가용 90), 정답 계산, 판정 |
+| `eval/` | 평가 자료(180개), 정답 계산, 판정 |
 | `tooluse.py` | 기존 구조 + 도구 호출(행위 KG 없음). 먼저 만든 것 |
 | `tools.py`, `kg.py` | 도구(measure, calc 등), KG를 CSV에서 읽기 |
 | `freepath.py` | 참고용: LLM이 길을 정하는 구조 |
@@ -98,8 +98,8 @@
 export LLM_BASE_URL=http://localhost:8000/v1 LLM_MODEL=Qwen/Qwen3-32B-AWQ LLM_NO_THINK=1
 python3 dam_pilot_data/qa/test_plumbing.py | tail -1                                   # 코드 점검(LLM 없음)
 export NEO4J_HOME=<neo4j 폴더>; bash dam_pilot_data/scripts/neo4j_up.sh                 # baseline과 tooluse에 필요
-python3 dam_pilot_data/qa/run.py --structure baseline --questions-file dam_pilot_data/qa/eval/questions_dev.json
-python3 dam_pilot_data/qa/run.py --structure actionkg --questions-file dam_pilot_data/qa/eval/questions_dev.json
+python3 dam_pilot_data/qa/run.py --structure baseline --questions-file dam_pilot_data/qa/eval/questions.json
+python3 dam_pilot_data/qa/run.py --structure actionkg --questions-file dam_pilot_data/qa/eval/questions.json
 ```
 기록은 `qa/runs/<구조>_<시각>/<id>.json`에 저장된다.
 

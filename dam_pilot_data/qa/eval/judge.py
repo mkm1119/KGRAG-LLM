@@ -83,7 +83,7 @@ def main(argv=None, llm=C.chat):
             tr = json.load(open(f, encoding='utf-8')); g = gold.get(tr.get('id'))
             if not g:
                 continue
-            r = {'id': g['id'], 'category': g['category'], 'split': g['split'], 'judge': g['judge'], 'question': g['question'], 'gold': g['gold'],
+            r = {'id': g['id'], 'category': g['category'], 'judge': g['judge'], 'question': g['question'], 'gold': g['gold'],
                  'answer': tr.get('answer') or '', 'status': tr.get('status'), 'structure': tr.get('structure')}
             if g['judge'] == 'human':
                 r['correct'] = None
