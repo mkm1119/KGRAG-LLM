@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""개선 구조(agent.py)의 도구. LLM은 호출 요청(JSON)만 내고, 실행과 검증은 여기서 한다. stdlib만 사용.
+"""도구. tooluse.py(기존 구조 + 도구 호출)는 measure와 calc만 쓰고, freepath.py(참고용)는 전부 쓴다. LLM은 호출 요청(JSON)만 내고, 실행과 검증은 여기서 한다. stdlib만 사용.
 원칙
  1) 자료로 가는 길은 KG 하나다. 측정자료는 KG의 HydrometeorologicalState 개체 id(그 안의 stationCode가 조회 키)로만 부를 수 있다.
  2) 호출은 실행 전에 온톨로지와 대조한다. 온톨로지에 없는 클래스·속성·관계·개체로는 실행하지 않고 이유를 돌려준다.

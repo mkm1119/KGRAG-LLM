@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""두 구조의 배관 점검. LLM을 부르지 않고, 미리 적어 둔 출력을 차례로 돌려주는 가짜 LLM으로 돌린다.
+"""세 구조(baseline, tooluse, freepath)의 배관 점검. LLM을 부르지 않고, 미리 적어 둔 출력을 차례로 돌려주는 가짜 LLM으로 돌린다.
 확인하는 것은 코드 쪽이다(입력 확인, 조회, 근거 묶음, 도구 실행, 호출 검증과 거부, 답변의 출처·숫자 대조).
 LLM이 의도나 도구를 제대로 고르는지는 여기서 알 수 없다. 이 결과를 시스템의 성능으로 쓰지 말 것.
 기존 구조는 Neo4j 대신, 같은 KG CSV에서 다섯 템플릿과 같은 결과를 돌려주는 대역으로 점검한다.
@@ -8,7 +8,8 @@ LLM이 의도나 도구를 제대로 고르는지는 여기서 알 수 없다. �
 import json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import agent as A
+import freepath as A
+import tooluse as U
 import baseline as B
 import tools as T
 
@@ -122,6 +123,33 @@ for title, q, outs, want, must in BASE:
     if tr['status'] != want or miss:
         fail += 1; print('  !! 기대와 다름. 상태 %s, 근거 묶음에 없는 것 %s' % (tr['status'], miss))
 
+# ---- 기존 구조 + 도구 호출
+I1 = J(intent=['CQ2'], dam='충주댐', period={'start': '2010-01-01', 'end': '2020-12-31'})
+I2 = J(intent=['CQ1', 'CQ5'], dam='충주댐', period='전체')
+TOOLUSE = [
+    ('도구를 부르지 않으면 근거 묶음이 기존 구조와 글자까지 같음', '충주댐 현재 수위가 제한수위보다 높아?', [I2, J(thought='충분', finish=True), '(답변 자리)'], I2, True, []),
+    ('긴 기간의 집계는 measure로 더함', '충주댐에서 2010~2020년에 하루 수위 변동이 2m 이상인 날이 몇 건이야?',
+     [I1, J(thought='일 단위 변동폭', tool='measure', args={'var': '수위', 'start': '2010-01-01', 'end': '2020-12-31', 'every': 'day', 'agg': ['range'], 'having': {'agg': 'range', 'op': '>=', 'value': 2}}),
+      J(thought='끝', finish=True), '(답변 자리)'], I1, False, ['에 맞는 날: 35개', '도구 결과', '수위 최대 행']),
+    ('이 댐에 없는 변수 이름과 근거에 없는 숫자는 거부, 근거에 있는 숫자의 차이는 calc', '충주댐 현재 수위가 제한수위보다 얼마나 낮아?',
+     [I2, J(tool='measure', args={'var': '수온', 'at': '2026-09-28T23:00'}), J(tool='calc', args={'expr': '138.0 - 999.9'}),
+      J(tool='calc', args={'expr': '138.0 - 138.0', 'unit': 'm'}), J(finish=True), '(답변 자리)'], I2, False, ['[CALC:3] 138.0 - 138.0 = 0']),
+    ('질의 불가이면 도구 단계를 거치지 않음', '팔당댐의 현재 수위는?', [J(intent=[], reason='목록 밖의 댐'), '(답변 자리)'], J(intent=[], reason='목록 밖의 댐'), True, []),
+    ('도구 단계에서 JSON을 못 얻으면 기존 근거 묶음으로 답변', '충주댐 현재 수위는?', [I2, '모르겠습니다', '여전히 글', '(답변 자리)'], I2, True, []),
+]
+for title, q, outs, intent, same, must in TOOLUSE:
+    tr = U.run(q, llm=scripted(outs), cy=fake_cypher, verify=False)
+    base = B.run(q, llm=scripted([intent, '(답변 자리)']), cy=fake_cypher)
+    print('=' * 100); print('[%s] %s' % (title, q))
+    for s in tr['steps']:
+        if s.get('tool'):
+            print('  호출 %s %s -> %s' % (s['tool'], json.dumps(s['args'], ensure_ascii=False)[:110], '실행' if s['ok'] else s['observation'][:120]))
+    print('  상태:', tr['status'], '| 도구 단계', tr['tool_stage'], '| 도구 %d회, LLM %d회 | 근거 묶음이 기존과 같음: %s' % (tr['tool_calls'], tr['llm_calls'], tr['bundle'] == base['bundle']))
+    miss = [m for m in must if m not in tr['bundle']]
+    # 도구 결과 구역을 빼면 언제나 기존 근거 묶음과 같아야 한다
+    if tr['bundle_baseline'] != base['bundle'] or (tr['bundle'] == base['bundle']) != same or miss or tr['status'] != base['status']:
+        fail += 1; print('  !! 기대와 다름. 근거 묶음에 없는 것 %s' % miss)
+
 for title, q, outs, want in CASES:
     tr = A.run(q, llm=scripted(outs))
     print('=' * 100); print('[%s] %s' % (title, q))
@@ -135,4 +163,4 @@ for title, q, outs, want in CASES:
     print('  답:', (tr.get('answer') or tr.get('reason') or '')[:260].replace('\n', ' / '))
     if want and tr['status'] != want:
         fail += 1; print('  !! 기대한 상태 %s와 다름' % want)
-print('=' * 100); print('배관 점검 %d건(기존 %d, 개선 %d), 기대와 다른 것 %d건' % (len(BASE) + len(CASES), len(BASE), len(CASES), fail)); sys.exit(1 if fail else 0)
+print('=' * 100); print('배관 점검 %d건(기존 %d, 도구 호출 %d, 참고용 %d), 기대와 다른 것 %d건' % (len(BASE) + len(TOOLUSE) + len(CASES), len(BASE), len(TOOLUSE), len(CASES), fail)); sys.exit(1 if fail else 0)

@@ -1,16 +1,20 @@
-# 질의응답 코드 (연구용): 기존 구조와 개선 구조
+# 질의응답 코드 (연구용): 기존 구조와, 기존 구조에 도구 호출을 더한 구조
 
-같은 KG, 같은 측정·문서 저장소, 같은 답변 지시문 위에 질의응답 구조 두 가지를 올렸다. 두 구조가 다른 곳은 질문 해석과 근거 조회뿐이다.
+비교하는 것은 둘이다. 기존 구조(`baseline.py`)와, 기존 구조의 과정을 그대로 두고 답변 앞에 도구 호출 단계 하나만 더한 구조(`tooluse.py`). KG, 저장소, 의도 추출, 조회 경로, 답변 지시문이 모두 같다.
+`freepath.py`는 질문 해석과 조회 경로까지 LLM이 정하는 구조로, 먼저 만들어 본 것을 참고용으로 남긴 것이다. 주 비교 대상이 아니다.
 `scripts/step11_pipeline.py`와 `demo/`는 과업 시연용이고 82개 질문과 시연을 보며 덧붙인 것이 들어 있다. 연구의 비교에는 이 폴더의 코드를 쓴다.
 
 | 파일 | 내용 |
 |---|---|
 | `common.py` | 두 구조가 함께 쓰는 부분: LLM 연결, 기준 시각, 시각 읽기, 측정·문서 저장소, 출처 번호 표기, 실행 기록 |
 | `baseline.py` | 기존 구조(고정 절차). 랩미팅 자료의 다섯 과정 |
-| `agent.py`, `tools.py`, `kg.py` | 개선 구조(KG를 거치는 에이전트), 도구, KG 읽기 |
+| `tooluse.py` | 기존 구조 + 도구 호출. baseline의 함수를 그대로 부르고 도구 단계만 더한다 |
+| `tools.py`, `kg.py` | 도구(measure, calc 등), KG를 CSV에서 읽기 |
+| `freepath.py` | 참고용: LLM이 길을 정하는 구조 |
 | `prompts/intent.md` | 기존 구조의 의도·값 추출 지시문(2026-10-14 판) |
-| `prompts/answer.md` | 답변 지시문(2026-10-14 판). **두 구조가 같이 쓴다** |
-| `prompts/agent.md`, `prompts/agent_terms.md` | 개선 구조의 도구 선택 지시문, 용어 뽑기 지시문 |
+| `prompts/answer.md` | 답변 지시문(2026-10-14 판). **세 구조가 같이 쓴다** |
+| `prompts/tools.md` | tooluse의 도구 호출 단계 지시문. 도구 사용법과 출력 형식만 있다 |
+| `prompts/freepath.md`, `prompts/freepath_terms.md` | 참고용 구조의 지시문 |
 | `run.py` | 질문 파일을 한 구조로 돌려 `runs/`에 기록 |
 | `test_plumbing.py` | LLM 없이 코드 쪽만 점검(가짜 LLM). 성능이 아니다 |
 | `dev_questions.json` | 개발용 질문 12개. 코드와 도구를 고치는 데 이미 썼으므로 점수를 재는 데 쓰지 않는다 |
@@ -38,26 +42,40 @@
 - 기간의 정시 행이 100개를 넘으면 처음·마지막 행과 변수별 최대·최소 행만 싣는 것. 없으면 긴 기간의 질문은 모델 입력 한도를 넘어 실행되지 않는다. 계산한 값은 넣지 않는다.
 - 구역 제목의 표시를 대괄호에서 ■로 바꾼 것. 대괄호는 출처 번호에만 쓰인다.
 
-## 개선 구조
+## 기존 구조 + 도구 호출 (`tooluse.py`)
 
-| 과정 | 내용 | 근거 문헌 |
+| 과정 | 내용 | 기존 구조와의 관계 |
 |---|---|---|
-| 1. 용어 대조 | LLM이 질문의 댐 이름과 항목 이름을 뽑고, 코드가 KG 용어집과 대조한다. 같은 이름이 없는 용어는 코드가 답 앞에 알린다 | Davletiyarov 외(2026)의 입력 확인 단계 |
-| 2. 도구 호출의 반복 | LLM이 도구 하나를 고르면 코드가 온톨로지와 대조해 검증하고 실행한다. 측정자료는 KG의 측정 변수 id로만 부를 수 있다. 계산은 도구가 한다 | Davletiyarov 외(2026), Kong 외(2026), Yao 외(2023) |
-| 3. 답변 | 도구 결과를 근거 묶음으로 받아 기존 구조와 같은 지시문으로 답을 쓴다 | 기존 구조와 같음 |
-| 4. 답변 검증 | 답의 출처 번호와 숫자가 근거 묶음에 있는지, 문장에 붙인 출처 번호의 줄에 그 숫자와 시각이 있는지 본다 | Kong 외(2026) |
+| 1~4 | 의도·값 추출, 입력 확인, 의도별 Cypher 템플릿과 저장소 조회, 근거 묶음 | `baseline.py`의 함수를 그대로 부른다. 같다 |
+| 4-1. 도구 호출 | 근거 묶음을 본 LLM이 도구를 부르거나 끝낸다(최대 5번). 코드가 검증하고 실행한다 | **더한 것** |
+| 5. 답변 | 근거 묶음(도구 결과가 있으면 구역 하나가 더해진 것)으로 답을 쓴다 | 같은 지시문(`prompts/answer.md`) |
 
-도구 선택 지시문에는 도구 사용법과 출력 형식만 둔다. 자료의 뜻은 온톨로지 주석(`03_normalized/kgv4_schema_notes.csv`)에 둔다.
-개선 구조는 KG를 CSV(`03_normalized/kgv4_*.csv`)에서 직접 읽고, 기존 구조는 같은 CSV를 올린 Neo4j를 Cypher로 조회한다.
+도구는 둘이다.
+- `measure`: 과정 1~3에서 확정된 댐의 측정 변수만, 저장된 측정자료에서 읽거나 묶어서 계산한다(일·월·연·전체 단위, 최소·최대·평균·합·변동폭·개수, 조건에 맞는 묶음 세기). 어느 변수를 어느 기간에 어떻게 묶을지만 LLM이 정한다.
+- `calc`: 사칙연산. 숫자는 근거 묶음, 도구 결과, 질문에 있는 값만 받는다.
+- 실시간 조회 도구는 지금 없다(API 키와 망이 없다). 자리는 `tooluse.call_tool`에 두면 된다.
+
+기존 구조와 같게 두는 것
+- 도구를 부르지 않았거나 성공한 호출이 없으면 근거 묶음은 기존 구조의 것과 글자까지 같다(기록의 `bundle_same_as_baseline`).
+- 도구 결과가 있으면 기존 근거 묶음의 "근거 사용 원칙" 앞에 도구 결과 구역 하나만 끼운다. 기존 근거 묶음은 기록의 `bundle_baseline`에 따로 남는다.
+- 질의 불가이거나 댐이 정해지지 않은 질문은 도구 단계를 거치지 않는다.
+- 도구 단계에서 JSON을 얻지 못하면 그때까지의 결과만으로 답변으로 넘어간다.
+
+답변 검증(답의 출처 번호와 숫자가 근거 묶음에 있는지 보고, 없으면 한 번 다시 쓰게 함)은 따로 켜는 선택 사항이고 기본은 끔이다(`QA_VERIFY=1`). 도구 호출의 효과와 검증의 효과를 나누어 보기 위해서다.
+
+근거 문헌: 계산을 LLM 밖에서 하는 것(Kong 외, 2026; Gao 외, 2022), 도구를 번갈아 부르는 방식(Yao 외, 2023), 문서 검색과 자료 조회를 도구 호출로 붙인 사례(WaterCopilot, 2026).
+
+## 참고용 구조 (`freepath.py`)
+용어 대조 → LLM이 KG 도구(resolve, kg_find, kg_neighbors, document)와 measure, calc를 골라 부름 → 답변 → 답변 검증. 의도 목록과 Cypher 템플릿을 쓰지 않는다. 자세한 것은 파일 머리의 설명을 본다.
 
 ## 실행
 
 ```bash
 export LLM_BASE_URL=http://localhost:8000/v1 LLM_MODEL=Qwen/Qwen3-32B-AWQ LLM_NO_THINK=1
 python3 dam_pilot_data/qa/test_plumbing.py | tail -1                                   # 코드 점검(LLM 없음)
-python3 dam_pilot_data/qa/run.py --structure agent --questions-file dam_pilot_data/qa/dev_questions.json
-export NEO4J_HOME=<neo4j 폴더>; bash dam_pilot_data/scripts/neo4j_up.sh                 # 기존 구조만 필요
+export NEO4J_HOME=<neo4j 폴더>; bash dam_pilot_data/scripts/neo4j_up.sh                 # baseline과 tooluse에 필요
 python3 dam_pilot_data/qa/run.py --structure baseline --questions-file dam_pilot_data/qa/dev_questions.json
+python3 dam_pilot_data/qa/run.py --structure tooluse  --questions-file dam_pilot_data/qa/dev_questions.json
 ```
 기록은 `qa/runs/<구조>_<시각>/<id>.json`에 저장된다.
 

@@ -100,6 +100,7 @@ def retrieve(req, cy=None):
         R['evidence'] = {nid: evi(nid)}
         return R
     dam = q['dam']; hs = cy(Q_STATE, dam=dam); code = hs[0]['code']; R['station_code'] = code
+    R['hms'] = hs                                       # 이 댐의 측정 변수 목록. 근거 묶음에는 쓰지 않는다(tooluse.py의 도구가 쓴다)
     st = C.store(); ev = {}
     if 'CQ1' in its:                                    # 현재 상태 = 저장된 가장 최근 시각
         R['state_now'] = st.at(code, st.latest(code))

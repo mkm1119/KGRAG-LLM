@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""개선 구조(KG를 거치는 에이전트). 기존 구조(baseline.py)와 같은 KG, 같은 저장소, 같은 답변 지시문을 쓰고 질문 해석과 근거 조회만 다르다. stdlib만 사용.
+"""참고용 구조: LLM이 길을 정하는 에이전트(질문 해석과 조회 경로까지 LLM이 정한다). 주 비교 대상은 tooluse.py이고 이것은 참고로 둔다. 기존 구조(baseline.py)와 같은 KG, 같은 저장소, 같은 답변 지시문을 쓰고 질문 해석과 근거 조회만 다르다. stdlib만 사용.
 
   과정 1. 용어 대조          (LLM) 질문의 댐 이름과 항목 이름을 뽑음 -> (코드) KG 용어집과 대조. 같은 이름이 없는 용어는 답 앞에 알린다
   과정 2. 도구 호출의 반복   (LLM) 도구 하나를 고름 -> (코드) 온톨로지와 대조해 검증하고 실행 -> 결과를 LLM에 돌려줌 (최대 MAX_STEPS번)
@@ -21,7 +21,7 @@ MAX_STEPS = 8
 
 
 def system_prompt():
-    return C.prompt('agent').replace('{SCHEMA}', T.kg().schema_text()).replace('{MAX_STEPS}', str(MAX_STEPS)).replace('{NOW}', C.now_block())
+    return C.prompt('freepath').replace('{SCHEMA}', T.kg().schema_text()).replace('{MAX_STEPS}', str(MAX_STEPS)).replace('{NOW}', C.now_block())
 
 
 def parse_step(txt):
@@ -147,7 +147,7 @@ def answer_step(question, observations, llm):
 def run(question, llm=C.chat):
     """질문 하나를 처리한다. 반환: 기록(dict). status: answered, fallback, declined, asked, failed"""
     t0 = time.time()
-    tr = {'question': question, 'structure': 'agent', 'steps': [], 'llm_calls': 0, 'tool_calls': 0}
+    tr = {'question': question, 'structure': 'freepath', 'steps': [], 'llm_calls': 0, 'tool_calls': 0}
 
     def call(msgs, **kw):
         tr['llm_calls'] += 1
@@ -158,7 +158,7 @@ def run(question, llm=C.chat):
     # 앞 단계: 질문의 용어를 뽑아(LLM) KG 용어집과 대조한다(코드)
     miss = []
     try:
-        raw = call([{'role': 'system', 'content': C.prompt('agent_terms')},
+        raw = call([{'role': 'system', 'content': C.prompt('freepath_terms')},
                     {'role': 'user', 'content': question}], max_tokens=200)
         tj = parse_step(raw) or {}
         text, miss = T.ground_terms([x for x in tj.get('dams') or [] if isinstance(x, str)], [x for x in tj.get('items') or [] if isinstance(x, str)])
