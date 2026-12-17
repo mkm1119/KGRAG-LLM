@@ -127,7 +127,7 @@ def _gkey(t, every):
     return {'day': t.strftime('%Y-%m-%d'), 'month': t.strftime('%Y-%m'), 'year': t.strftime('%Y'), 'all': '전체'}[every]
 
 
-def t_measure(a, n):
+def t_measure(a, n, st=None):
     ids = a.get('hms'); ids = [ids] if isinstance(ids, str) else (ids or [])
     if not ids:
         raise ToolError('hms가 필요함. resolve로 댐을 찾으면 나오는 측정 변수 id(예: HMS:1003110:수위)를 넣는다')
@@ -149,8 +149,8 @@ def t_measure(a, n):
         head0 = ''
     if every not in EVERY:
         raise ToolError('every는 %s 가운데 하나' % ', '.join(EVERY))
-    st = C.store(); lo, hi = st.range(code)
-    head = head0 + '%s, 기간 %s ~ %s (끝 시각 제외), 저장된 자료 %s ~ %s' % (', '.join(vs), s.strftime('%Y-%m-%d %H:%M'), e.strftime('%Y-%m-%d %H:%M'),
+    st = st or C.store(); lo, hi = st.range(code)      # st: 측정자료를 읽는 곳. 기본은 저장소, 행위 KG 구조는 API까지 읽는 것을 넘긴다
+    head = head0 + '%s, 기간 %s ~ %s (끝 시각 제외), 자료 범위 %s ~ %s' % (', '.join(vs), s.strftime('%Y-%m-%d %H:%M'), e.strftime('%Y-%m-%d %H:%M'),
                                                          lo.strftime('%Y-%m-%d %H:%M'), hi.strftime('%Y-%m-%d %H:%M'))
     if (a.get('at') or a.get('at_id')) and C.parse_t(a['at'] if a.get('at') else kg().ent[a['at_id']]['props'][next(p for p in kg().ent[a['at_id']]['props'] if kg().dtype.get((kg().ent[a['at_id']]['class'], p)) == 'datetime')])[2] == 'time':
         rows = st.at(code, s)                           # 한 시각: 정각이면 그 행, 아니면 앞뒤 정시 두 행

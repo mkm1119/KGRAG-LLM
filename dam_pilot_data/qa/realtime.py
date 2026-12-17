@@ -5,6 +5,10 @@
   mywater     K-water MyWater 사이트가 쓰는 주소(getHydr). 인증키 없음. 공식 문서가 없는 주소다
 댐 코드는 KG의 stationCode를 그대로 쓴다. 응답의 항목 이름과 변수의 대응은 KG의 행위 A2 속성(fieldMap)에 있다.
 시각: 응답의 시각 라벨(HH=01~24)을 그 날짜 0시 + HH시간으로 읽는다(저장 자료와 같은 약속).
+
+과거 구간도 같은 자료원에서 받는다(fetch_days, LiveStore). 저장소에 이미 받아 둔 구간(2026-09-28까지)은 저장소에서 읽고, 그 뒤는 자료원에서 받는다.
+받은 구간은 보관해 두고 다시 쓴다(환경변수 RT_CACHE_DIR, 기본 qa/cache). 오늘이 들어 있는 구간은 보관하지 않고 매번 새로 받는다.
+환경변수 MEASURE_SOURCE=api_only 이면 저장소를 쓰지 않고 전 기간을 자료원에서 받는다. REALTIME_CHUNK_DAYS는 한 번에 받는 날 수(기본 7).
 """
 import json, os, sys, time, urllib.request
 from datetime import datetime, timedelta
@@ -80,3 +84,102 @@ def latest(code, fieldmap, fetch=None):
         raise Unavailable('모르는 자료원 %r' % src)
     obs, vals = f(code, fieldmap)
     return NAME.get(src, src), obs, vals, now_kst()
+
+
+# ---------------------------------------------------------------- 과거 구간
+CHUNK = int(os.environ.get('REALTIME_CHUNK_DAYS', '7'))
+FMAP = {'수위': 'lowlevel', '저수량': 'rsvwtqy', '강우량': 'rf', '유입량': 'inflowqy', '총방류량': 'totdcwtrqy', '저수율': 'rsvwtrt'}
+fetch_hook = None          # 시험용: (code, d0, d1) -> {시각: {변수: 값}} 을 돌려주는 함수를 넣으면 자료원 대신 쓴다
+
+
+def cache_dir():
+    return os.environ.get('RT_CACHE_DIR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cache')
+
+
+def fetch_days(code, d0, d1):
+    """날짜 d0~d1(둘 다 포함)의 시간값을 자료원에서 받는다. 반환: {시각: {변수: 값(글)}}. 시각 라벨 HH=01~24는 그 날짜 0시 + HH시간."""
+    if fetch_hook:
+        return fetch_hook(code, d0, d1)
+    key = os.environ.get('DATA_GO_KR_KEY')
+    if not key:
+        raise Unavailable('인증키가 설정되지 않음(환경변수 DATA_GO_KR_KEY)')
+    n = ((d1 - d0).days + 1) * 24 + 10
+    txt = _get('%s?serviceKey=%s&pageNo=1&numOfRows=%d&damcode=%s&stdt=%s&eddt=%s&_type=json' % (URL, key, n, code, d0.strftime('%Y-%m-%d'), d1.strftime('%Y-%m-%d')), tries=5)
+    try:
+        j = json.loads(txt); head = j['response']['header']; it = (j['response']['body'].get('items') or {})
+    except Exception:
+        raise Unavailable('자료원의 응답을 읽지 못함(%s ~ %s)' % (d0.strftime('%Y-%m-%d'), d1.strftime('%Y-%m-%d')))
+    if str(head.get('resultCode')) != '00':
+        raise Unavailable('자료원이 오류를 돌려줌(%s)' % head.get('resultMsg'))
+    it = it.get('item') if isinstance(it, dict) else it; it = [it] if isinstance(it, dict) else (it or [])
+    out = {}
+    for r in it:
+        lab = str(r['obsrdt']).strip(); mo, dd, hh = int(lab[0:2]), int(lab[3:5]), int(lab[6:8])
+        year = d0.year if (mo, dd) >= (d0.month, d0.day) else d1.year          # 라벨에 연도가 없다. 요청한 날짜로 정한다
+        vals = {}
+        for v, f in FMAP.items():
+            x = num(r.get(f)); vals[v] = '' if x is None else ('%.4f' % x).rstrip('0').rstrip('.')
+        out[datetime(year, mo, dd) + timedelta(hours=hh)] = vals
+    return out
+
+
+class LiveStore:
+    """측정자료를 읽는 곳. 저장소(scripts/measurement_store.Store)와 같은 쓰임새(range, at, span, latest)를 갖는다.
+    저장소에 있는 시각은 저장소에서, 그 뒤의 시각은 자료원에서 받아 준다. api_only이면 전부 자료원에서 받는다."""
+
+    def __init__(self, base):
+        self.base = base; self.api_only = os.environ.get('MEASURE_SOURCE') == 'api_only'; self.mem = {}; self.calls = 0
+
+    def range(self, code):
+        lo, _ = self.base.range(code)
+        return lo, now_kst().replace(minute=0, second=0, microsecond=0)
+
+    def latest(self, code):
+        return self.range(code)[1]
+
+    def _chunk(self, code, d0):
+        """d0부터 CHUNK일의 시간값. 오늘 이전에 끝난 구간은 보관한 것을 쓴다."""
+        d1 = d0 + timedelta(days=CHUNK - 1); k = (code, d0)
+        if k in self.mem:
+            return self.mem[k]
+        f = os.path.join(cache_dir(), code, '%s_%s.json' % (d0.strftime('%Y%m%d'), d1.strftime('%Y%m%d'))); done = d1.date() < now_kst().date()
+        if done and os.path.exists(f):
+            rows = {datetime.strptime(t, '%Y-%m-%dT%H'): v for t, v in json.load(open(f, encoding='utf-8')).items()}
+        else:
+            rows = fetch_days(code, d0, min(d1, now_kst().replace(hour=0, minute=0, second=0, microsecond=0))); self.calls += 1
+            if done and not fetch_hook:
+                os.makedirs(os.path.dirname(f), exist_ok=True)
+                json.dump({t.strftime('%Y-%m-%dT%H'): v for t, v in rows.items()}, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+        self.mem[k] = rows
+        return rows
+
+    def _live(self, code, t):
+        """자료원에서 시각 t의 값. 시각 t는 (t - 1시간)의 날짜에 속한 라벨이다."""
+        lo, _ = self.base.range(code); day = (t - timedelta(hours=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+        origin = lo.replace(hour=0, minute=0, second=0, microsecond=0)
+        d0 = origin + timedelta(days=((day - origin).days // CHUNK) * CHUNK)
+        return self._chunk(code, d0).get(t)
+
+    def _one(self, code, t):
+        if not self.api_only and (code, t) in self.base.d:
+            return self.base.d[(code, t)]
+        lo, hi = self.range(code); stored_hi = self.base.range(code)[1]
+        if t < lo or t > hi or (not self.api_only and t <= stored_hi):
+            return None
+        return self._live(code, t)
+
+    def at(self, code, t):
+        ts = [t] if (t.minute == 0 and t.second == 0) else [t.replace(minute=0, second=0, microsecond=0), t.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)]
+        return [(x, v) for x in ts for v in [self._one(code, x)] if v is not None]
+
+    def span(self, code, start, end):
+        t = start.replace(minute=0, second=0, microsecond=0)
+        if t < start:
+            t += timedelta(hours=1)
+        out = []
+        while t < end:
+            v = self._one(code, t)
+            if v is not None:
+                out.append((t, v))
+            t += timedelta(hours=1)
+        return out

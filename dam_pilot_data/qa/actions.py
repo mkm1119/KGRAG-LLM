@@ -8,7 +8,7 @@
   2. 댐이 필요한 행위인데 댐이 정해졌는가(과정 1~3에서 확정된 댐)
   3. 변수가 그 댐의 측정 변수이고, 이 행위가 읽을 수 있는 변수인가(readsVariable)
   4. 시각을 받는 개체가 이 행위에 허용된 클래스(timeEntityClass)이고 그 댐의 것인가
-  5. 시각·기간이 그 변수의 저장 기간(dataStart~dataEnd)과 겹치는가
+  5. 시각·기간이 그 변수의 제공 기간과 겹치는가(dataStart부터. 자료원에서 이어 받는 변수는 지금까지, 아니면 dataEnd까지)
   6. 계산 종류가 그 변수에 허용된 것인가(allowedAggregation)
   7. 실시간 행위는 질문이 지금의 값을 묻는 것인가(의도에 CQ1)
   8. 계산식의 숫자가 근거에 있는 값인가(tools.t_calc)
@@ -21,7 +21,24 @@ import kg as kgs
 import tools as T
 
 LAW_TOP = 3; LAW_CAP = 1200
-_kg = None; _law = None
+_kg = None; _law = None; _live = None
+
+
+def live():
+    """측정자료를 읽는 곳: 저장소에 있는 구간은 저장소, 그 뒤는 자료원(realtime.LiveStore)."""
+    global _live
+    if _live is None:
+        import realtime as RT
+        _live = RT.LiveStore(C.store())
+    return _live
+
+
+def measure(a, n):
+    import realtime as RT
+    try:
+        return T.t_measure(a, n, live())
+    except RT.Unavailable as e:
+        raise Refuse('자료원에서 받지 못함: %s' % e)
 
 
 def kg():
@@ -58,9 +75,9 @@ def describe_scope(R):
     d = dam_id(R)
     if not d:
         return '- 댐이 정해지지 않았다. 댐이 필요한 행위는 쓸 수 없다.'
-    o = ['- 댐: %s (이 댐의 자료만 읽을 수 있음)' % R['dam'], '- 변수(단위, 저장 기간, 허용되는 계산):']
+    o = ['- 댐: %s (이 댐의 자료만 읽을 수 있음)' % R['dam'], '- 변수(단위, 제공 기간, 허용되는 계산):']
     for _, _, h in sorted(kg().neighbors(d, 'hasHydrometeorologicalState'), key=lambda x: x[2]['id']):
-        p = h['props']; o.append('  - %s (%s, %s ~ %s, %s)' % (p['variableType'], p['unit'], p['dataStart'].replace('T', ' '), p['dataEnd'].replace('T', ' '), p['allowedAggregation']))
+        p = h['props']; o.append('  - %s (%s, %s ~ %s, %s)' % (p['variableType'], p['unit'], p['dataStart'].replace('T', ' '), '지금' if p.get('liveSource') else p['dataEnd'].replace('T', ' '), p['allowedAggregation']))
     return '\n'.join(o)
 
 
@@ -88,10 +105,14 @@ def _entity_time(aid, eid, R):
 
 
 def _in_range(hs, s, e):
+    """기간이 그 변수의 제공 기간과 겹치는가. 자료원에서 이어 받는 변수(liveSource)는 끝이 지금이다."""
+    import realtime as RT
     for h in hs:
         lo = datetime.strptime(h['props']['dataStart'], '%Y-%m-%dT%H:%M'); hi = datetime.strptime(h['props']['dataEnd'], '%Y-%m-%dT%H:%M')
+        if h['props'].get('liveSource'):
+            hi = RT.now_kst()
         if e <= lo or s > hi:
-            raise Refuse('%s의 저장 기간(%s ~ %s) 밖의 시각임' % (h['props']['variableType'], lo.strftime('%Y-%m-%d %H:%M'), hi.strftime('%Y-%m-%d %H:%M')))
+            raise Refuse('%s의 제공 기간(%s ~ %s) 밖의 시각임' % (h['props']['variableType'], lo.strftime('%Y-%m-%d %H:%M'), hi.strftime('%Y-%m-%d %H:%M')))
 
 
 def _aggs(hs, args, extra=()):
@@ -125,7 +146,7 @@ def a1(args, n, ctx):
     hs = _vars('A1', args, ctx['R']); ids = [h['id'] for h in hs]; out = []
     if args.get('at_entity'):
         e, t = _entity_time('A1', args['at_entity'], ctx['R']); _in_range(hs, t, t + timedelta(hours=1))
-        return '[%s]의 시각 %s 기준\n' % (e['id'], t.strftime('%Y-%m-%d %H:%M')) + T.t_measure({'hms': ids, 'at': iso(t)}, n)
+        return '[%s]의 시각 %s 기준\n' % (e['id'], t.strftime('%Y-%m-%d %H:%M')) + measure({'hms': ids, 'at': iso(t)}, n)
     if args.get('at'):
         ats = [args['at']] if isinstance(args['at'], str) else list(args['at'])
         for a in ats:
@@ -133,12 +154,12 @@ def a1(args, n, ctx):
                 s, e = C.period({'at': a})
             except Exception as x:
                 raise Refuse('시각 형식 오류: %s' % x)
-            _in_range(hs, s, e); out.append(T.t_measure({'hms': ids, 'at': a}, n))
+            _in_range(hs, s, e); out.append(measure({'hms': ids, 'at': a}, n))
         return '\n'.join(out)
     if not args.get('start'):
         raise Refuse('at, at_entity, start 가운데 하나가 필요함')
     s, e = _span(args); _in_range(hs, s, e)
-    return T.t_measure({'hms': ids, 'start': args['start'], 'end': args.get('end') or args['start'], 'every': 'raw'}, n)
+    return measure({'hms': ids, 'start': args['start'], 'end': args.get('end') or args['start'], 'every': 'raw'}, n)
 
 
 def a2(args, n, ctx, fetch=None):
@@ -173,11 +194,11 @@ def a3(args, n, ctx):
             raise Refuse('hours는 1 이상이어야 함')
         s, e2 = t, t + timedelta(hours=hours); head = '[%s]의 시각 %s부터 %d시간\n' % (e['id'], t.strftime('%Y-%m-%d %H:%M'), hours)
         _in_range(hs, s, e2)
-        return head + T.t_measure({'hms': hs[0]['id'], 'start': iso(s), 'end': iso(e2), 'every': 'all', 'agg': ag}, n)
+        return head + measure({'hms': hs[0]['id'], 'start': iso(s), 'end': iso(e2), 'every': 'all', 'agg': ag}, n)
     if not args.get('start'):
         raise Refuse('start와 end, 또는 start_entity와 hours가 필요함')
     s, e = _span(args); _in_range(hs, s, e)
-    return T.t_measure({'hms': hs[0]['id'], 'start': args['start'], 'end': args.get('end') or args['start'], 'every': 'all', 'agg': ag}, n)
+    return measure({'hms': hs[0]['id'], 'start': args['start'], 'end': args.get('end') or args['start'], 'every': 'all', 'agg': ag}, n)
 
 
 def a4(args, n, ctx):
@@ -195,7 +216,7 @@ def a4(args, n, ctx):
     for k in ('having', 'order', 'limit'):
         if args.get(k):
             a[k] = args[k]
-    return T.t_measure(a, n)
+    return measure(a, n)
 
 
 def a5(args, n, ctx):

@@ -59,98 +59,122 @@ HMS:1003110:수위,unit,EL.m,string,MR-HMS-META,측정자료 저장소의 범위
 HMS:1003110:수위,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:수위,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:수위,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:수위,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:저수량,unit,MCM,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:저수량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:저수량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:저수량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:저수량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:강우량,unit,mm,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:강우량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:강우량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:강우량,allowedAggregation,"min,max,mean,range,first,last,count,sum",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:강우량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:유입량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:유입량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:유입량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:유입량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:유입량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:총방류량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:총방류량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:총방류량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:총방류량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:총방류량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:저수율,unit,%,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:저수율,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:저수율,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1003110:저수율,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1003110:저수율,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:수위,unit,EL.m,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:수위,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:수위,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:수위,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:수위,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:저수량,unit,MCM,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:저수량,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:저수량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:저수량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:저수량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:강우량,unit,mm,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:강우량,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:강우량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:강우량,allowedAggregation,"min,max,mean,range,first,last,count,sum",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:강우량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:유입량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:유입량,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:유입량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:유입량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:유입량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:총방류량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:총방류량,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:총방류량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:총방류량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:총방류량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:저수율,unit,%,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:저수율,dataStart,2011-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:저수율,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1012110:저수율,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1012110:저수율,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:수위,unit,EL.m,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:수위,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:수위,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:수위,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:수위,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:저수량,unit,MCM,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:저수량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:저수량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:저수량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:저수량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:강우량,unit,mm,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:강우량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:강우량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:강우량,allowedAggregation,"min,max,mean,range,first,last,count,sum",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:강우량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:유입량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:유입량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:유입량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:유입량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:유입량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:총방류량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:총방류량,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:총방류량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:총방류량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:총방류량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:저수율,unit,%,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:저수율,dataStart,2010-08-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:저수율,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1006110:저수율,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1006110:저수율,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:수위,unit,EL.m,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:수위,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:수위,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:수위,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:수위,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:저수량,unit,MCM,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:저수량,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:저수량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:저수량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:저수량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:강우량,unit,mm,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:강우량,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:강우량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:강우량,allowedAggregation,"min,max,mean,range,first,last,count,sum",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:강우량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:유입량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:유입량,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:유입량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:유입량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:유입량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:총방류량,unit,CMS,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:총방류량,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:총방류량,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:총방류량,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:총방류량,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:저수율,unit,%,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:저수율,dataStart,2016-06-01T00:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:저수율,dataEnd,2026-09-28T23:00,datetime,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 HMS:1001210:저수율,allowedAggregation,"min,max,mean,range,first,last,count",string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
+HMS:1001210:저수율,liveSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist),string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전
 APR:279,releaseStartTime,2010-09-10T17:00,datetime,MR-APR-SPLIT,approvalContent의 방류시작
 APR:279,requestedDischarge,100,number,MR-APR-SPLIT,approvalContent의 접수방류량(㎥/s)
 APR:394,releaseStartTime,2010-09-20T17:50,datetime,MR-APR-SPLIT,approvalContent의 방류시작

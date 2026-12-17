@@ -8,6 +8,7 @@
                 requiresOutputOf (Action → Action)                  앞선 행위의 출력을 입력으로 받음
  더하는 속성    Action: actionName, actionType, output, inputSchema, precondition, tool, needsDam, available, timeEntityClass
                 HydrometeorologicalState: unit, dataStart, dataEnd, allowedAggregation   (측정자료 저장소에서 읽어 채움)
+                                          liveSource  (저장소가 끝난 뒤의 값을 이어 받는 자료원. 제공 기간의 시작은 검증한 dataStart로 둔다)
                 Approval: releaseStartTime, requestedDischarge                           (approvalContent를 나눔. 규칙 MR-APR-SPLIT)
  더하는 개체    EvidenceSource: 받아 둔 규정·법령 원문 12건 (조문은 kgv4_law_articles.csv, build_law_articles.py)
 출력: 03_normalized/kgv4_action_entities.csv, kgv4_action_properties.csv, kgv4_action_relations.csv
@@ -65,7 +66,8 @@ def main():
         if e['class'] == 'HydrometeorologicalState':
             code, var = e['entity_id'].split(':')[1:3]; lo, hi = st.range(code)
             for k, v, dt in (('unit', M.UNITS[var], 'string'), ('dataStart', lo.strftime('%Y-%m-%dT%H:%M'), 'datetime'), ('dataEnd', hi.strftime('%Y-%m-%dT%H:%M'), 'datetime'),
-                             ('allowedAggregation', AGG_ALL + (',sum' if var == '강우량' else ''), 'string')):
+                             ('allowedAggregation', AGG_ALL + (',sum' if var == '강우량' else ''), 'string'),
+                             ('liveSource', '공공데이터포털 한국수자원공사_수문 운영 정보(hourlist)', 'string')):
                 P.append((e['entity_id'], k, v, dt, 'MR-HMS-META', '측정자료 저장소의 범위와 변수 사전'))
             for aid in ('A1', 'A2', 'A3', 'A4'):
                 R.append(('ACT:' + aid, 'readsVariable', e['entity_id'], 'MR-ACT-VAR', 'constructed', ''))
