@@ -21,6 +21,18 @@ class Unavailable(Exception):
     pass
 
 
+KEY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.key_data_go_kr')
+
+
+def api_key():
+    """인증키. 환경변수 DATA_GO_KR_KEY가 있으면 그것을, 없으면 qa/.key_data_go_kr 파일을 읽는다.
+    이 파일은 돌리는 컴퓨터에만 두며 저장소에 올리지 않는다(.gitignore)."""
+    k = os.environ.get('DATA_GO_KR_KEY')
+    if not k and os.path.exists(KEY_FILE):
+        k = open(KEY_FILE, encoding='utf-8').read().strip()
+    return k or None
+
+
 def now_kst():
     return datetime.utcnow() + timedelta(hours=9)
 
@@ -43,9 +55,9 @@ def _get(url, tries=3):
 
 
 def fetch_data_go_kr(code, fieldmap):
-    key = os.environ.get('DATA_GO_KR_KEY')
+    key = api_key()
     if not key:
-        raise Unavailable('인증키가 설정되지 않음(환경변수 DATA_GO_KR_KEY)')
+        raise Unavailable('인증키가 설정되지 않음(환경변수 DATA_GO_KR_KEY 또는 qa/.key_data_go_kr 파일)')
     t = now_kst(); d0, d1 = (t - timedelta(days=1)).strftime('%Y-%m-%d'), t.strftime('%Y-%m-%d')
     txt = _get('%s?serviceKey=%s&pageNo=1&numOfRows=60&damcode=%s&stdt=%s&eddt=%s&_type=json' % (URL, key, code, d0, d1))
     try:
@@ -100,9 +112,9 @@ def fetch_days(code, d0, d1):
     """날짜 d0~d1(둘 다 포함)의 시간값을 자료원에서 받는다. 반환: {시각: {변수: 값(글)}}. 시각 라벨 HH=01~24는 그 날짜 0시 + HH시간."""
     if fetch_hook:
         return fetch_hook(code, d0, d1)
-    key = os.environ.get('DATA_GO_KR_KEY')
+    key = api_key()
     if not key:
-        raise Unavailable('인증키가 설정되지 않음(환경변수 DATA_GO_KR_KEY)')
+        raise Unavailable('인증키가 설정되지 않음(환경변수 DATA_GO_KR_KEY 또는 qa/.key_data_go_kr 파일)')
     n = ((d1 - d0).days + 1) * 24 + 10
     txt = _get('%s?serviceKey=%s&pageNo=1&numOfRows=%d&damcode=%s&stdt=%s&eddt=%s&_type=json' % (URL, key, n, code, d0.strftime('%Y-%m-%d'), d1.strftime('%Y-%m-%d')), tries=5)
     try:
