@@ -162,14 +162,15 @@ ACTKG = [
     ('변수에 허용되지 않은 계산과 저장 기간 밖의 시각은 거부, 강우량 합계는 실행', '충주댐 2012년 8월 강우량 합계는?',
      [I1, J(action='A3', args={'var': '수위', 'start': '2012-08-01', 'end': '2012-08-31', 'agg': ['sum']}), J(action='A1', args={'var': '수위', 'at': '2005-07-01T00:00'}),
       J(action='A3', args={'var': '강우량', 'start': '2012-08-01', 'end': '2012-08-31', 'agg': ['sum']}), J(finish=True), '(답변 자리)'], I1, False, ['강우량 sum 325.1868 mm'], 'answered'),
-    ('쓸 수 없는 행위(실시간)와 KG에 없는 행위는 거부', '충주댐 현재 수위는?', [I2, J(action='A2', args={'var': '수위'}), J(action='A9', args={}), J(finish=True), '(답변 자리)'], I2, True, [], 'answered'),
+    ('실시간 값을 읽음(자료원은 대역). KG에 없는 행위는 거부', '충주댐 현재 수위는?', [I2, J(action='A2', args={'var': '수위'}), J(action='A9', args={}), J(finish=True), '(답변 자리)'], I2, False, ['[RT:1003110:2026121721] 관측 시각 2026-12-17 21:00  수위 130.99 EL.m'], 'answered'),
+    ('과거를 묻는 질문에서 실시간 행위는 거부', '충주댐 2012년 8월 24일 승인 때 수위는?', [I3, J(action='A2', args={'var': '수위'}), J(finish=True), '(답변 자리)'], I3, True, [], 'answered'),
     ('댐이 없는 질문도 규정 조문 검색은 할 수 있음', '비상방류는 누가 누구에게 요청할 수 있어?',
      [I4, J(action='A3', args={'var': '수위', 'start': '2020-01-01', 'end': '2020-01-02', 'agg': ['max']}), J(action='A6', args={'query': '비상방류 요청'}), J(finish=True), '(답변 자리)'],
      I4, False, ['[LAW:댐과보등의연계운영규정:제14조]', '정해진 절차로는 조회되지 않음', '근거 사용 원칙'], 'answered'),
     ('범위 밖의 댐: 행위를 부르지 않으면 기존과 같이 질의 불가', '팔당댐의 현재 수위는?', [J(intent=[], reason='목록 밖의 댐'), J(finish=True), '(답변 자리)'], J(intent=[], reason='목록 밖의 댐'), True, [], 'refused'),
 ]
 for title, q, outs, intent, same, must, want in ACTKG:
-    tr = K.run(q, llm=scripted(outs), cy=fake_cypher)
+    tr = K.run(q, llm=scripted(outs), cy=fake_cypher, rt_fetch=lambda code, fmap: (__import__('datetime').datetime(2026, 12, 17, 21), {'수위': 130.99, '유입량': 69.847}))
     base = B.run(q, llm=scripted([intent, '(답변 자리)']), cy=fake_cypher)
     print('=' * 100); print('[%s] %s' % (title, q))
     for s in tr['steps']:

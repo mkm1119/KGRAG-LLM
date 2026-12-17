@@ -141,11 +141,21 @@ def a1(args, n, ctx):
     return T.t_measure({'hms': ids, 'start': args['start'], 'end': args.get('end') or args['start'], 'every': 'raw'}, n)
 
 
-def a2(args, n, ctx):
-    _vars('A2', args, ctx['R'])
+def a2(args, n, ctx, fetch=None):
+    """실시간 측정값. 질문이 지금의 값을 물을 때만(과정 1의 의도에 CQ1) 자료원을 부른다."""
+    import realtime as RT
+    hs = _vars('A2', args, ctx['R'])
     if 'CQ1' not in (ctx['R'].get('intent') or []):
-        raise Refuse('실시간 값은 질문이 지금의 값을 물을 때만 읽는다')
-    raise Refuse('실시간 자료원이 연결되어 있지 않음')          # available=false라 여기까지 오지 않는다. 연결하면 이 자리에서 부른다
+        raise Refuse('실시간 값은 질문이 지금의 값을 물을 때만 읽는다. 과거의 값은 A1로 읽는다')
+    code = ctx['R']['station_code']; fmap = json.loads(kg().ent['ACT:A2']['props']['fieldMap'])
+    try:
+        src, obs, vals, asked = RT.latest(code, fmap, fetch or ctx.get('rt_fetch'))
+    except RT.Unavailable as e:
+        raise Refuse('실시간 값을 받지 못함: %s' % e)
+    tag = '[RT:%s:%s]' % (code, obs.strftime('%Y%m%d%H'))
+    parts = ', '.join('%s %s %s' % (h['props']['variableType'], T.num(vals[h['props']['variableType']]) if vals.get(h['props']['variableType']) is not None else '없음', h['props']['unit']) for h in hs)
+    ctx.setdefault('rt_log', []).append({'source': src, 'code': code, 'observed': obs.strftime('%Y-%m-%d %H:%M'), 'asked_kst': asked.strftime('%Y-%m-%d %H:%M'), 'values': vals})
+    return '실시간 조회. 자료원: %s. 조회한 시각 %s(한국 시각)\n%s 관측 시각 %s  %s\n이 값은 지금 자료원에서 받아 온 가장 최근 관측값이다.' % (src, asked.strftime('%Y-%m-%d %H:%M'), tag, obs.strftime('%Y-%m-%d %H:%M'), parts)
 
 
 def a3(args, n, ctx):

@@ -97,11 +97,16 @@ def main(argv=None, llm=C.chat):
         # 사람이 볼 표: 실시간 질문 전부, 보조 확인과 어긋난 문항 전부, 나머지에서 난수로 뽑은 문항
         rest = [r for r in rows if r['judge'] == 'llm' and not r.get('disagree')]; random.Random(20261217).shuffle(rest)
         pick = [r for r in rows if r['judge'] == 'human'] + [r for r in rows if r.get('disagree')] + rest[:SAMPLE]
+        rf = os.path.join(a.run_dir, 'realtime_ref.json'); ref = json.load(open(rf, encoding='utf-8')) if os.path.exists(rf) else []
+
+        def refs(q):                                   # 실시간 질문: 따로 기록한 참고값(realtime_ref.py)을 정답 칸에 싣는다
+            xs = ['%s 관측 %s (조회 %s): %s' % (x['dam'], x['observed'], x['asked_kst'], ', '.join('%s %s' % kv for kv in x['values'].items())) for x in ref if x.get('values') and x['dam'] in q]
+            return '참고값(판정 기준은 eval/README): ' + ' / '.join(xs) if xs else '참고값 기록 없음(realtime_ref.py를 돌리지 않음)'
         with open(os.path.join(a.run_dir, 'human_sheet.csv'), 'w', encoding='utf-8-sig', newline='') as f:
             w = csv.writer(f); w.writerow(['id', '파트', '싣는 이유', '질문', '정답', '시스템의 답', 'LLM 판정', 'LLM 판정 이유', '사람 판정(정답/오답)', '메모'])
             for r in sorted(pick, key=lambda r: r['id']):
                 why = '실시간 질문' if r['judge'] == 'human' else ('LLM 판정과 수치 확인이 어긋남' if r.get('disagree') else 'LLM 판정 대조용 표본')
-                w.writerow([r['id'], r['category'], why, r['question'], r['gold'], r['answer'], {True: '정답', False: '오답', None: ''}[r.get('llm_correct')], r.get('llm_reason', ''), '', ''])
+                w.writerow([r['id'], r['category'], why, r['question'], refs(r['question']) if r['judge'] == 'human' else r['gold'], r['answer'], {True: '정답', False: '오답', None: ''}[r.get('llm_correct')], r.get('llm_reason', ''), '', ''])
     json.dump(rows, open(jp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(S, open(os.path.join(a.run_dir, 'summary.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('-' * 60)

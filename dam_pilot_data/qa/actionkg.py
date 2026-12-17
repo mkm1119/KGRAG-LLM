@@ -33,9 +33,9 @@ def system_prompt(R):
             .replace('{MAX_CALLS}', str(MAX_CALLS)).replace('{NOW}', C.now_block()))
 
 
-def action_stage(R, b, question, call, tr):
+def action_stage(R, b, question, call, tr, rt_fetch=None):
     msgs = [{'role': 'system', 'content': system_prompt(R)}, {'role': 'user', 'content': b}]
-    ctx = {'R': R, 'known': T.numbers(b) | T.numbers(question)}; obs = []; seen = set(); retried = False
+    ctx = {'R': R, 'known': T.numbers(b) | T.numbers(question), 'rt_fetch': rt_fetch}; obs = []; seen = set(); retried = False
     while True:
         if tr['tool_calls'] >= MAX_CALLS:
             tr['tool_stage'] = 'limit'; break
@@ -59,6 +59,7 @@ def action_stage(R, b, question, call, tr):
         if ok:
             obs.append({'n': n, 'action': aid, 'text': text}); ctx['known'] |= T.numbers(text)
         msgs.append({'role': 'user', 'content': '행위 결과 %d%s:\n%s' % (n, '' if ok else ' (실패)', text)})
+    tr['realtime_log'] = ctx.get('rt_log', [])
     return obs
 
 
@@ -76,7 +77,7 @@ def add_results(b, obs, refused):
     return b[:i] + '\n' + '\n'.join(sec) + '\n' + b[i:]
 
 
-def run(question, llm=C.chat, cy=None):
+def run(question, llm=C.chat, cy=None, rt_fetch=None):
     """질문 하나를 처리한다. 반환: 기록(dict). status는 baseline과 같다: answered, refused"""
     t0 = time.time(); tr = {'question': question, 'structure': 'actionkg', 'llm_calls': 0, 'tool_calls': 0, 'steps': []}
 
@@ -92,7 +93,7 @@ def run(question, llm=C.chat, cy=None):
     else:
         R = B.retrieve(j, cy)
     b0 = B.bundle(R, question); tr['bundle_baseline'] = b0
-    obs = action_stage(R, b0, question, call, tr)
+    obs = action_stage(R, b0, question, call, tr, rt_fetch)
     b = add_results(b0, obs, R['status'] != 'ok'); tr['bundle'] = b; tr['bundle_same_as_baseline'] = b == b0
     tr['answer'] = B.answer_llm(b, call)
     tr['status'] = 'answered' if (R['status'] == 'ok' or obs) else 'refused'; tr['reason'] = R.get('reason')

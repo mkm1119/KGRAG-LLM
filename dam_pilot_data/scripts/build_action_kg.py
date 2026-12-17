@@ -28,9 +28,9 @@ ACTIONS = [
     ('A1', '저장 측정값 읽기', '조회', '지정한 시각의 측정값, 단위, 출처 번호 [MEA:관측소코드:시각]',
      {'var': ['<변수 이름>'], 'at': ['<시각>', '...'], 'at_entity': '<승인 또는 운영행위의 출처 번호(at 대신)>', 'start': '<시작(at 대신)>', 'end': '<끝>'},
      '시각이 그 변수의 저장 기간 안에 있을 것. 기간으로 읽을 때는 120행까지', 'measure', True, True, 'Approval,Operation'),
-    ('A2', '실시간 측정값 읽기', '조회', '가장 최근 관측값, 관측 시각, 출처',
+    ('A2', '실시간 측정값 읽기', '조회', '자료원에서 지금 받아 온 가장 최근 관측값, 관측 시각, 출처 번호 [RT:관측소코드:시각]',
      {'var': ['<변수 이름>']},
-     '질문이 지금의 값을 물을 것. 실시간 자료원에 연결되어 있을 것', 'realtime', True, False, ''),
+     '질문이 지금의 값을 물을 것(과정 1의 의도에 현재 상태가 있을 것)', 'realtime', True, True, ''),
     ('A3', '기간 집계', '계산', '기간의 합계·평균·최대·최소·변동폭, 계산 표시 [CALC:번호]',
      {'var': '<변수 이름>', 'start': '<시작>', 'end': '<끝>', 'start_entity': '<승인 또는 운영행위의 출처 번호(start 대신)>', 'hours': '<start_entity부터의 시간 수>', 'agg': ['<min|max|mean|sum|range|first|last>']},
      '기간이 그 변수의 저장 기간과 겹칠 것. 계산 종류가 그 변수에 허용된 것일 것', 'measure', True, True, 'Approval,Operation'),
@@ -58,6 +58,8 @@ def main():
                          ('precondition', pre, 'string'), ('tool', tool, 'string'), ('needsDam', str(needs_dam).lower(), 'boolean'),
                          ('available', str(avail).lower(), 'boolean'), ('timeEntityClass', tcls, 'string')):
             P.append((i, k, v, dt, 'MR-ACT-DEF', '행위 정의표'))
+    P.append(('ACT:A2', 'dataSource', '공공데이터포털 한국수자원공사_수문 운영 정보(hourlist) 또는 K-water MyWater(getHydr)', 'string', 'MR-ACT-DEF', 'qa/realtime.py'))
+    P.append(('ACT:A2', 'fieldMap', J({'수위': 'lowlevel', '저수량': 'rsvwtqy', '강우량': 'rf', '유입량': 'inflowqy', '총방류량': 'totdcwtrqy', '저수율': 'rsvwtrt'}), 'json', 'MR-ACT-DEF', '수문 운영 정보 API의 응답 항목 이름'))
     st = M.Store()
     for e in ent.values():
         if e['class'] == 'HydrometeorologicalState':
