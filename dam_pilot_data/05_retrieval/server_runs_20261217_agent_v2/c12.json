@@ -1,0 +1,30 @@
+{
+ "question": "지난달 방류량 알려줘",
+ "structure": "agent",
+ "steps": [
+  {
+   "raw": "{\"thought\": \"지난달 방류량을 확인하려면, 댐의 측정 변수 중 '총방류량'을 가진 HydrometeorologicalState를 찾아야 합니다. 먼저 댐을 확인하고, 해당 댐의 측정 변수를 확인해야 합니다. 질문에서 댐 이름이 명시되지 않았으므로, 사용자가 어떤 댐을 의미하는지 확인해야 합니다.\", \"ask\": \"어느 댐의 지난달 방류량을 확인하시겠습니까?\"}",
+   "parsed": {
+    "thought": "지난달 방류량을 확인하려면, 댐의 측정 변수 중 '총방류량'을 가진 HydrometeorologicalState를 찾아야 합니다. 먼저 댐을 확인하고, 해당 댐의 측정 변수를 확인해야 합니다. 질문에서 댐 이름이 명시되지 않았으므로, 사용자가 어떤 댐을 의미하는지 확인해야 합니다.",
+    "ask": "어느 댐의 지난달 방류량을 확인하시겠습니까?"
+   }
+  }
+ ],
+ "llm_calls": 2,
+ "tool_calls": 0,
+ "terms": {
+  "raw": "{\"dams\": [], \"items\": [\"방류량\"]}",
+  "parsed": {
+   "dams": [],
+   "items": [
+    "방류량"
+   ]
+  },
+  "missing": [],
+  "observation": "질문의 용어를 KG와 대조한 결과(코드가 대조):\n- 항목 \"방류량\" → 총방류량(HydrometeorologicalState.variableType)"
+ },
+ "status": "asked",
+ "answer": "■ 확인이 필요함: 어느 댐의 지난달 방류량을 확인하시겠습니까?",
+ "seconds": 4.0,
+ "id": "c12"
+}

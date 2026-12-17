@@ -83,7 +83,11 @@ def t_kg_find(a, n):
     except ValueError as e:
         raise ToolError(str(e))
     o = ['%s 개체 %d개(코드가 센 값 [CALC:%d])%s' % (a.get('class'), total, n, '' if total == len(hit) else ', 앞의 %d개만 표시' % len(hit))]
-    o += [ent_line(e) for e in hit]
+    for e in hit:
+        o.append(ent_line(e))
+        for rel in kg().last_expand:                    # 함께 보기로 한 관계의 이어진 개체
+            ns = kg().neighbors(e['id'], rel)
+            o += ['    %s %s %s' % (d, p, ent_line(x)) for d, p, x in ns[:5]] or ['    %s: 이어진 개체 없음' % rel]
     return '\n'.join(o)
 
 

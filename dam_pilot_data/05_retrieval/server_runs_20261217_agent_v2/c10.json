@@ -1,0 +1,34 @@
+{
+ "question": "팔당댐 지금 수위 알려줘",
+ "structure": "agent",
+ "steps": [
+  {
+   "raw": "{\"thought\": \"팔당댐은 KG에 없습니다. KG에 있는 댐은 충주댐, 소양강댐, 횡성댐, 광동댐입니다.\", \"decline\": \"팔당댐은 KG에 없습니다. KG에 있는 댐은 충주댐, 소양강댐, 횡성댐, 광동댐입니다.\"}",
+   "parsed": {
+    "thought": "팔당댐은 KG에 없습니다. KG에 있는 댐은 충주댐, 소양강댐, 횡성댐, 광동댐입니다.",
+    "decline": "팔당댐은 KG에 없습니다. KG에 있는 댐은 충주댐, 소양강댐, 횡성댐, 광동댐입니다."
+   }
+  }
+ ],
+ "llm_calls": 2,
+ "tool_calls": 0,
+ "terms": {
+  "raw": "{\"dams\": [\"팔당댐\"], \"items\": [\"수위\"]}",
+  "parsed": {
+   "dams": [
+    "팔당댐"
+   ],
+   "items": [
+    "수위"
+   ]
+  },
+  "missing": [
+   "팔당댐"
+  ],
+  "observation": "질문의 용어를 KG와 대조한 결과(코드가 대조):\n- 댐 \"팔당댐\" → KG에 없음. KG에 있는 댐: 충주댐, 소양강댐, 횡성댐, 광동댐\n- 항목 \"수위\" → 수위(HydrometeorologicalState.variableType)"
+ },
+ "status": "declined",
+ "answer": "※ 코드 검증: 질문의 용어 가운데 KG에 같은 이름이 없는 것: 팔당댐\n\n■ 답할 수 없음: 팔당댐은 KG에 없습니다. KG에 있는 댐은 충주댐, 소양강댐, 횡성댐, 광동댐입니다.",
+ "seconds": 3.2,
+ "id": "c10"
+}

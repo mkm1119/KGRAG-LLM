@@ -69,6 +69,11 @@ class KG:
         ex = [x for x in V if re.sub(r'\s+', '', x[0]) == q or (x[1] == 'Dam' and q + '댐' == x[0])]
         if ex:
             return 'exact', ex
+        toks = [t for t in re.split(r'\s+', str(term).strip()) if t]
+        if len(toks) > 1:
+            tx = [x for x in V if any(re.sub(r'\s+', '', x[0]) == t for t in toks)]
+            if tx:
+                return 'exact', tx
         sim = [x for x in V if q and (q in re.sub(r'\s+', '', x[0]) or re.sub(r'\s+', '', x[0]) in q)]
         return ('similar', sim) if sim else ('none', [])
 
@@ -117,7 +122,11 @@ class KG:
     def find(self, cls, where=(), related=(), limit=50):
         """클래스의 개체를 조건으로 찾는다. where: [[속성, 연산, 값]], related: [[관계, 상대 개체 id]] (방향은 온톨로지에서 정한다)."""
         self.check_class(cls)
-        conds = []
+        conds = []; related = list(related or ()); rels = {p for _, p, _ in self.rel_types}; self.last_expand = []
+        for w in list(where or ()):                     # 관계 이름을 where에 넣은 호출은 related로 옮겨 받아 준다
+            if isinstance(w, (list, tuple)) and len(w) == 3 and w[0] in rels and w[0] not in self.props[cls] and w[1] == '=':
+                related.append([w[0], w[2]])
+        where = [w for w in (where or ()) if not (isinstance(w, (list, tuple)) and len(w) == 3 and w[0] in rels and w[0] not in self.props[cls] and w[1] == '=')]
         for w in where or ():
             if not (isinstance(w, (list, tuple)) and len(w) == 3):
                 raise ValueError('where 항목은 [속성, 연산, 값] 세 칸이어야 함: %r' % (w,))
@@ -131,8 +140,17 @@ class KG:
             if not (isinstance(r, (list, tuple)) and len(r) == 2):
                 raise ValueError('related 항목은 [관계, 상대 개체 id] 두 칸이어야 함: %r' % (r,))
             rel, oid = r
+            if isinstance(oid, str) and oid not in self.ent:
+                m = re.search(r'[A-Z]{2,5}:[^\s\]\[]+', oid)          # "[DAM:1003110] 충주댐"처럼 적은 것은 id만 꺼낸다
+                if m and m.group(0) in self.ent:
+                    oid = m.group(0)
+            if oid in (None, '') or oid in self.classes:    # 상대를 정하지 않았거나 클래스 이름이면 거르지 않고, 이어진 개체를 함께 보여 준다
+                if not any(rel == p and cls in (s, t) and (oid in (None, '') or oid in (s, t)) for s, p, t in self.rel_types):
+                    ok = sorted('%s -%s-> %s' % x for x in self.rel_types if cls in (x[0], x[2]))
+                    raise ValueError('온톨로지에 %s의 관계 %r가 없음. %s의 관계: %s' % (cls, rel, cls, '; '.join(ok)))
+                self.last_expand.append(rel); continue
             if oid not in self.ent:
-                raise ValueError('KG에 없는 개체 id %r' % (oid,))
+                raise ValueError('KG에 없는 개체 id %r. related의 둘째 칸에는 개체 id를 넣거나, 이어진 개체를 함께 보려면 클래스 이름을 넣는다' % (oid,))
             oc = self.ent[oid]['class']
             if (cls, rel, oc) in self.rel_types:
                 links.append(('out', rel, oid))

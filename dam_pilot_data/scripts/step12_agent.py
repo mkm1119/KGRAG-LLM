@@ -175,7 +175,7 @@ def run(question, llm=chat):
         return llm(msgs, **kw)
 
     msgs = [{'role': 'system', 'content': system_prompt()}, {'role': 'user', 'content': '질문: ' + question}]
-    known = set(T.numbers(question)); obs = []; bad_json = 0; last_call = None
+    known = set(T.numbers(question)); obs = []; bad_json = 0; seen_calls = set()
     # 앞 단계: 질문의 용어를 뽑아(LLM) KG 용어집과 대조한다(코드)
     miss = []
     try:
@@ -210,9 +210,10 @@ def run(question, llm=chat):
             ans, chk = answer_step(question, obs, call)
             tr.update(status='fallback' if chk['fallback'] else 'answered', answer=note + ans, verify=chk); break
         name, args = j.get('tool'), j.get('args') or {}
-        if (name, json.dumps(args, sort_keys=True, ensure_ascii=False)) == last_call:
-            msgs.append({'role': 'user', 'content': '방금과 같은 호출입니다. 다른 호출을 하거나 finish, decline, ask 가운데 하나로 끝내세요.'}); tr['tool_calls'] += 1; continue
-        last_call = (name, json.dumps(args, sort_keys=True, ensure_ascii=False))
+        key = (name, json.dumps(args, sort_keys=True, ensure_ascii=False))
+        if key in seen_calls:
+            msgs.append({'role': 'user', 'content': '앞에서 이미 한 호출과 같습니다(결과도 같습니다). 다른 호출을 하거나 finish, decline, ask 가운데 하나로 끝내세요.'}); tr['tool_calls'] += 1; continue
+        seen_calls.add(key)
         tr['tool_calls'] += 1; n = tr['tool_calls']
         ok, text = T.run(name, args, n, known)
         step.update(tool=name, args=args, ok=ok, observation=text)
