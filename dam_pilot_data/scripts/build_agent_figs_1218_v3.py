@@ -331,7 +331,7 @@ for k, (t, sub) in enumerate(PS):
     x = 482 + k * 101; text(x + 46, 124, sub.split(', ')[0], 8.8, GRY); text(x + 46, 136, sub.split(', ')[1] if ', ' in sub else '', 8.8, GRY)
 text(676, 156, '앞선 행위(순서) · 필수 입력 · 선행조건을 KG에 적는다', 9.6, ORG, bold=True)
 lines(482, 180, ['· 프로그램은 무엇을, 어떤 순서로, 어떤 입력으로 실행할지가 정해져 있다.', '· 이 순서와 조건을 행위 KG로 구성하면 LLM이 틀린 순서나 빠진 입력으로', '  실행하는 것을 실행 전에 막을 수 있다.', '· 행위가 많고 순서가 있을수록 행위 KG의 역할이 커진다.'], 9.6, INK, 'start', 16)
-text(450, 284, '오른쪽은 구상이며 아직 만들지 않았다. 단계 P1~P4는 설명을 위해 가정한 것으로, 실제 프로그램(예: 위오스)의 기능을 확인하여 정해야 한다.', 9.6, RED, bold=True)
+text(450, 284, '오른쪽은 구상이며 아직 만들지 않았다. 단계 P1~P4는 설명을 위해 가정한 것으로, 실제 프로그램의 기능을 확인하여 정해야 한다.', 9.6, RED, bold=True)
 flush('f1', W, 296)
 
 open(os.path.join(OUT, 'agent_1218_v3.html'), 'w', encoding='utf-8').write('<html><body style="margin:0;background:#ddd">' + '<br>'.join(DIVS) + '</body></html>')
