@@ -78,27 +78,40 @@ def card(x, y, w, h, title, ss, fill='#fff', stroke='#9aa3b2', tcol=NAVY, who=No
         text(x + 10, y + 36 + k * 14.5, t, sz, c, 'start', bld)
 
 
-# ---------------- k0. 평가 세트를 만드는 방법 (문항 하나가 만들어지는 실제 예)
+# ---------------- k0. 평가 세트를 만드는 방법 (문항 하나의 정답이 계산되는 실제 예)
+HL = '#fff3c4'
 text(14, 18, '수치 문항', 11.5, NAVY, 'start', True)
-card(14, 26, 196, 132, '원자료 (충주댐 측정자료)', [])
-for k, (t, v) in enumerate([('시각', '강우량(mm)'), ('2012-08-01 00:00', '0'), ('⋮', '⋮'), ('2012-08-30 16:00', '13.7007'), ('⋮', '⋮'), ('2012-08-31 23:00', '0')]):
-    y = 52 + k * 15.5
-    if k == 0:
-        rect(22, y - 3, 180, 16, F_BASE, F_BASE, 2, 0)
-    text(30, y + 9, t, 9.6, NAVY if k == 0 else INK, 'start', k == 0); text(194, y + 9, v, 9.6, NAVY if k == 0 else INK, 'end', k == 0)
-text(112, 152, '2012년 8월: 744행', 9.6, GRY)
-card(238, 26, 290, 132, '① 질문과 계산 명세를 쓴다', [('질문', GRY, True), '"2012년 8월 한 달 동안 충주댐에 비가', ' 총 얼마나 왔어?"', ('계산 명세', GRY, True), '댐 충주댐 · 변수 강우량 · 계산 합계', '기간 2012-08-01 ~ 2012-08-31'], F_LLM, PUR, PUR, 'LLM')
-card(556, 26, 180, 132, '② 명세대로 계산한다', ['원자료에서 그 기간의', '강우량 744개를 더한다', '', ('= 325.1868 mm', GRN, True)], '#fff', '#44546a', NAVY, '코드')
-card(764, 26, 122, 132, '③ 문항', [('질문', GRY, True), '"…비가 총', ' 얼마나 왔어?"', ('정답', GRY, True), ('325.1868 mm', GRN, True)], F_OK, GRN, GRN)
-arrow(212, 92, 236, 92); arrow(530, 92, 554, 92); arrow(738, 92, 762, 92)
-o.append('<path d="M 112 160 L 112 172 L 646 172 L 646 160" fill="none" stroke="#9aa3b2" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ah9aa3b2)"/>')
-text(380, 186, 'LLM은 정답의 숫자를 쓰지 않는다. 숫자는 코드가 원자료에서 계산하므로 LLM이 지어낸 정답이 들어가지 않는다.', 10.3, RED, bold=True)
-text(14, 214, '규정 문항', 11.5, NAVY, 'start', True)
-card(14, 222, 280, 74, '원자료 (연계운영규정 제13조)', ['"홍수통제소장은 … 연 1회 연계운영의', ' 실적을 평가하여야 한다."'])
-card(322, 222, 290, 74, '① 질문과 정답을 쓰고 원문 문장을 붙인다', ['"연계운영 실적 평가는 누가 얼마나 자주 해?"', '정답: 홍수통제소장이 연 1회 + 원문 문장'], F_LLM, PUR, PUR, 'LLM', 9.6)
-card(640, 222, 246, 74, '② 원문과 대조한다', ['붙인 문장이 원문에 글자 그대로', ('있는지 확인 → 있음', GRN, True)], '#fff', '#44546a', NAVY, '코드')
-arrow(296, 259, 320, 259); arrow(614, 259, 638, 259)
-flush('k0', W, 306)
+card(14, 26, 232, 218, '① 질문과 계산 조건을 쓴다', [('질문', GRY, True), '"2012년 8월 한 달 동안', ' 충주댐에 비가 총 얼마나 왔어?"', '', ('계산 조건', GRY, True)], F_LLM, PUR, PUR, 'LLM')
+for k, (a_, b_) in enumerate([('댐', '충주댐'), ('변수', '강우량'), ('기간', '2012-08-01 ~ 08-31'), ('계산', '합계')]):
+    y = 136 + k * 25; rect(24, y, 212, 20, '#fff', PUR, 4, 1); text(32, y + 14, a_, 9.6, PUR, 'start', True); text(74, y + 14, b_, 10, INK, 'start')
+card(270, 26, 440, 218, '② 원자료에서 조건에 맞는 값을 찾아 계산한다', [], '#fff', '#44546a', NAVY, '코드')
+tx, ty, cw = 282, 52, [128, 74, 84]
+rowsd = [('시각', '수위', '강우량(mm)', 'h'), ('2012-07-31 23:00', '133.28', '0', 'o'), ('2012-08-01 00:00', '133.28', '0', 'i'), ('2012-08-01 01:00', '133.29', '0', 'i'), ('⋮', '⋮', '⋮', 'i'),
+         ('2012-08-15 17:00', '129.28', '8.4203', 'i'), ('⋮', '⋮', '⋮', 'i'), ('2012-08-30 16:00', '133.30', '13.7007', 'i'), ('⋮', '⋮', '⋮', 'i'), ('2012-08-31 23:00', '136.22', '0', 'i'), ('2012-09-01 00:00', '136.30', '0', 'o')]
+for k, (t, v1, v2, kind) in enumerate(rowsd):
+    y = ty + k * 17
+    if kind == 'h':
+        rect(tx, y, sum(cw), 17, F_BASE, F_BASE, 0, 0)
+    if kind == 'i':
+        rect(tx + cw[0] + cw[1], y, cw[2], 17, HL, HL, 0, 0)
+    col = NAVY if kind == 'h' else ('#aab0ba' if kind == 'o' else INK)
+    text(tx + 8, y + 12.5, t, 9.4, col, 'start', kind == 'h'); text(tx + cw[0] + cw[1] - 8, y + 12.5, v1, 9.4, col if kind != 'i' else '#8a909a', 'end', kind == 'h'); text(tx + sum(cw) - 8, y + 12.5, v2, 9.4, col, 'end', kind in ('h', 'i') and v2 not in ('0', '⋮'))
+rect(tx, ty, sum(cw), 17 * len(rowsd), 'none', '#c9d1dc', 0, 1)
+bx = tx + sum(cw) + 8
+o.append('<path d="M %s %s h 8 v %s h -8" fill="none" stroke="%s" stroke-width="1.6"/>' % (bx, ty + 17 * 2 + 2, 17 * 8 - 4, ORG))
+text(bx + 16, ty + 17 * 2 + 14, '기간 안의', 9.8, ORG, 'start', True); text(bx + 16, ty + 17 * 3 + 12, '강우량 744개', 9.8, ORG, 'start', True)
+text(tx + 2, 250 - 8, '', 9)
+rect(588, 150, 112, 84, F_OK, GRN, 8, 1.4); text(644, 168, '더한다', 10.2, GRN, bold=True); text(644, 186, '0 + 0 + … + 8.4203', 9.4, INK); text(644, 200, '+ … + 13.7007 + … + 0', 9.4, INK); text(644, 222, '= 325.1868 mm', 11, GRN, bold=True)
+arrow(644, 122, 644, 148, ORG)
+card(734, 26, 152, 218, '③ 문항', [('질문', GRY, True), '"2012년 8월 한 달', ' 동안 충주댐에 비가', ' 총 얼마나 왔어?"', '', ('정답', GRY, True), ('325.1868 mm', GRN, True)], F_OK, GRN, GRN)
+arrow(248, 135, 268, 135); arrow(712, 135, 732, 135)
+text(450, 264, 'LLM은 정답의 숫자를 쓰지 않는다. 숫자는 코드가 원자료에서 계산하므로 LLM이 지어낸 정답이 들어가지 않는다.', 10.3, RED, bold=True)
+text(14, 292, '규정 문항', 11.5, NAVY, 'start', True)
+card(14, 300, 280, 74, '원자료 (연계운영규정 제13조)', ['"홍수통제소장은 … 연 1회 연계운영의', ' 실적을 평가하여야 한다."'])
+card(322, 300, 290, 74, '① 질문과 정답을 쓰고 원문 문장을 붙인다', ['"연계운영 실적 평가는 누가 얼마나 자주 해?"', '정답: 홍수통제소장이 연 1회 + 원문 문장'], F_LLM, PUR, PUR, 'LLM', 9.6)
+card(640, 300, 246, 74, '② 원문과 대조한다', ['붙인 문장이 원문에 글자 그대로', ('있는지 확인 → 있음', GRN, True)], '#fff', '#44546a', NAVY, '코드')
+arrow(296, 337, 320, 337); arrow(614, 337, 638, 337)
+flush('k0', W, 384)
 
 # ---------------- k1. 기존 구조와 검증하는 방법, 예
 row(10, 140, ['기존 구조'])
@@ -205,19 +218,42 @@ def node(x, y, w, t, ss, fill, stroke, tcol):
         text(x + w / 2, y + 33 + k * 14, q, 9.6, c, 'middle', bld)
 
 
-chip(14, 318, 30, 17, '예', '#f0a030', '#fff', 10, True); text(52, 331, '질문 두 개가 행위 KG를 지나는 길 (실제 실행 기록)', 10.3, GRY, 'start')
-ex = [('"2012년 8월 한 달 동안 충주댐에', '비가 총 얼마나 왔어?"', '강우량, 2012-08, 합계', '충주댐 강우량', ('제공 기간 2010-08-01~  ✓', GRN, True), ('허용 계산에 합계 있음  ✓', GRN, True), ('통과 → 실행', GRN, True), ('325.1868 mm', GRN, True), F_OK, GRN),
-      ('"소양강댐 2005년 7월', '최고 수위는?"', '수위, 2005-07, 최대', '소양강댐 수위', ('제공 기간 2011-06-01~  ✗', RED, True), ('허용 계산에 최대 있음  ✓', GRN, True), ('거부 → 실행하지 않음', RED, True), ('"자료에 없음"이라고 답함', INK, False), F_BAD, RED)]
-for k, (q1, q2, arg, var, c1, c2, r1, r2, f, sc) in enumerate(ex):
-    y = 340 + k * 68
-    node(14, y, 210, '질문', [q1, q2], '#fff', '#9aa3b2', NAVY)
-    node(248, y, 170, 'A3 기간 집계', ['LLM이 요청', arg], F_KG, ORG, ORG)
-    node(442, y, 230, var + ' (측정 변수)', [c1, c2], F_BASE, '#9aa3b2', NAVY)
-    node(696, y, 190, '대조 결과', [r1, r2], f, sc, sc)
-    arrow(226, y + 29, 246, y + 29); arrow(674, y + 29, 694, y + 29)
-    arrow(420, y + 29, 440, y + 29, ORG); 
-text(430, 480, '행위에서 변수로 가는 화살표가 KG의 "읽는 변수" 관계이다. 코드는 이 관계를 따라가 변수의 속성(제공 기간, 허용 계산)과 요청을 견준다.', 10, GRY)
-flush('k7', W, 490)
+chip(14, 318, 30, 17, '예', '#f0a030', '#fff', 10, True); text(52, 331, 'LLM이 요청한 행위를 코드가 KG의 경로를 따라가 대조한다 (실제 실행 기록)', 10.3, GRY, 'start')
+
+
+def kgpath(x0, y0, q, req, dam, var, props, ok, result):
+    """왼쪽 요청 카드 → KG 경로(댐 → 측정 변수 ← 행위) → 변수의 속성과 요청을 견줌."""
+    w = 432; rect(x0, y0, w, 214, '#fafbfc', '#c9d1dc', 8, 1.1)
+    text(x0 + 10, y0 + 17, q, 10, INK, 'start', True)
+    rect(x0 + 10, y0 + 28, 132, 92, F_LLM, PUR, 8, 1.3); text(x0 + 18, y0 + 44, 'LLM의 요청', 10, PUR, 'start', True)
+    for k, (a_, b_) in enumerate(req):
+        text(x0 + 18, y0 + 62 + k * 17, a_, 9.4, PUR, 'start', True); text(x0 + 50, y0 + 62 + k * 17, b_, 9.6, INK, 'start')
+    # KG 경로
+    def nd(x, y, wd, t, fill, stroke, tcol):
+        rect(x, y, wd, 26, fill, stroke, 13, 1.4); text(x + wd / 2, y + 17, t, 10, tcol, bold=True)
+    nd(x0 + 168, y0 + 30, 96, 'A3 기간 집계', F_KG, ORG, ORG); nd(x0 + 318, y0 + 30, 104, dam, F_BASE, '#9aa3b2', NAVY)
+    nd(x0 + 226, y0 + 92, 140, var, HL, ORG, INK)
+    arrow(x0 + 216, y0 + 58, x0 + 270, y0 + 90, ORG); arrow(x0 + 370, y0 + 58, x0 + 320, y0 + 90, '#9aa3b2')
+    text(x0 + 200, y0 + 80, '읽는 변수', 9, ORG, 'end'); text(x0 + 424, y0 + 80, '댐의 측정 변수', 9, GRY, 'end')
+    arrow(x0 + 144, y0 + 44, x0 + 166, y0 + 44, PUR)
+    # 속성과 견주기
+    for k, (name, val, cmp_, good) in enumerate(props):
+        y = y0 + 132 + k * 26; c = GRN if good else RED
+        rect(x0 + 168, y, 254, 22, '#fff', c, 4, 1.2)
+        text(x0 + 176, y + 15, name, 9.4, GRY, 'start', True); text(x0 + 236, y + 15, val, 9.4, INK, 'start'); text(x0 + 414, y + 15, cmp_ + ('  ✓' if good else '  ✗'), 9.6, c, 'end', True)
+    o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="#b07a12" stroke-width="1.2" stroke-dasharray="3 3"/>' % (x0 + 296, y0 + 119, x0 + 296, y0 + 131))
+    rect(x0 + 10, y0 + 132, 132, 48, F_OK if ok else F_BAD, GRN if ok else RED, 8, 1.4)
+    for k, t in enumerate(result):
+        text(x0 + 76, y0 + 151 + k * 16, t, 10, GRN if ok else RED, bold=True)
+    arrow(x0 + 166, y0 + 156, x0 + 144, y0 + 156, GRN if ok else RED)
+    text(x0 + 76, y0 + 200, '속성: 변수 개체에 넣어 둔 값', 8.8, GRY)
+
+
+kgpath(14, 340, '"2012년 8월 한 달 동안 충주댐에 비가 총 얼마나 왔어?"', [('변수', '강우량'), ('기간', '2012-08'), ('계산', '합계')], '충주댐', '충주댐 강우량',
+       [('제공 기간', '2010-08-01 ~', '2012-08은 안', True), ('허용 계산', '최대, 평균, 합계 …', '합계 있음', True)], True, ['통과 → 실행', '325.1868 mm'])
+kgpath(454, 340, '"소양강댐 2005년 7월 최고 수위는?"', [('변수', '수위'), ('기간', '2005-07'), ('계산', '최대')], '소양강댐', '소양강댐 수위',
+       [('제공 기간', '2011-06-01 ~', '2005-07은 밖', False), ('허용 계산', '최대, 평균, 최소 …', '최대 있음', True)], False, ['거부', '실행하지 않음'])
+flush('k7', W, 564)
 
 open(os.path.join(OUT, 'agent_1218_v3.html'), 'w', encoding='utf-8').write('<html><body style="margin:0;background:#ddd">' + '<br>'.join(DIVS) + '</body></html>')
 print('figs', len(DIVS))
