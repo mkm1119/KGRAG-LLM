@@ -1,4 +1,16 @@
 {
+ "1": [
+  {
+   "lead": "#초록의 요지",
+   "ko": "- 생물, 화학, 재료 분야의 과학 도구 수백 개를 자동으로 쓰는 LLM 에이전트 SciToolAgent를 제안한다\n- 핵심은 도구 지식그래프이며, 그래프 기반 검색 증강 생성으로 도구를 고르고 실행한다\n- 안전 점검 모듈을 넣었다\n- 평가 자료에서 기존 방법보다 높은 성능을 보였다",
+   "anchors": [
+    "S:Here, we present SciToolAgent",
+    "S:At its core, SciToolAgent leverages",
+    "S:The agent also incorporates",
+    "S:Extensive evaluations on a"
+   ]
+  }
+ ],
  "2": [
   {
    "lead": "#연구 배경",
@@ -35,10 +47,11 @@
   },
   {
    "lead": "#연구 목적",
-   "ko": "- 많은 과학 도구를 LLM과 통합하는 에이전트 SciToolAgent를 제안한다\n- LLM을 계획자(Planner), 실행자(Executor), 요약자(Summarizer)로 쓴다",
+   "ko": "- 많은 과학 도구를 LLM과 통합하는 에이전트 SciToolAgent를 제안한다\n- LLM을 계획자(Planner), 실행자(Executor), 요약자(Summarizer)로 쓴다\n- 핵심은 두 가지이다: 수백 개 도구의 관계를 담은 도구 지식그래프(SciToolKG)와 안전 모듈",
    "anchors": [
     "S:In this study, we present",
-    "S:Specifically, SciToolAgent utilizes advanced"
+    "S:Specifically, SciToolAgent utilizes advanced",
+    "S:SciToolAgent introduces two"
    ]
   }
  ],
@@ -87,7 +100,8 @@
    "ko": "- 531문항이며 두 수준으로 나눈다\n- Level-1: 도구 하나로 푸는 152문항. Level-2: 여러 도구가 필요한 379문항",
    "anchors": [
     "S:Dataset: To quantitatively evaluate",
-    "S:The final dataset is divided"
+    "S:The final dataset is divided",
+    "S:The process of dataset construction"
    ]
   },
   {
@@ -128,11 +142,13 @@
  "6": [
   {
    "lead": "#에이전트 비교 결과",
-   "ko": "- SciToolAgent가 모든 지표에서 다른 에이전트보다 높다\n- 여러 도구 문제에서 차이가 더 크다. 최종 답 정확도가 ReAct보다 약 20%, Reflexion보다 약 10% 높다\n- ChemCrow, CACTUS보다 두 수준 모두에서 10~12% 높다",
+   "ko": "- SciToolAgent가 모든 지표에서 다른 에이전트보다 높다\n- 여러 도구 문제에서 차이가 더 크다. 최종 답 정확도가 ReAct보다 약 20%, Reflexion보다 약 10% 높다\n- ChemCrow, CACTUS보다 두 수준 모두에서 10~12% 높다\n- 도구 하나 과제는 도구를 고르고 실행하고 답을 정리하면 된다. 여러 도구 과제는 여러 도구를 고르고 계획을 세워 정해진 순서로 실행해야 한다",
    "anchors": [
     "S:SciToolAgent outperformed the other agents",
     "S:SciToolAgent demonstrates a more significant",
-    "S:Compared to ReAct-based agents"
+    "S:Compared to ReAct-based agents",
+    "S:For the task of using a single tool",
+    "S:For the task of using multiple tools"
    ]
   },
   {
@@ -197,7 +213,9 @@
     "S:Specifically, SciToolAgent first employs",
     "S:Following this, the agent converts",
     "S:However, the internal safety check",
-    "S:Conversely, neither ReAct nor Reflexion"
+    "S:Conversely, neither ReAct nor Reflexion",
+    "S:Next, the agent conducts a patent",
+    "S:Finally, for explosiveness assessment"
    ]
   },
   {
@@ -247,6 +265,13 @@
     "S:Our experiments with open-source models",
     "S:However, even with fine-tuning"
    ]
+  },
+  {
+   "lead": "#향후 과제",
+   "ko": "- KG의 유지를 자동화하고, 도구를 더 넣고, 공개 LLM의 능력을 높이는 것이 향후 과제이다",
+   "anchors": [
+    "S:Future work will focus on automating"
+   ]
   }
  ],
  "14": [
@@ -260,10 +285,12 @@
   },
   {
    "lead": "#도구 KG의 구조",
-   "ko": "- 방향 그래프 G = (V, E)이다\n- 도구 노드는 도구 하나하나를, 속성 노드는 도구의 속성과 정보를 나타낸다",
+   "ko": "- 방향 그래프 G = (V, E)이다\n- 도구 노드는 도구 하나하나를, 속성 노드는 도구의 속성과 정보를 나타낸다\n- 도구 KG는 도구의 관계, 의존, 사용 방법을 구조화하여 담는 에이전트의 뼈대이다\n- 간선은 도구 노드와 속성 노드 사이의 의미 관계이다",
    "anchors": [
     "S:Formally, SciToolKG is represented",
-    "S:Specifically, the tool nodes represent"
+    "S:Specifically, the tool nodes represent",
+    "S:The Scientific Tool Knowledge Graph (SciToolKG) serves",
+    "S:The edges captures the semantic"
    ]
   },
   {
@@ -283,52 +310,68 @@
  "15": [
   {
    "lead": "#평가 자료의 구축",
-   "ko": "- 질문 생성: 도구의 설명을 넣어 GPT-4o가 질문을 만든다\n- 답 생성: ReAct와 GPT-4o로 도구를 실행해 답을 만든다\n- 그 질문에 필요한 도구만 주어 도구 호출의 정확도를 높였다\n- 검토: 분야 전문가 3명이 질문, 도구 사용, 답을 검토한다",
+   "ko": "- 질문 생성: 도구의 설명을 넣어 GPT-4o가 질문을 만든다\n- 답 생성: ReAct와 GPT-4o로 도구를 실행해 답을 만든다\n- 그 질문에 필요한 도구만 주어 도구 호출의 정확도를 높였다\n- 검토: 분야 전문가 3명이 질문, 도구 사용, 답을 검토한다\n- 최종 531문항. Level-1은 도구 하나로 하는 단순 조회, Level-2는 여러 도구를 차례로 또는 나란히 쓰는 문제이다",
    "anchors": [
     "S:For single tool calling",
     "S:Once the questions are generated",
     "S:Therefore, only the tools relevant",
-    "S:We invite three domain-specific experts"
+    "S:We invite three domain-specific experts",
+    "S:Finally, SciToolEval consists of 531",
+    "S:These questions cover single and multiple"
    ]
   },
   {
    "lead": "#계획자: 전체 그래프 검색",
-   "ko": "- 계획자는 질문을 해석하고 KG를 조회하여 도구 사슬을 만든다\n- KG 기반 검색 증강 생성으로 필요한 도구를 찾고 순서를 정한다\n- 질문과 KG의 도구 기능 트리플 사이의 의미 유사도로 관련 도구를 고른다",
+   "ko": "- 계획자는 질문을 해석하고 KG를 조회하여 도구 사슬을 만든다\n- KG 기반 검색 증강 생성으로 필요한 도구를 찾고 순서를 정한다\n- 질문과 KG의 도구 기능 트리플 사이의 의미 유사도로 관련 도구를 고른다\n- 처음 고른 도구의 이웃(d홉)을 KG에서 살핀다",
    "anchors": [
     "S:It leverages LLMs to interpret",
     "S:Specifically, a retrieve-augmented generation approach",
-    "S:This is achieved by calculating"
+    "S:This is achieved by calculating",
+    "S:(1) Full-graph retrieval",
+    "S:(2) Sub-graph exploration"
    ]
   }
  ],
  "16": [
   {
    "lead": "#계획자: 부분 그래프 탐색과 도구 사슬",
-   "ko": "- 고른 도구의 이웃에서 함께 쓸 도구를 찾고, 두 유사도를 곱한 점수로 순위를 매긴다\n- 고른 도구와 KG의 이웃 정보를 LLM에 주어 도구 사슬을 만든다\n- 도구 사슬은 의존 관계와 기능에 맞는 순서가 되도록 한다\n- 설정: d = 3, k = 5, n = 10",
+   "ko": "- 고른 도구의 이웃에서 함께 쓸 도구를 찾고, 두 유사도를 곱한 점수로 순위를 매긴다\n- 고른 도구와 KG의 이웃 정보를 LLM에 주어 도구 사슬을 만든다\n- 도구 사슬은 의존 관계와 기능에 맞는 순서가 되도록 한다\n- 설정: d = 3, k = 5, n = 10\n- 의미 유사도는 글 임베딩 벡터 사이의 코사인 거리로 잰다",
    "anchors": [
     "S:To optimize the utilization of these tools",
     "S:Based on the selected tools and the neighborhood",
     "S:This chain is optimized to ensure",
-    "S:Unless otherwise specified, the parameters"
+    "S:Unless otherwise specified, the parameters",
+    "S:For measuring semantic similarity"
    ]
   },
   {
    "lead": "#실행자: 입력 준비",
-   "ko": "- LLM이 현재 도구에 필요한 입력값을 뽑는다\n- 입력은 KG에 기록된 도구의 형식에 맞춘다",
+   "ko": "- LLM이 현재 도구에 필요한 입력값을 뽑는다\n- 입력은 KG에 기록된 도구의 형식에 맞춘다\n- 실행자는 계획한 도구 사슬을 실행하고 입력, 실행 과정, 오류를 다룬다\n- 도구의 API를 불러 실행하고 과정을 살핀다",
    "anchors": [
     "S:The Executor uses LLMs to extract",
-    "S:Inputs are formatted according"
+    "S:Inputs are formatted according",
+    "S:The Executor aims to ensure",
+    "S:(2) Tool execution"
    ]
   }
  ],
  "17": [
   {
    "lead": "#실행자: 오류 처리와 안전 점검",
-   "ko": "- 오류가 나면 정해 둔 규칙으로 입력을 고친다\n- 유해 화합물과 독성 단백질을 모은 안전 자료를 만들어 결과와 비교한다\n- KG에 고위험으로 표시된 도구만 안전 점검을 거친다",
+   "ko": "- 오류가 나면 정해 둔 규칙으로 입력을 고친다\n- 유해 화합물과 독성 단백질을 모은 안전 자료를 만들어 결과와 비교한다\n- KG에 고위험으로 표시된 도구만 안전 점검을 거친다\n- 안전 자료와의 유사도가 0.95를 넘으면 위험할 수 있는 결과로 표시한다",
    "anchors": [
     "S:When an error is detected",
     "S:To this end, we first construct",
-    "S:To ensure the efficiency of execution"
+    "S:To ensure the efficiency of execution",
+    "S:exceeds a certain threshold"
+   ]
+  },
+  {
+   "lead": "#요약자: 출력의 종합",
+   "ko": "- 실행이 끝나면 도구의 출력을 모아 최종 답을 만든다\n- 문제를 푸는 과정이 성공했는지 평가하고, 필요하면 계획자에게 도구 사슬을 고치게 한다",
+   "anchors": [
+    "S:After execution, the Summarizer compiles",
+    "S:It also assesses the success"
    ]
   }
  ],
@@ -343,12 +386,13 @@
   },
   {
    "lead": "#작은 모델의 미세조정",
-   "ko": "- 학습 지시문은 평가 자료와 같은 방식으로 KG와 GPT-4o를 써서 자동 생성하였다\n- 지시문은 양이 많으나 사람이 검토하지 않았다\n- LoRA로 Qwen2.5-7B를 미세조정하였다\n- 계획자, 실행자, 요약자를 따로 미세조정하였다",
+   "ko": "- 학습 지시문은 평가 자료와 같은 방식으로 KG와 GPT-4o를 써서 자동 생성하였다\n- 지시문은 양이 많으나 사람이 검토하지 않았다\n- LoRA로 Qwen2.5-7B를 미세조정하였다\n- 계획자, 실행자, 요약자를 따로 미세조정하였다\n- 미세조정으로 지시를 따르는 능력이 크게 올랐다",
    "anchors": [
     "S:The instruction generation process is similar",
     "S:This approach yields a large number",
     "S:We fine-tuned Qwen2.5-7B using",
-    "S:Separate fine-tuning was conducted"
+    "S:Separate fine-tuning was conducted",
+    "S:This fine-tuning process significantly"
    ]
   }
  ]

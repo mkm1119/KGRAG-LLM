@@ -70,6 +70,9 @@ P(18, '(2) Iterative refinement…', '결과가 만족스럽지 않으면 계획
 P(18, '#4.4.4 기반 모델', 'Qwen2.5-7B를 LoRA로 미세조정하였다. 학습 지시문은 KG와 GPT-4o로 자동 생성하였고 사람이 검토하지 않았다. 계획자, 실행자, 요약자를 따로 미세조정하였다.')
 
 # ================================================================== 메모 (논문에 있는 내용만 적는다. anchors는 메모의 줄에 해당하는 문장의 첫머리)
+E(1, '초록의 요지',
+  '- 생물, 화학, 재료 분야의 과학 도구 수백 개를 자동으로 쓰는 LLM 에이전트 SciToolAgent를 제안한다\n- 핵심은 도구 지식그래프이며, 그래프 기반 검색 증강 생성으로 도구를 고르고 실행한다\n- 안전 점검 모듈을 넣었다\n- 평가 자료에서 기존 방법보다 높은 성능을 보였다',
+  'S:Here, we present SciToolAgent', 'S:At its core, SciToolAgent leverages', 'S:The agent also incorporates', 'S:Extensive evaluations on a')
 E(2, '연구 배경',
   '- 과학 연구는 전문 계산 도구에 갈수록 의존한다\n- 도구가 복잡하고 다양해져 쓰는 데 장벽이 있다\n- 초보 연구자는 도구를 쓸 전문성이 부족할 수 있다',
   'S:Scientific research increasingly depends', 'S:While these tools have become', 'S:Beginner researchers may lack')
@@ -83,8 +86,8 @@ E(2, '도구 사이의 의존 관계',
   '- 단순한 문맥 내 학습은 도구 사이의 의존 관계를 고려하지 못한다\n- 의존 관계는 주로 순서 관계이다. 한 도구의 출력이 다음 도구의 입력이 되므로 실행 순서가 정확해야 한다\n- 이를 고려하지 못하면 여러 단계의 작업에서 좋지 않은 해답과 낮은 효율로 이어진다',
   'S:Current agent frameworks that rely', 'S:These dependencies are predominantly', 'S:The failure to account')
 E(2, '연구 목적',
-  '- 많은 과학 도구를 LLM과 통합하는 에이전트 SciToolAgent를 제안한다\n- LLM을 계획자(Planner), 실행자(Executor), 요약자(Summarizer)로 쓴다',
-  'S:In this study, we present', 'S:Specifically, SciToolAgent utilizes advanced')
+  '- 많은 과학 도구를 LLM과 통합하는 에이전트 SciToolAgent를 제안한다\n- LLM을 계획자(Planner), 실행자(Executor), 요약자(Summarizer)로 쓴다\n- 핵심은 두 가지이다: 수백 개 도구의 관계를 담은 도구 지식그래프(SciToolKG)와 안전 모듈',
+  'S:In this study, we present', 'S:Specifically, SciToolAgent utilizes advanced', 'S:SciToolAgent introduces two')
 E(3, '도구 지식그래프와 안전 모듈',
   '- 도구 KG는 도구의 의존 관계, 선행조건, 호환성을 명시적으로 모델링하여 도구의 선택과 조합을 돕는다\n- 안전 모듈은 실행 과정을 계속 살펴 해로운 결과를 막는다',
   'S:The SciToolKG enables informed tool', 'S:Our safety module continuously monitors')
@@ -99,7 +102,7 @@ E(4, '세 구성요소',
   'S:The Planner utilizes retrieve-augmented', 'S:The Executor implements these tools', 'S:A retrieve-based safety check', 'S:The Summarizer compiles and synthesizes', 'S:In case of failure to solve')
 E(4, '평가 자료',
   '- 531문항이며 두 수준으로 나눈다\n- Level-1: 도구 하나로 푸는 152문항. Level-2: 여러 도구가 필요한 379문항',
-  'S:Dataset: To quantitatively evaluate', 'S:The final dataset is divided')
+  'S:Dataset: To quantitatively evaluate', 'S:The final dataset is divided', 'S:The process of dataset construction')
 E(4, '평가지표',
   '- 통과율: 끝까지 수행한 질문의 비율\n- 도구 계획 정확도: 에이전트가 고른 도구와 순서를 전문가가 확인한 기준 계획과 비교\n- 최종 답 정확도: 최종 답을 표준 답과 비교',
   'S:Evaluation metrics: To rigorously assess')
@@ -113,8 +116,8 @@ E(5, '기반 모델',
   '- GPT-4o(기본), o1, Qwen2.5-72B를 썼다\n- 작은 모델 Qwen2.5-7B는 도구 학습용 지시문으로 미세조정하였다',
   'S:Foundation models: In our experiments', 'S:Additionally, we explore Qwen2.5-7B', 'S:Given its reduced inference capacity')
 E(6, '에이전트 비교 결과',
-  '- SciToolAgent가 모든 지표에서 다른 에이전트보다 높다\n- 여러 도구 문제에서 차이가 더 크다. 최종 답 정확도가 ReAct보다 약 20%, Reflexion보다 약 10% 높다\n- ChemCrow, CACTUS보다 두 수준 모두에서 10~12% 높다',
-  'S:SciToolAgent outperformed the other agents', 'S:SciToolAgent demonstrates a more significant', 'S:Compared to ReAct-based agents')
+  '- SciToolAgent가 모든 지표에서 다른 에이전트보다 높다\n- 여러 도구 문제에서 차이가 더 크다. 최종 답 정확도가 ReAct보다 약 20%, Reflexion보다 약 10% 높다\n- ChemCrow, CACTUS보다 두 수준 모두에서 10~12% 높다\n- 도구 하나 과제는 도구를 고르고 실행하고 답을 정리하면 된다. 여러 도구 과제는 여러 도구를 고르고 계획을 세워 정해진 순서로 실행해야 한다',
+  'S:SciToolAgent outperformed the other agents', 'S:SciToolAgent demonstrates a more significant', 'S:Compared to ReAct-based agents', 'S:For the task of using a single tool', 'S:For the task of using multiple tools')
 E(6, '차이의 원인',
   '- ReAct와 Reflexion은 여러 도구가 필요하고 후보 도구가 많을 때 계획과 실행에 한계가 있다\n- 두 방식 모두 전체를 보는 계획 전략이 없다\n- Reflexion은 시행착오가 많아 도구 계획 정확도가 낮다\n- SciToolAgent는 KG를 써서 도구 계획의 정확도를 높인다\n- 도구 사슬로 전체 관점에서 단계를 계획하여 시행착오 비용을 줄인다\n- 실행할 때 도구 사슬이 현재 하위 과제에 집중하게 한다',
   'S:Empirically, we observe that ReAct', 'S:Both approaches lack a comprehensive', 'S:Although Reflexion employs a feedback', 'S:SciToolAgent utilizes SciToolKG, significantly', 'S:Owing to the introduction', 'S:During tool execution, the chain-of-tools')
@@ -132,7 +135,7 @@ E(10, '사례 3: 화학 합성과 분석',
   'S:In this case, we demonstrate how')
 E(11, '사례 3의 도구 사슬과 안전 점검',
   '- 반응 생성물을 예측하는 도구를 먼저 쓴다\n- 표기를 바꾸고 설명을 만든 뒤 특허를 검색하고 안전 정보를 조회한다\n- 페놀의 염소화에서는 안전 점검 모듈이 생성물을 유해 물질로 보고 경고하였다\n- ReAct와 Reflexion은 합성 과정에 안전 점검이 없다',
-  'S:Specifically, SciToolAgent first employs', 'S:Following this, the agent converts', 'S:However, the internal safety check', 'S:Conversely, neither ReAct nor Reflexion')
+  'S:Specifically, SciToolAgent first employs', 'S:Following this, the agent converts', 'S:However, the internal safety check', 'S:Conversely, neither ReAct nor Reflexion', 'S:Next, the agent conducts a patent', 'S:Finally, for explosiveness assessment')
 E(11, '사례 4: MOF 재료 선별',
   '- 열 안정성 예측, CO2 흡착량 예측, 가격 조회를 차례로 한다\n- 가격 조회 도구는 CAS 번호를 입력으로 받으므로, 구조 파일을 SMILES로, 다시 CAS 번호로 바꾼다(앞 도구의 출력이 뒤 도구의 입력이 되는 예)',
   'S:In response, SciToolAgent generates a plan', 'S:As the pricing retrieval tool requires')
@@ -148,36 +151,42 @@ E(13, '한계 1: KG의 수작업 구축',
 E(13, '한계 2: LLM에 대한 의존',
   '- 성능이 바탕이 되는 LLM의 능력에 의존한다\n- 상용 모델은 비용과 기술 면에서 모든 연구자가 쓸 수 있는 것이 아니다\n- 분야 자료로 미세조정하면 공개 모델과 상용 모델의 격차를 일부 줄인다\n- 미세조정한 Qwen2.5-7B도 복잡한 도구 계획과 여러 단계 추론에서는 GPT-4o에 못 미친다',
   'S:Another challenge lies in the reliance', 'S:While proprietary models such as GPT-4o', 'S:Our experiments with open-source models', 'S:However, even with fine-tuning')
+E(13, '향후 과제',
+  '- KG의 유지를 자동화하고, 도구를 더 넣고, 공개 LLM의 능력을 높이는 것이 향후 과제이다',
+  'S:Future work will focus on automating')
 E(14, '도구 수집',
   '- 생물, 화학, 재료 분야에서 자주 쓰는 도구를 골랐다\n- 도구는 500개가 넘는다',
   'S:We then curated a list', 'S:The current toolset in SciToolAgent includes')
 E(14, '도구 KG의 구조',
-  '- 방향 그래프 G = (V, E)이다\n- 도구 노드는 도구 하나하나를, 속성 노드는 도구의 속성과 정보를 나타낸다',
-  'S:Formally, SciToolKG is represented', 'S:Specifically, the tool nodes represent')
+  '- 방향 그래프 G = (V, E)이다\n- 도구 노드는 도구 하나하나를, 속성 노드는 도구의 속성과 정보를 나타낸다\n- 도구 KG는 도구의 관계, 의존, 사용 방법을 구조화하여 담는 에이전트의 뼈대이다\n- 간선은 도구 노드와 속성 노드 사이의 의미 관계이다',
+  'S:Formally, SciToolKG is represented', 'S:Specifically, the tool nodes represent', 'S:The Scientific Tool Knowledge Graph (SciToolKG) serves', 'S:The edges captures the semantic')
 E(14, '도구 KG의 구축 절차',
   '- 세 단계이다: 도구의 특성 정리, 스키마 설계, 그래프 채우기\n- 특성 정리: 도구마다 목적, 기능, 입력·출력 형식, 분류, 출처, 안전 수준을 정한다\n- 이 속성은 주로 도구의 문서에서 가져왔다\n- 스키마: 도구와 속성을 노드로, 기능 의존 같은 관계를 간선으로 둔다\n- 채우기: 도구의 정보를 트리플로 넣는다\n- 도구 사이의 관계(입력·출력 형식의 공유, 순서 의존)를 명시적으로 넣었다\n- 전문가 검증으로 반복하여 다듬었다',
   'S:The construction of SciToolKG followed', 'S:The initial phase involved defining', 'S:These attributes were mainly derived', 'S:Then, a hierarchical schema', 'S:The final stage involved populating', 'S:In particular, relationships between tools', 'S:To ensure accuracy and usability')
 E(15, '평가 자료의 구축',
-  '- 질문 생성: 도구의 설명을 넣어 GPT-4o가 질문을 만든다\n- 답 생성: ReAct와 GPT-4o로 도구를 실행해 답을 만든다\n- 그 질문에 필요한 도구만 주어 도구 호출의 정확도를 높였다\n- 검토: 분야 전문가 3명이 질문, 도구 사용, 답을 검토한다',
-  'S:For single tool calling', 'S:Once the questions are generated', 'S:Therefore, only the tools relevant', 'S:We invite three domain-specific experts')
+  '- 질문 생성: 도구의 설명을 넣어 GPT-4o가 질문을 만든다\n- 답 생성: ReAct와 GPT-4o로 도구를 실행해 답을 만든다\n- 그 질문에 필요한 도구만 주어 도구 호출의 정확도를 높였다\n- 검토: 분야 전문가 3명이 질문, 도구 사용, 답을 검토한다\n- 최종 531문항. Level-1은 도구 하나로 하는 단순 조회, Level-2는 여러 도구를 차례로 또는 나란히 쓰는 문제이다',
+  'S:For single tool calling', 'S:Once the questions are generated', 'S:Therefore, only the tools relevant', 'S:We invite three domain-specific experts', 'S:Finally, SciToolEval consists of 531', 'S:These questions cover single and multiple')
 E(15, '계획자: 전체 그래프 검색',
-  '- 계획자는 질문을 해석하고 KG를 조회하여 도구 사슬을 만든다\n- KG 기반 검색 증강 생성으로 필요한 도구를 찾고 순서를 정한다\n- 질문과 KG의 도구 기능 트리플 사이의 의미 유사도로 관련 도구를 고른다',
-  'S:It leverages LLMs to interpret', 'S:Specifically, a retrieve-augmented generation approach', 'S:This is achieved by calculating')
+  '- 계획자는 질문을 해석하고 KG를 조회하여 도구 사슬을 만든다\n- KG 기반 검색 증강 생성으로 필요한 도구를 찾고 순서를 정한다\n- 질문과 KG의 도구 기능 트리플 사이의 의미 유사도로 관련 도구를 고른다\n- 처음 고른 도구의 이웃(d홉)을 KG에서 살핀다',
+  'S:It leverages LLMs to interpret', 'S:Specifically, a retrieve-augmented generation approach', 'S:This is achieved by calculating', 'S:(1) Full-graph retrieval', 'S:(2) Sub-graph exploration')
 E(16, '계획자: 부분 그래프 탐색과 도구 사슬',
-  '- 고른 도구의 이웃에서 함께 쓸 도구를 찾고, 두 유사도를 곱한 점수로 순위를 매긴다\n- 고른 도구와 KG의 이웃 정보를 LLM에 주어 도구 사슬을 만든다\n- 도구 사슬은 의존 관계와 기능에 맞는 순서가 되도록 한다\n- 설정: d = 3, k = 5, n = 10',
-  'S:To optimize the utilization of these tools', 'S:Based on the selected tools and the neighborhood', 'S:This chain is optimized to ensure', 'S:Unless otherwise specified, the parameters')
+  '- 고른 도구의 이웃에서 함께 쓸 도구를 찾고, 두 유사도를 곱한 점수로 순위를 매긴다\n- 고른 도구와 KG의 이웃 정보를 LLM에 주어 도구 사슬을 만든다\n- 도구 사슬은 의존 관계와 기능에 맞는 순서가 되도록 한다\n- 설정: d = 3, k = 5, n = 10\n- 의미 유사도는 글 임베딩 벡터 사이의 코사인 거리로 잰다',
+  'S:To optimize the utilization of these tools', 'S:Based on the selected tools and the neighborhood', 'S:This chain is optimized to ensure', 'S:Unless otherwise specified, the parameters', 'S:For measuring semantic similarity')
 E(16, '실행자: 입력 준비',
-  '- LLM이 현재 도구에 필요한 입력값을 뽑는다\n- 입력은 KG에 기록된 도구의 형식에 맞춘다',
-  'S:The Executor uses LLMs to extract', 'S:Inputs are formatted according')
+  '- LLM이 현재 도구에 필요한 입력값을 뽑는다\n- 입력은 KG에 기록된 도구의 형식에 맞춘다\n- 실행자는 계획한 도구 사슬을 실행하고 입력, 실행 과정, 오류를 다룬다\n- 도구의 API를 불러 실행하고 과정을 살핀다',
+  'S:The Executor uses LLMs to extract', 'S:Inputs are formatted according', 'S:The Executor aims to ensure', 'S:(2) Tool execution')
 E(17, '실행자: 오류 처리와 안전 점검',
-  '- 오류가 나면 정해 둔 규칙으로 입력을 고친다\n- 유해 화합물과 독성 단백질을 모은 안전 자료를 만들어 결과와 비교한다\n- KG에 고위험으로 표시된 도구만 안전 점검을 거친다',
-  'S:When an error is detected', 'S:To this end, we first construct', 'S:To ensure the efficiency of execution')
+  '- 오류가 나면 정해 둔 규칙으로 입력을 고친다\n- 유해 화합물과 독성 단백질을 모은 안전 자료를 만들어 결과와 비교한다\n- KG에 고위험으로 표시된 도구만 안전 점검을 거친다\n- 안전 자료와의 유사도가 0.95를 넘으면 위험할 수 있는 결과로 표시한다',
+  'S:When an error is detected', 'S:To this end, we first construct', 'S:To ensure the efficiency of execution', 'S:exceeds a certain threshold')
+E(17, '요약자: 출력의 종합',
+  '- 실행이 끝나면 도구의 출력을 모아 최종 답을 만든다\n- 문제를 푸는 과정이 성공했는지 평가하고, 필요하면 계획자에게 도구 사슬을 고치게 한다',
+  'S:After execution, the Summarizer compiles', 'S:It also assesses the success')
 E(18, '요약자: 다시 계획하기',
   '- 결과가 만족스럽지 않으면 계획자에게 계획을 고치게 한다\n- 실패의 원인을 찾고 도구 사슬의 수정(추가, 삭제, 순서 변경, 재검색)을 제안한다',
   'S:If the initial chain-of-tools fails', 'S:This refinement involves identifying')
 E(18, '작은 모델의 미세조정',
-  '- 학습 지시문은 평가 자료와 같은 방식으로 KG와 GPT-4o를 써서 자동 생성하였다\n- 지시문은 양이 많으나 사람이 검토하지 않았다\n- LoRA로 Qwen2.5-7B를 미세조정하였다\n- 계획자, 실행자, 요약자를 따로 미세조정하였다',
-  'S:The instruction generation process is similar', 'S:This approach yields a large number', 'S:We fine-tuned Qwen2.5-7B using', 'S:Separate fine-tuning was conducted')
+  '- 학습 지시문은 평가 자료와 같은 방식으로 KG와 GPT-4o를 써서 자동 생성하였다\n- 지시문은 양이 많으나 사람이 검토하지 않았다\n- LoRA로 Qwen2.5-7B를 미세조정하였다\n- 계획자, 실행자, 요약자를 따로 미세조정하였다\n- 미세조정으로 지시를 따르는 능력이 크게 올랐다',
+  'S:The instruction generation process is similar', 'S:This approach yields a large number', 'S:We fine-tuned Qwen2.5-7B using', 'S:Separate fine-tuning was conducted', 'S:This fine-tuning process significantly')
 
 json.dump(T, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump(M, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

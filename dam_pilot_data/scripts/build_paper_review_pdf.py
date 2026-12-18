@@ -4,7 +4,7 @@
 원문 페이지 내용(글자·그림·링크)은 그대로 두고, 증분 저장(incremental update)으로 페이지 크기와 내용 스트림만 덧붙인다.
 그래서 원문 글자를 그대로 선택·형광펜 칠할 수 있다. 분류 방식: 고전 xref 표를 쓰는 PDF(목적 문서: DDKG)만 지원.
 
-사용: python3 build_paper_review_pdf.py <원문.pdf> <해석.json | -> <출력.pdf> [memo]   ('-'이면 빈 메모 칸만, memo이면 json 내용을 메모 칸에 씀)
+사용: python3 build_paper_review_pdf.py <원문.pdf> <해석.json | -> <출력.pdf> [memo | memo2 | memo3]   ('-'이면 빈 메모 칸만, memo이면 json 내용을 메모 칸에 씀. memo3은 메모를 형광펜 문장의 높이에 맞춰 놓는다)
 해석.json: {"1": [{"lead": "원문 문단 첫머리", "ko": "해석"}, ...], "2": [...]}  (lead가 "#"로 시작하면 소제목 줄)
 """
 import json, os, re, struct, sys, zlib
@@ -284,8 +284,9 @@ def circle(cx, cy, r):
 def main(src, tjson, dst, mode='review'):
     b = open(src, 'rb').read()
     global TRANS_W, MEMO_W
-    memo = mode in ('memo', 'memo2')
-    style2 = mode == 'memo2'      # 번호 대신 메모 제목에 형광펜 색을 칠하는 방식(메모용 PDF와 같은 칸 너비)
+    memo = mode in ('memo', 'memo2', 'memo3')
+    style2 = mode in ('memo2', 'memo3')      # 번호 대신 메모 제목에 형광펜 색을 칠하는 방식(메모용 PDF와 같은 칸 너비)
+    style3 = mode == 'memo3'      # 메모를 형광펜을 칠한 문장의 높이에 맞춰 놓고, 위치·기울기·크기를 조금씩 달리한다(손으로 적은 느낌). 연결선을 긋는다
     if memo:                      # 메모 칸에 메모 내용을 써 넣음(해석 칸 없음)
         tr, TRANS_W, MEMO_W = json.load(open(tjson, encoding='utf-8')), 0.0, (360.0 if style2 else 420.0)
     elif tjson == '-':
@@ -387,9 +388,10 @@ def main(src, tjson, dst, mode='review'):
                 if lead.startswith('#'):
                     nb = e.get('_n')
                     ind = 13 if (nb and not style2) else 0
-                    blocks.append(('h', [(dx + ind, l) for dx, l in WR(lead[1:].strip(), size + 0.6, TW - ind)], size + 0.6, nb))
+                    JW = 30 if style3 else 0          # memo3: 좌우로 움직일 여유만큼 좁게 줄바꿈
+                    blocks.append(('h', [(dx + ind, l) for dx, l in WR(lead[1:].strip(), size + 0.6, TW - ind - JW)], size + 0.6, nb, e))
                     if e['ko']:
-                        blocks.append(('k', WR(e['ko'], size, TW), size))
+                        blocks.append(('k', WR(e['ko'], size, TW - JW), size))
                     continue
                 if lead:
                     blocks.append(('l', WR('¶ ' + lead, lead_size, TW), lead_size))
@@ -409,6 +411,52 @@ def main(src, tjson, dst, mode='review'):
             c.append(b'BT /FKR 8.5 Tf 0.12 0.23 0.37 rg %.2f %.2f Td %s ET' % (X1, y, tj('해석 (p.%d)' % pi)))
         c.append(b'BT /FKR 8.5 Tf 0.12 0.23 0.37 rg %.2f %.2f Td %s ET' % (X2 + PAD, y, tj('메모' + (' (p.%d)' % pi if memo else ''))))
         y -= 16
+        if style3:
+            import math, random
+            groups = []                                    # (제목 블록, 내용 블록, 목표 높이, 첫 상자)
+            for bi, bl in enumerate(blocks):
+                if bl[0] != 'h':
+                    continue
+                e = bl[4]; kb = blocks[bi + 1] if bi + 1 < len(blocks) and blocks[bi + 1][0] == 'k' else None
+                bx = [tuple(map(float, a[4:].split(','))) for a in e.get('anchors', []) if a.startswith('BOX:')]
+                first = max(bx, key=lambda r: (r[3], -r[0])) if bx else None       # 가장 위에 있는 상자
+                hgt = len(bl[1]) * bl[2] * 1.38 + 3 + (len(kb[1]) * kb[2] * 1.38 if kb else 0)
+                groups.append([bl, kb, (first[3] + 4) if first else y, first, hgt])
+            groups.sort(key=lambda g: -g[2])
+            GP = 10.0; top = y; tops = []
+            for g in groups:                               # 위에서부터: 목표 높이에 놓되 앞 메모와 겹치지 않게
+                t = min(g[2], top); tops.append(t); top = t - g[4] - GP
+            low = 16.0                                     # 아래로 넘치면 아래에서부터 밀어 올린다
+            for gi in range(len(groups) - 1, -1, -1):
+                if tops[gi] - groups[gi][4] < low:
+                    tops[gi] = low + groups[gi][4]
+                low = tops[gi] + GP
+            for gi, (hb, kb, _t, first, hgt) in enumerate(groups):
+                rnd = random.Random(pi * 1000 + gi)
+                jx = rnd.uniform(2, 28); rot = math.radians(rnd.uniform(-1.5, 1.5)); sc = rnd.uniform(0.97, 1.05)
+                ox, oy = X1 + jx, tops[gi]
+                r_, g_, b_ = COLORS[(hb[3] - 1) % len(COLORS)]
+                tint = tuple(1 - TINT * (1 - v) for v in (r_, g_, b_))
+                dark = tuple(0.55 * v for v in (r_, g_, b_))
+                if first:                                  # 형광펜의 끝에서 메모로 가는 가는 선
+                    hx, hy = first[2] + 2, (first[1] + first[3]) / 2; ex, ey = ox - 5, oy - hb[2] * 0.9
+                    mx = hx + (ex - hx) * rnd.uniform(0.35, 0.6)
+                    c.append(b'q %.3f %.3f %.3f RG 0.55 w 1 J %.2f %.2f m %.2f %.2f %.2f %.2f %.2f %.2f c S ' % (dark + (hx, hy, mx, hy + rnd.uniform(-6, 6), mx, ey + rnd.uniform(-6, 6), ex, ey))
+                             + b'%.3f %.3f %.3f rg %s Q' % (dark + (circle(hx, hy, 1.3),)))
+                c.append(b'q %.5f %.5f %.5f %.5f %.2f %.2f cm' % (sc * math.cos(rot), sc * math.sin(rot), -sc * math.sin(rot), sc * math.cos(rot), ox, oy))
+                yy = 0.0
+                for dx, line in hb[1]:                     # 제목: 형광펜으로 한 번 그은 모양(양 끝이 조금 비뚤다)
+                    yy -= hb[2] * 1.38; wl = font.width(line, hb[2])
+                    a1, a2, a3, a4 = (rnd.uniform(-1.6, 1.6) for _ in range(4))
+                    c.append(b'q %.3f %.3f %.3f rg %.2f %.2f m %.2f %.2f l %.2f %.2f l %.2f %.2f l f Q' % (tint + (dx - 3 + a1, yy - hb[2] * 0.30, dx + wl + 4 + a2, yy - hb[2] * 0.30 + a3 * 0.4, dx + wl + 3 + a4, yy + hb[2] * 0.92, dx - 2 + a3, yy + hb[2] * 0.92 + a1 * 0.4)))
+                    c.append(b'BT /FKR %.2f Tf 0.10 0.16 0.30 rg %.2f %.2f Td %s ET' % (hb[2], dx, yy, tj(line)))
+                yy -= 3
+                if kb:
+                    for dx, line in kb[1]:
+                        yy -= kb[2] * 1.38
+                        c.append(b'BT /FKR %.2f Tf 0.13 0.13 0.2 rg %.2f %.2f Td %s ET' % (kb[2], dx + rnd.uniform(-0.6, 0.6), yy, tj(line)))
+                c.append(b'Q')
+            blocks = []
         for kind, L, s, *nb in blocks:
             col = {'h': b'0.12 0.23 0.37', 'l': b'0.45 0.45 0.5', 'k': b'0.1 0.1 0.1'}[kind]
             if nb and nb[0] and style2:
