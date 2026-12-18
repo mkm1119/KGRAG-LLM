@@ -90,7 +90,7 @@ def now_block():
     t = today()
     return '\n'.join(['## 기준 시각',
                       '- 오늘 날짜: %s (%s요일)' % (t.strftime('%Y-%m-%d'), WEEK[t.weekday()]),
-                      '- 측정자료는 실시간이 아니고 저장된 자료다. 가장 최근 값의 시각: ' +
+                      '- 저장된 측정자료의 가장 최근 값의 시각: ' +
                       ', '.join('%s %s' % (n, store().latest(c).strftime('%Y-%m-%d %H:%M')) for c, n in M.CODES.items())])
 
 

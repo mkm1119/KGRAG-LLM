@@ -19,11 +19,13 @@ import common as C
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--structure', required=True, choices=['baseline', 'actionkg', 'tooluse', 'freepath'])
-    ap.add_argument('--question'); ap.add_argument('--questions-file'); ap.add_argument('--out'); ap.add_argument('--final', action='store_true')
+    ap.add_argument('--question'); ap.add_argument('--questions-file'); ap.add_argument('--out'); ap.add_argument('--category')
     a = ap.parse_args()
     S = __import__(a.structure)
     qs = [{'id': 'q1', 'question': a.question}] if a.question else json.load(open(a.questions_file, encoding='utf-8'))
     qs = [dict(q, id=q.get('id', 'q%d' % (n + 1))) for n, q in enumerate(qs)]
+    if a.category:                                     # 한 파트만 돌린다. 예: --category "현재 상태"
+        qs = [q for q in qs if q.get('category') == a.category]
     d = C.run_dir(a.structure, a.out)
     for q in qs:
         try:
