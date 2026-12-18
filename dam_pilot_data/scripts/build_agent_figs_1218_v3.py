@@ -82,17 +82,17 @@ def card(x, y, w, h, title, ss, fill='#fff', stroke='#9aa3b2', tcol=NAVY, who=No
 HL = '#fff3c4'
 
 
-def qpanel(x, y, no, part, q, cond, thead, trows, calc, gold, w=432, h=186, tw=(96, 66)):
+def qpanel(x, y, no, part, q, cond, thead, trows, calc, gold, w=432, h=186, tw=(96, 66), L=('① 계산 조건', '② 원자료에서 찾는다', '③ 계산한다', '정답'), ccol=None, who3='코드'):
     """파트 하나의 예. cond: LLM이 쓴 계산 조건, trows: (칸들, 'i' 쓰는 행 | 'o' 쓰지 않는 행), calc: 코드의 계산."""
     rect(x, y, w, h, '#fafbfc', '#c9d1dc', 8, 1.1)
-    chip(x + 8, y + 7, 18 + len(part) * 10.2, 18, '%s %s' % (no, part), NAVY, '#fff', 10, True); text(x + 34 + len(part) * 10.2, y + 20, q, 10, INK, 'start', True)
+    cw0 = 18 + len(('%s %s' % (no, part)).strip()) * 9.2; chip(x + 8, y + 7, cw0, 18, ('%s %s' % (no, part)).strip(), ccol or NAVY, '#fff', 10, True); text(x + 16 + cw0, y + 20, q, 10, INK, 'start', True)
     # ① 계산 조건 (LLM)
-    rect(x + 8, y + 32, 124, h - 40, F_LLM, PUR, 6, 1.2); text(x + 15, y + 47, '① 계산 조건', 9.6, PUR, 'start', True); chip(x + 96, y + 36, 32, 14, 'LLM', PUR, '#fff', 8.4, True)
+    rect(x + 8, y + 32, 124, h - 40, F_LLM, PUR, 6, 1.2); text(x + 15, y + 47, L[0], 9.6, PUR, 'start', True); chip(x + 96, y + 36, 32, 14, 'LLM', PUR, '#fff', 8.4, True)
     for k, (a_, b_) in enumerate(cond):
         yy = y + 64 + k * 26; text(x + 15, yy, a_, 8.8, PUR, 'start', True); text(x + 15, yy + 12, b_, 9.4, INK, 'start')
     # ② 원자료에서 찾기 (코드)
     X = x + 140; W2 = sum(tw) if len(thead) == 2 else tw[0]
-    text(X, y + 47, '② 원자료에서 찾는다', 9.6, NAVY, 'start', True)
+    text(X, y + 47, L[1], 9.6, NAVY, 'start', True)
     for k, r in enumerate([(thead, 'h')] + list(trows)):
         cells, kind = r; yy = y + 54 + k * 16.5
         if kind == 'h':
@@ -107,10 +107,10 @@ def qpanel(x, y, no, part, q, cond, thead, trows, calc, gold, w=432, h=186, tw=(
     # ③ 계산 → 정답
     gx = X + W2 + 20; gw = x + w - 8 - gx
     arrow(X + W2 + 3, y + 104, gx - 2, y + 104, ORG)
-    rect(gx, y + 40, gw, h - 48, F_OK, GRN, 8, 1.3); text(gx + gw / 2, y + 57, '③ 계산한다', 9.6, GRN, bold=True); chip(gx + gw - 38, y + 44, 32, 14, '코드', '#44546a', '#fff', 8.4, True) if gw > 150 else None
+    rect(gx, y + 40, gw, h - 48, F_OK, GRN, 8, 1.3); text(gx + gw / 2, y + 57, L[2], 9.6, GRN, bold=True)
     for k, t in enumerate(calc):
         text(gx + gw / 2, y + 76 + k * 14, t, 9.2, INK)
-    text(gx + gw / 2, y + h - 22 - len(gold) * 14, '정답', 9, GRY, bold=True)
+    text(gx + gw / 2, y + h - 22 - len(gold) * 14, L[3], 9, GRY, bold=True)
     for k, t in enumerate(gold):
         text(gx + gw / 2, y + h - 6 - (len(gold) - k) * 14 + 4, t, 10.4 if len(gold) == 1 else 9.8, GRN, bold=True)
 
@@ -201,28 +201,21 @@ grid(14, 168, [236, 232, 170, 234], ['질문', '① LLM이 요청한 행위', '�
      40, [[None, None, F_OK, None], [None, None, F_OK, None]])
 flush('k4', W, 280)
 
-# ================================================================== a1. 행위 6개의 역할과 작동 (실제 실행 기록)
-cw_ = [150, 186, 196, 190, 150]; X = [14]
-for w_ in cw_:
-    X.append(X[-1] + w_)
-for j, t in enumerate(['행위(도구)', '하는 일', '입력 (LLM이 요청)', '작동 (코드가 실행)', '출력 (근거에 더해짐)']):
-    rect(X[j], 8, cw_[j], 22, F_BASE, '#9aa3b2', 0, 1); text(X[j] + cw_[j] / 2, 23, t, 10.4, NAVY, bold=True)
-AR = [('A1 저장 측정값 읽기', '조회', ['지정한 시각의', '측정값을 읽는다'], ['변수: 수위, 유입량', '시각: 승인 APR:1368의', '방류 시작 시각'], ['KG에서 승인의 방류 시작', '시각(2012-08-24 15:00)을', '찾아 그 시각의 행을 읽음'], ['수위 134.17 EL.m', '유입량 1107.905 CMS']),
-      ('A2 실시간 측정값 읽기', '조회', ['지금의 측정값을', 'API로 읽는다'], ['(현재 상태를 묻는 질문이면', ' 코드가 바로 실행)'], ['수문 운영 정보 API를', '호출해 가장 최근', '관측값을 받음'], ['관측 2026-12-18 10:00', '수위 179.25 EL.m']),
-      ('A3 기간 집계', '계산', ['기간의 합계, 평균,', '최대, 최소를 구한다'], ['변수: 강우량', '기간: 2012-08-01~08-31', '계산: 합계'], ['기간 안의 시간값', '744개를 읽어 더함'], ['강우량 합계', '325.1868 mm']),
-      ('A4 묶음 세기와 찾기', '계산', ['날·달·해로 묶어', '세거나 가장 큰 묶음을', '찾는다'], ['변수: 수위, 기간: 2022년', '묶음: 달마다 평균', '찾기: 가장 큰 달'], ['12개 달의 평균을', '구해 큰 순서로 놓음'], ['2022-11', '평균 177.1077 EL.m']),
-      ('A5 값의 계산', '계산', ['근거에 있는 숫자로', '차이·비율을 구한다'], ['식: 128.44 − 128.32', '단위: EL.m'], ['숫자가 근거에 있는', '값인지 확인하고', '식을 계산'], ['0.12 EL.m']),
-      ('A6 규정 조문 검색', '조회', ['규정·법령의 조문을', '찾는다'], ['검색어: 연계운영 실적', '평가 주체 및 빈도'], ['저장소의 조문 가운데', '검색어와 글자가 많이', '겹치는 조문을 고름'], ['연계운영규정 제13조', '"홍수통제소장은 … 연 1회"'])]
-for k, (nm, kind, *cols) in enumerate(AR):
-    y = 30 + k * 50
-    for j in range(5):
-        rect(X[j], y, cw_[j], 50, [F_KG, '#fff', F_LLM, '#fff', F_OK][j], '#9aa3b2', 0, 1)
-    text(X[0] + 8, y + 22, nm, 10.2, ORG, 'start', True); chip(X[0] + 8, y + 29, 34, 15, kind, '#fff', ORG, 8.8, True, ORG)
-    for j, ss in enumerate(cols):
-        y0 = y + 29 - (len(ss) - 1) * 6.5
-        for i, t in enumerate(ss):
-            text(X[j + 1] + 8, y0 + i * 13, t, 9.4, GRN if j == 3 else INK, 'start', j == 3)
-flush('a1', W, 338)
+# ================================================================== a1. 행위 6개가 하는 일과 작동 (실제 실행 기록)
+LA = ('① LLM의 요청', '② 도구가 찾는다', '③ 실행한다', '출력')
+qpanel(14, 8, '', 'A1 저장 측정값 읽기', '지정한 시각의 측정값을 읽는다', [('변수', '수위, 유입량'), ('시각', '승인 APR:1368의'), ('', '방류 시작 시각')],
+       ('KG → 측정값',), [(('승인 APR:1368', ), 'o'), (('방류 시작 08-24 15:00', ), 'i'), (('  ↓ 그 시각의 행', ), 'o'), (('수위 134.17', ), 'i'), (('유입량 1107.905', ), 'i')], ['KG에서 시각을', '찾아 그 시각의', '행을 읽는다'], ['수위 134.17 EL.m,', '유입량 1107.905 CMS'], tw=(162, 0), L=LA, ccol=ORG)
+qpanel(454, 8, '', 'A2 실시간 측정값 읽기', '지금의 측정값을 API로 읽는다', [('변수', '그 댐의 6개 변수'), ('시각', '지금'), ('', '(현재를 물으면 실행)')],
+       ('수문 운영 정보 API',), [(('소양강댐, 가장 최근 관측', ), 'o'), (('관측 2026-12-18 10:00', ), 'i'), (('수위 179.25 EL.m', ), 'i'), (('유입량 106.011 CMS', ), 'i'), (('총방류량 80.844 CMS', ), 'i')], ['API를 불러', '가장 최근 관측값을', '받는다'], ['10:00 관측', '수위 179.25 EL.m'], tw=(162, 0), L=LA, ccol=ORG)
+qpanel(14, 202, '', 'A3 기간 집계', '기간의 합계·평균·최대·최소를 구한다', [('변수', '강우량'), ('기간', '2012-08-01 ~ 31'), ('계산', '합계')],
+       ('시각', '강우량'), [(('07-31 23:00', '0'), 'o'), (('08-01 00:00', '0'), 'i'), (('⋮', '⋮'), 'i'), (('08-30 16:00', '13.7007'), 'i'), (('⋮', '⋮'), 'i'), (('08-31 23:00', '0'), 'i')], ['기간 안의 744개를', '더한다'], ['합계 325.1868 mm'], L=LA, ccol=ORG)
+qpanel(454, 202, '', 'A4 묶음 세기와 찾기', '날·달·해로 묶어 세거나 가장 큰 묶음을 찾는다', [('변수', '횡성댐 수위'), ('묶음', '2022년, 달마다 평균'), ('찾기', '가장 큰 달')],
+       ('달', '평균 수위'), [(('⋮', '⋮'), 'o'), (('2022-08', '175.9504'), 'o'), (('2022-09', '175.2876'), 'o'), (('2022-10', '177.0444'), 'o'), (('2022-11', '177.1077'), 'i'), (('2022-12', '176.5575'), 'o')], ['12개 달의 평균을', '구해 가장 큰', '달을 고른다'], ['2022-11', '평균 177.1077 EL.m'], L=LA, ccol=ORG)
+qpanel(14, 396, '', 'A5 값의 계산', '근거에 있는 숫자로 차이·비율을 구한다', [('식', '128.44 − 128.32'), ('단위', 'EL.m')],
+       ('근거에 있는 값',), [(('09-20 23:00 수위 128.44', ), 'i'), (('09-20 00:00 수위 128.32', ), 'i'), (('(앞선 행위 A1의 출력)', ), 'o')], ['식의 숫자가 근거에', '있는지 확인하고', '계산한다'], ['0.12 EL.m'], tw=(162, 0), L=LA, ccol=ORG)
+qpanel(454, 396, '', 'A6 규정 조문 검색', '규정·법령의 조문을 찾는다', [('검색어', '연계운영 실적 평가'), ('', '주체 및 빈도')],
+       ('조문 저장소 (430개)',), [(('⋮', ), 'o'), (('연계운영규정 제13조', ), 'i'), (('(운영실적 평가)', ), 'i'), (('⋮', ), 'o')], ['검색어와 글자가', '많이 겹치는', '조문을 고른다'], ['제13조 원문', '"…연 1회…"'], tw=(162, 0), L=LA, ccol=ORG)
+flush('a1', W, 590)
 
 # ================================================================== k5. 결과 비교
 P = [('특정 시각의 값', 20, 20), ('자료에 없는 것', 19, 19), ('방류 승인', 14, 14), ('기간 집계', 11, 19), ('변화와 차이', 10, 19), ('세기와 찾기', 10, 15), ('자료의 결합', 7, 18), ('규정과 운영기준', 5, 16)]
@@ -250,54 +243,74 @@ grid(14, 10, [200, 250, 215, 207], ['한계', '질문', '기존 구조의 답', 
      36, [[None, None, F_BAD, F_OK]] * 3 + [[None, None, F_BAD, F_BAD]])
 flush('k6', W, 182)
 
-# ================================================================== k7. 행위 KG(g6)와 질문 하나가 지나는 길
-_g6 = _v1[_v1.index('# ================================================================== g6.'):_v1.index('# ================================================================== g7.')]
-exec(_g6.replace("flush('g6', W, 306)", '').replace('+ 단위, 제공 기간, 허용 계산', '+ 단위, 허용 계산').replace("'더한 행위 층'", "'더한 것: 행위 클래스(개체 6개)와 관계 3개'").replace("text(485, 44, '읽는 변수', 9.8, ORG)", "text(485, 40, '관계 ①', 9.4, ORG, bold=True); text(485, 52, '읽는 변수', 9.4, ORG)").replace("text(486, 288, '찾는 문서', 9.8, GRN)", "text(486, 282, '관계 ②', 9.4, GRN, bold=True); text(486, 294, '찾는 문서', 9.4, GRN)").replace("['앞선 행위의', '출력을'", "['관계 ③', '앞선 행위의', '출력을'").replace("text(486, 222, '시각을 받는', 9.8, PUR); text(486, 235, '개체', 9.8, PUR)", "text(486, 222, '(속성) 시각을', 9.4, PUR); text(486, 235, '받는 개체', 9.4, PUR)"))
+# ================================================================== k7. 행위 KG: 온톨로지, KG, 질문 하나의 전체 과정
+def cbox(x, y, w, h, t, plus=None, fill=F_BASE, stroke='#9aa3b2', tcol=NAVY):
+    rect(x, y, w, h, fill, stroke, 8, 1.3); text(x + w / 2, y + (17 if plus else h / 2 + 4), t, 11, tcol, bold=True)
+    if plus:
+        text(x + w / 2, y + 33, plus, 9.2, ORG)
 
 
-def node(x, y, w, t, ss, fill, stroke, tcol):
-    rect(x, y, w, 58, fill, stroke, 8, 1.4); text(x + w / 2, y + 17, t, 10.6, tcol, bold=True)
-    for k, q in enumerate(ss):
-        c, bld = INK, False
-        if isinstance(q, tuple):
-            q, c, bld = q
-        text(x + w / 2, y + 33 + k * 14, q, 9.6, c, 'middle', bld)
+GL = '#9aa3b2'
+# ---- 가. 온톨로지
+text(14, 18, '가. 온톨로지 (클래스와 관계): 클래스 1개와 관계 3개를 더함', 11.8, NAVY, 'start', True)
+rect(14, 28, 560, 178, '#fafbfc', '#c9d1dc', 10, 1.1); text(24, 44, '기존 클래스 6개 (바꾸지 않음. 회색 선은 기존 관계)', 9.6, GRY, 'start')
+cbox(30, 104, 92, 34, '댐'); cbox(30, 160, 110, 32, '운영기준')
+cbox(190, 54, 180, 42, '측정 변수', '+ 속성: 단위, 허용 계산'); cbox(190, 106, 180, 42, '방류 승인', '+ 속성: 방류 시작 시각, 접수방류량'); cbox(190, 160, 180, 32, '운영행위')
+cbox(420, 106, 140, 42, '근거 출처', '+ 규정·법령')
+for (x1, y1, x2, y2) in [(123, 114, 188, 78), (188, 127, 124, 124), (188, 172, 124, 132), (76, 158, 76, 140), (280, 149, 280, 158), (372, 82, 430, 104), (372, 127, 418, 127), (372, 174, 430, 150)]:
+    arrow(x1, y1, x2, y2, GL, 1.1)
+rect(650, 50, 236, 112, '#fffaf0', ORG, 10, 1.8); text(768, 70, '행위 (새 클래스)', 11.5, ORG, bold=True)
+lines(662, 90, ['속성: 이름, 종류(조회·계산),', '입력 형식, 선행조건, 실행 도구,', '시각을 받는 개체의 종류'], 9.4, INK, 'start', 14)
+arrow(648, 68, 372, 66, ORG, 1.6); text(510, 60, '관계 ① 읽는 변수', 9.6, ORG, bold=True)
+arrow(648, 128, 562, 127, ORG, 1.6); text(606, 120, '관계 ②', 9.6, ORG, bold=True); text(606, 142, '찾는 문서', 9.6, ORG, bold=True)
+o.append('<path d="M 800 164 C 800 196, 730 196, 730 166" fill="none" stroke="%s" stroke-width="1.6" marker-end="url(#ah%s)"/>' % (ORG, ORG[1:])); text(765, 204, '관계 ③ 앞선 행위 (행위 → 행위)', 9.6, ORG, bold=True)
+# ---- 나. KG
+text(14, 236, '나. KG (개체): 행위 개체 6개를 채우고 관계로 이음', 11.8, NAVY, 'start', True)
+rect(14, 246, 872, 168, '#fafbfc', '#c9d1dc', 10, 1.1)
+cbox(30, 262, 250, 50, '측정 변수 개체 24개', '충주댐 강우량, 충주댐 수위 … (4개 댐 × 6개 변수)'); cbox(30, 350, 250, 50, '근거 출처 개체 12개', '연계운영규정, 하천법 … (규정·법령)')
+AN = ['A1 저장 측정값 읽기', 'A2 실시간 측정값 읽기', 'A3 기간 집계', 'A4 묶음 세기와 찾기', 'A5 값의 계산', 'A6 규정 조문 검색']
+for k, t in enumerate(AN):
+    y = 256 + k * 26; rect(520, y, 190, 21, '#fff', ORG, 8, 1.3); text(530, y + 15, t, 10, INK, 'start', True)
+o.append('<path d="M 516 260 h -10 v 94 h 10" fill="none" stroke="%s" stroke-width="1.4"/>' % ORG)
+arrow(504, 300, 282, 290, ORG, 1.6); text(392, 282, '관계 ① 읽는 변수 96개', 9.6, ORG, bold=True); text(392, 312, '(A1~A4 × 변수 24개)', 9.2, GRY)
+arrow(518, 397, 282, 378, ORG, 1.6); text(400, 374, '관계 ② 찾는 문서 12개', 9.6, ORG, bold=True)
+o.append('<path d="M 714 260 h 10 v 94 h -10" fill="none" stroke="%s" stroke-width="1.4"/>' % ORG)
+o.append('<path d="M 712 370 C 760 370, 760 330, 728 308" fill="none" stroke="%s" stroke-width="1.6" marker-end="url(#ah%s)"/>' % (ORG, ORG[1:]))
+text(772, 344, '관계 ③ 앞선 행위 4개', 9.6, ORG, 'start', True); text(772, 358, '(A5 → A1~A4의 출력)', 9.2, GRY, 'start')
+text(732, 274, '개체마다 속성 값을 채움', 9.2, GRY, 'start'); text(732, 288, '(입력 형식, 선행조건 …)', 9.2, GRY, 'start')
+# ---- 다. 예
+text(14, 444, '다. 예: 질문 하나가 행위 KG를 지나 계산되는 전체 과정 (실제 실행 기록)', 11.8, NAVY, 'start', True)
 
 
-chip(14, 318, 30, 17, '예', '#f0a030', '#fff', 10, True); text(52, 331, 'LLM이 요청한 행위를 코드가 KG의 경로를 따라가 대조한다 (실제 실행 기록)', 10.3, GRY, 'start')
+def sbox(x, y, w, h, t, fill='#fff', stroke='#9aa3b2', tcol=NAVY, who=None):
+    rect(x, y, w, h, fill, stroke, 8, 1.4); text(x + 10, y + 17, t, 10.4, tcol, 'start', True)
+    if who:
+        chip(x + w - 44, y + 5, 36, 15, who, PUR if who == 'LLM' else '#44546a', '#fff', 8.8, True)
 
 
-def kgpath(x0, y0, q, act, req, dam, var, vfill, props, ok, result, lab1='읽는 변수', lab2='댐의 측정 변수'):
-    """LLM의 요청 → KG 경로(행위 —읽는 변수→ 측정 변수 ← 댐) → 찾은 개체와 요청을 견줌."""
-    w = 432; rect(x0, y0, w, 192, '#fafbfc', '#c9d1dc', 8, 1.1)
-    text(x0 + 10, y0 + 17, q, 10, INK, 'start', True)
-    rect(x0 + 10, y0 + 28, 132, 92, F_LLM, PUR, 8, 1.3); text(x0 + 18, y0 + 44, 'LLM의 요청', 10, PUR, 'start', True)
-    for k, (a_, b_) in enumerate(req):
-        text(x0 + 18, y0 + 62 + k * 17, a_, 9.4, PUR, 'start', True); text(x0 + 50, y0 + 62 + k * 17, b_, 9.6, INK, 'start')
-
-    def nd(x, y, wd, t, fill, stroke, tcol):
-        rect(x, y, wd, 26, fill, stroke, 13, 1.4); text(x + wd / 2, y + 17, t, 10, tcol, bold=True)
-    nd(x0 + 160, y0 + 30, 124, act, F_KG, ORG, ORG); nd(x0 + 318, y0 + 30, 104, dam, F_BASE, '#9aa3b2', NAVY)
-    nd(x0 + 196, y0 + 92, 200, var, vfill, ORG if ok else RED, INK)
-    arrow(x0 + 222, y0 + 58, x0 + 270, y0 + 90, ORG); arrow(x0 + 370, y0 + 58, x0 + 322, y0 + 90, '#9aa3b2')
-    text(x0 + 206, y0 + 80, lab1, 9, ORG, 'end'); text(x0 + 424, y0 + 80, lab2, 9, GRY, 'end')
-    arrow(x0 + 144, y0 + 44, x0 + 158, y0 + 44, PUR)
-    for k, (name, val, cmp_, good) in enumerate(props):
-        y = y0 + 132 + k * 26; c = GRN if good else RED
-        rect(x0 + 168, y, 254, 22, '#fff', c, 4, 1.2)
-        text(x0 + 176, y + 15, name, 9.4, GRY, 'start', True); text(x0 + 236, y + 15, val, 9.4, INK, 'start'); text(x0 + 414, y + 15, cmp_ + ('  ✓' if good else '  ✗'), 9.6, c, 'end', True)
-    o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="#b07a12" stroke-width="1.2" stroke-dasharray="3 3"/>' % (x0 + 296, y0 + 119, x0 + 296, y0 + 131))
-    rect(x0 + 10, y0 + 132, 132, 48, F_OK if ok else F_BAD, GRN if ok else RED, 8, 1.4)
-    for k, t in enumerate(result):
-        text(x0 + 76, y0 + 151 + k * 16, t, 10, GRN if ok else RED, bold=True)
-    arrow(x0 + 166, y0 + 156, x0 + 144, y0 + 156, GRN if ok else RED)
-
-
-kgpath(14, 340, '"2012년 8월 한 달 동안 충주댐에 비가 총 얼마나 왔어?"', 'A3 기간 집계', [('변수', '강우량'), ('기간', '2012-08'), ('계산', '합계')], '충주댐', '충주댐 강우량', HL,
-       [('변수', '충주댐 강우량', '개체가 있음', True), ('허용 계산', '최대, 평균, 합계 …', '합계 있음', True)], True, ['통과 → 실행', '325.1868 mm'])
-kgpath(454, 340, '"충주댐 2012년 8월 24일 승인된 방류의 시작 시각에 수위는?"', 'A1 저장 측정값 읽기', [('변수', '수위, 유입량'), ('시각', '승인 APR:1368'), ('', '의 방류 시작')], '충주댐', '방류 승인 APR:1368', HL,
-       [('승인', '충주댐의 승인', '개체가 있음', True), ('방류 시작', '2012-08-24 15:00', '시각을 찾음', True)], True, ['통과 → 실행', '수위 134.17 EL.m'], '시각 개체', '댐의 방류 승인')
-flush('k7', W, 540)
+sbox(14, 454, 196, 86, '① 질문'); lines(24, 490, ['"2012년 8월 한 달 동안', ' 충주댐에 비가 총 얼마나 왔어?"'], 9.6, INK, 'start', 15)
+sbox(228, 454, 190, 86, '② 행위를 요청', F_LLM, PUR, PUR, 'LLM')
+for k, (a_, b_) in enumerate([('행위', 'A3 기간 집계'), ('변수', '강우량'), ('기간·계산', '2012-08, 합계')]):
+    text(238, 488 + k * 16, a_, 9.2, PUR, 'start', True); text(296, 488 + k * 16, b_, 9.6, INK, 'start')
+sbox(436, 454, 450, 86, '③ KG의 경로를 따라가 대조', F_KG, ORG, ORG, '코드')
+rect(448, 478, 110, 24, '#fff', ORG, 12, 1.3); text(503, 494, 'A3 기간 집계', 9.8, ORG, bold=True)
+arrow(560, 490, 640, 490, ORG, 1.5); text(600, 483, '읽는 변수', 9, ORG)
+rect(642, 478, 120, 24, HL, ORG, 12, 1.3); text(702, 494, '충주댐 강우량', 9.8, INK, bold=True)
+text(448, 526, '속성  허용 계산: 최대, 평균, 합계 …', 9.4, INK, 'start'); text(876, 526, '합계 있음 ✓ → 통과', 9.8, GRN, 'end', True)
+o.append('<line x1="702" y1="503" x2="702" y2="514" stroke="%s" stroke-width="1.2" stroke-dasharray="3 3"/>' % ORG)
+arrow(212, 497, 226, 497); arrow(420, 497, 434, 497)
+o.append('<path d="M 660 542 L 660 552 L 224 552 L 224 560" fill="none" stroke="#44546a" stroke-width="1.6" marker-end="url(#ah44546a)"/>')
+sbox(14, 562, 420, 110, '④ 도구 A3을 실행', '#fff', '#44546a', NAVY, '코드')
+for k, (t, v, kind) in enumerate([('시각', '강우량(mm)', 'h'), ('2012-08-01 00:00', '0', 'i'), ('⋮', '⋮', 'i'), ('2012-08-30 16:00', '13.7007', 'i'), ('2012-08-31 23:00', '0', 'i')]):
+    y = 586 + k * 16
+    rect(24, y, 200, 16, F_BASE if kind == 'h' else HL, F_BASE if kind == 'h' else HL, 0, 0)
+    text(30, y + 12, t, 9.2, NAVY if kind == 'h' else INK, 'start', kind == 'h'); text(218, y + 12, v, 9.2, NAVY if kind == 'h' else INK, 'end', kind == 'h')
+rect(24, 586, 200, 80, 'none', '#c9d1dc', 0, 1)
+arrow(228, 626, 250, 626, ORG); lines(256, 606, ['기간 안의 744개를 더함'], 9.6, INK, 'start'); text(256, 626, '0 + 0 + … + 13.7007 + … + 0', 9.4, INK, 'start'); text(256, 648, '= 325.1868 mm', 11, GRN, 'start', True)
+sbox(452, 562, 200, 110, '⑤ 근거에 더함', '#fff', '#44546a', NAVY, '코드'); lines(462, 600, ['[CALC:1:전체]', '강우량 합계 325.1868 mm', '(원값 744행)'], 9.6, INK, 'start', 16)
+sbox(670, 562, 216, 110, '⑥ 답변', F_OK, GRN, GRN, 'LLM'); lines(680, 600, ['"…강우량은 총 325.1868 mm', ' 였다 (근거: [CALC:1:전체])"'], 9.6, INK, 'start', 16); text(680, 656, '판정: 정답', 10.2, GRN, 'start', True)
+arrow(436, 617, 450, 617); arrow(654, 617, 668, 617)
+flush('k7', W, 682)
 
 open(os.path.join(OUT, 'agent_1218_v3.html'), 'w', encoding='utf-8').write('<html><body style="margin:0;background:#ddd">' + '<br>'.join(DIVS) + '</body></html>')
 print('figs', len(DIVS))
