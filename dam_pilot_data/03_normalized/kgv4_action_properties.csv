@@ -53,6 +53,7 @@ ACT:A6,tool,law_search,string,MR-ACT-DEF,행위 정의표
 ACT:A6,needsDam,false,boolean,MR-ACT-DEF,행위 정의표
 ACT:A6,available,true,boolean,MR-ACT-DEF,행위 정의표
 ACT:A6,timeEntityClass,,string,MR-ACT-DEF,행위 정의표
+ACT:A2,servesIntent,CQ1,string,MR-ACT-DEF,질문이 현재 상태를 묻는 것으로 해석되면(과정 1의 의도) 코드가 이 행위를 실행한다
 ACT:A2,dataSource,공공데이터포털 한국수자원공사_수문 운영 정보(hourlist) 또는 K-water MyWater(getHydr),string,MR-ACT-DEF,qa/realtime.py
 ACT:A2,fieldMap,"{""수위"": ""lowlevel"", ""저수량"": ""rsvwtqy"", ""강우량"": ""rf"", ""유입량"": ""inflowqy"", ""총방류량"": ""totdcwtrqy"", ""저수율"": ""rsvwtrt""}",json,MR-ACT-DEF,수문 운영 정보 API의 응답 항목 이름
 HMS:1003110:수위,unit,EL.m,string,MR-HMS-META,측정자료 저장소의 범위와 변수 사전

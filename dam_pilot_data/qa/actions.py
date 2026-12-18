@@ -263,6 +263,16 @@ def a6(args, n, ctx):
     return '\n'.join(o)
 
 
+def auto_actions(R):
+    """과정 1의 의도에 따라 코드가 실행할 행위. KG에서 행위의 servesIntent가 의도 목록에 있는 것을 고른다(지금은 A2: 현재 상태 → 실시간 값)."""
+    its = R.get('intent') or []
+    return [a['id'].split(':')[1] for a in actions() if a['props'].get('servesIntent') in its and a['props']['available'] == 'true' and dam_id(R)]
+
+
+def all_vars(R):
+    return sorted(h['props']['variableType'] for _, _, h in kg().neighbors(dam_id(R), 'hasHydrometeorologicalState'))
+
+
 RUN = {'A1': a1, 'A2': a2, 'A3': a3, 'A4': a4, 'A5': a5, 'A6': a6}
 
 

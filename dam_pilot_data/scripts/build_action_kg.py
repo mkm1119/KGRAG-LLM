@@ -59,6 +59,7 @@ def main():
                          ('precondition', pre, 'string'), ('tool', tool, 'string'), ('needsDam', str(needs_dam).lower(), 'boolean'),
                          ('available', str(avail).lower(), 'boolean'), ('timeEntityClass', tcls, 'string')):
             P.append((i, k, v, dt, 'MR-ACT-DEF', '행위 정의표'))
+    P.append(('ACT:A2', 'servesIntent', 'CQ1', 'string', 'MR-ACT-DEF', '질문이 현재 상태를 묻는 것으로 해석되면(과정 1의 의도) 코드가 이 행위를 실행한다'))
     P.append(('ACT:A2', 'dataSource', '공공데이터포털 한국수자원공사_수문 운영 정보(hourlist) 또는 K-water MyWater(getHydr)', 'string', 'MR-ACT-DEF', 'qa/realtime.py'))
     P.append(('ACT:A2', 'fieldMap', J({'수위': 'lowlevel', '저수량': 'rsvwtqy', '강우량': 'rf', '유입량': 'inflowqy', '총방류량': 'totdcwtrqy', '저수율': 'rsvwtrt'}), 'json', 'MR-ACT-DEF', '수문 운영 정보 API의 응답 항목 이름'))
     st = M.Store()

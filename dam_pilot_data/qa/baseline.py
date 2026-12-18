@@ -170,7 +170,7 @@ def bundle(R, question):
     o = ['■ 질문: ' + question, '■ 대상: %s, 기간 %s' % (dam or '(지정 항목)', p if isinstance(p, str) else json.dumps(p, ensure_ascii=False))]
     n = 0
     if 'state_now' in R:
-        n += 1; o.append('\n■ 근거 %d. 현재 상태 (CQ1) 저장된 가장 최근 시각이며 실시간이 아님' % n); o += rows(R['state_now'])
+        n += 1; o.append('\n■ 근거 %d. 저장된 가장 최근 시각의 상태 (CQ1)' % n); o += rows(R['state_now'])
     if 'criteria' in R:
         n += 1; o.append('\n■ 근거 %d. 운영기준 (CQ5)' % n)
         if not R['criteria']:

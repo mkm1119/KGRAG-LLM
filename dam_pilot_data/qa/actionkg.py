@@ -2,6 +2,7 @@
 """기존 구조 + 도구 호출 + 행위 KG. 기존 구조(baseline.py)의 과정 1~4를 그대로 실행하고, 답변 앞에 행위 호출 단계를 더한다. stdlib만 사용.
 
   과정 1~4. baseline과 같은 코드(의도·값 추출, 입력 확인, 의도별 Cypher 템플릿과 저장소 조회, 근거 묶음)
+  과정 4-0. 의도에 따른 행위  KG에 "이 의도에 쓰인다"(servesIntent)고 적힌 행위를 코드가 실행한다. 현재 상태를 묻는 질문(CQ1)이면 실시간 값을 읽는다
   과정 4-1. 행위 호출  근거 묶음을 본 LLM이 지식그래프에 정의된 행위를 부르거나 끝낸다(최대 MAX_CALLS번)
             부를 수 있는 행위와 입력 형식은 KG의 행위 층에서 읽어 지시문에 넣는다
             호출은 실행 전에 KG와 대조한다(actions.py). 맞지 않으면 실행하지 않고 이유를 돌려준다
@@ -34,8 +35,13 @@ def system_prompt(R):
 
 
 def action_stage(R, b, question, call, tr, rt_fetch=None):
-    msgs = [{'role': 'system', 'content': system_prompt(R)}, {'role': 'user', 'content': b}]
     ctx = {'R': R, 'known': T.numbers(b) | T.numbers(question), 'rt_fetch': rt_fetch}; obs = []; seen = set(); retried = False
+    # 의도에 따라 코드가 실행하는 행위(KG의 servesIntent). 현재 상태를 묻는 질문이면 실시간 값을 읽는다. LLM의 선택에 맡기지 않는다
+    for aid in (A.auto_actions(R) if R.get('status') == 'ok' else []):
+        ok, text = A.run(aid, {'var': A.all_vars(R)}, 0, ctx)
+        tr['auto_actions'].append({'action': aid, 'ok': ok, 'observation': text})
+        obs.append({'n': 0, 'action': aid, 'text': text if ok else '%s. 지금의 값은 근거에 없다.' % text, 'auto': True}); ctx['known'] |= T.numbers(text)
+    msgs = [{'role': 'system', 'content': system_prompt(R)}, {'role': 'user', 'content': add_results(b, obs, False)}]
     while True:
         if tr['tool_calls'] >= MAX_CALLS:
             tr['tool_stage'] = 'limit'; break
@@ -70,7 +76,7 @@ def add_results(b, obs, refused):
     name = lambda aid: A.kg().ent['ACT:' + aid]['props']['actionName']
     n = len(re.findall(r'^■ 근거 \d+\.', b, flags=re.M)) + 1
     sec = ['\n■ 근거 %d. 행위 결과. 코드가 저장소에서 읽거나 계산하거나 찾은 것이다. [CALC:...]가 붙은 값은 코드가 계산한 값이다.' % n]
-    sec += ['(행위 호출 %d, %s %s)\n%s' % (o['n'], o['action'], name(o['action']), o['text']) for o in obs]
+    sec += [('(의도에 따라 코드가 실행, %s %s)\n%s' % (o['action'], name(o['action']), o['text'])) if o.get('auto') else ('(행위 호출 %d, %s %s)\n%s' % (o['n'], o['action'], name(o['action']), o['text'])) for o in obs]
     if refused:
         b = b.replace('■ 질의 불가: ', '■ 정해진 절차로는 조회되지 않음: ', 1) + MARK + '\n' + B.PRINCIPLES
     i = b.rfind(MARK)
@@ -79,7 +85,7 @@ def add_results(b, obs, refused):
 
 def run(question, llm=C.chat, cy=None, rt_fetch=None):
     """질문 하나를 처리한다. 반환: 기록(dict). status는 baseline과 같다: answered, refused"""
-    t0 = time.time(); tr = {'question': question, 'structure': 'actionkg', 'llm_calls': 0, 'tool_calls': 0, 'steps': []}
+    t0 = time.time(); tr = {'question': question, 'structure': 'actionkg', 'llm_calls': 0, 'tool_calls': 0, 'steps': [], 'auto_actions': []}
 
     def call(msgs, **kw):
         tr['llm_calls'] += 1
