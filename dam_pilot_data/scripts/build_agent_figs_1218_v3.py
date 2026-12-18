@@ -2,7 +2,7 @@
 """랩미팅 자료(2026.12.18) 4판 그림. 12/04 자료의 그림처럼 틀은 간단히 두고 아래에 실제 예를 붙인다.
 예는 qa/records/20261218_eval180/의 e021, e161, e041, e143, e133, e108, e164 기록에서 옮긴 것이다(길이만 줄임).
 사용: python3 build_agent_figs_1218_v3.py <출력 폴더>  →  <폴더>/agent_1218_v3.html
-     node shot_figs.js <폴더>/agent_1218_v3.html <폴더> "" e1 e2 k1 k2 k3 k4 a1 k5 k6 k7
+     node shot_figs.js <폴더>/agent_1218_v3.html <폴더> "" e1 e2 k1 k2 k3 k4 a1 k5 k6 k7 f1
 """
 import os, sys
 _d = os.path.dirname(os.path.abspath(__file__))
@@ -311,6 +311,28 @@ sbox(452, 562, 200, 110, '⑤ 근거에 더함', '#fff', '#44546a', NAVY, '코�
 sbox(670, 562, 216, 110, '⑥ 답변', F_OK, GRN, GRN, 'LLM'); lines(680, 600, ['"…강우량은 총 325.1868 mm', ' 였다 (근거: [CALC:1:전체])"'], 9.6, INK, 'start', 16); text(680, 656, '판정: 정답', 10.2, GRN, 'start', True)
 arrow(436, 617, 450, 617); arrow(654, 617, 668, 617)
 flush('k7', W, 682)
+
+# ================================================================== f1. 향후 방향(구상): 운영 프로그램을 도구로 넣을 때의 행위 KG
+text(14, 18, '지금: 간단한 도구 6개', 11.8, NAVY, 'start', True); text(470, 18, '향후(구상): 운영 프로그램을 도구로', 11.8, ORG, 'start', True)
+rect(14, 28, 420, 236, '#fafbfc', '#c9d1dc', 10, 1.1); rect(466, 28, 420, 236, '#fffaf0', ORG, 10, 1.4)
+for k, t in enumerate(['A1 저장 측정값 읽기', 'A2 실시간 측정값 읽기', 'A3 기간 집계', 'A4 묶음 세기와 찾기', 'A5 값의 계산', 'A6 규정 조문 검색']):
+    x = 30 + (k % 2) * 200; y = 44 + (k // 2) * 34; rect(x, y, 188, 26, '#fff', '#9aa3b2', 8, 1.2); text(x + 94, y + 17, t, 10, INK, bold=True)
+lines(30, 164, ['· 한 번 부르면 끝나는 도구이다.', '· 도구 사이의 순서가 거의 없다(관계 ③ 4개).', '· 행위 KG가 하는 일이 적다: 변수와 허용 계산의 대조.', '· LLM과 장비가 좋아지면 계산은 LLM이 직접 할 수도 있다.'], 9.8, INK, 'start', 17)
+PS = [('P1 입력자료 준비', '실시간 유입량, 현재 수위'), ('P2 운영 조건 입력', '방류 계획, 모의 기간'), ('P3 프로그램 실행', '모의 계산'), ('P4 결과 읽기', '수위·방류량의 변화')]
+for k, (t, sub) in enumerate(PS):
+    x = 482 + k * 101; rect(x, 48, 92, 60, '#fff', ORG, 8, 1.4)
+    for i, w_ in enumerate(t.split(' ', 1)):
+        text(x + 46, 66 + i * 14, w_, 9.8, ORG, bold=True)
+    for i, w_ in enumerate(sub.split(', ')):
+        text(x + 46, 96 + i * 0, '', 9)
+    if k < 3:
+        arrow(x + 93, 78, x + 100, 78, ORG, 1.5)
+for k, (t, sub) in enumerate(PS):
+    x = 482 + k * 101; text(x + 46, 124, sub.split(', ')[0], 8.8, GRY); text(x + 46, 136, sub.split(', ')[1] if ', ' in sub else '', 8.8, GRY)
+text(676, 156, '앞선 행위(순서) · 필수 입력 · 선행조건을 KG에 적는다', 9.6, ORG, bold=True)
+lines(482, 180, ['· 프로그램은 무엇을, 어떤 순서로, 어떤 입력으로 실행할지가 정해져 있다.', '· 이 순서와 조건을 행위 KG로 구성하면 LLM이 틀린 순서나 빠진 입력으로', '  실행하는 것을 실행 전에 막을 수 있다.', '· 행위가 많고 순서가 있을수록 행위 KG의 역할이 커진다.'], 9.6, INK, 'start', 16)
+text(450, 284, '오른쪽은 구상이며 아직 만들지 않았다. 단계 P1~P4는 설명을 위해 가정한 것으로, 실제 프로그램(예: 위오스)의 기능을 확인하여 정해야 한다.', 9.6, RED, bold=True)
+flush('f1', W, 296)
 
 open(os.path.join(OUT, 'agent_1218_v3.html'), 'w', encoding='utf-8').write('<html><body style="margin:0;background:#ddd">' + '<br>'.join(DIVS) + '</body></html>')
 print('figs', len(DIVS))
