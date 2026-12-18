@@ -76,3 +76,7 @@ python3 dam_pilot_data/qa/eval/judge.py dam_pilot_data/qa/runs/eval_baseline
 ```
 - `judge.py`는 실행 폴더에 `judged.json`(문항별 판정), `summary.json`(전체와 파트별 정확도), `human_sheet.csv`(사람이 볼 표)를 쓴다.
 - `human_sheet.csv`에는 실시간 질문 전부, LLM 판정과 수치 확인이 어긋난 문항 전부, 나머지에서 난수로 뽑은 10문항이 실린다. "사람 판정" 칸을 채운 뒤 `judge.py <실행 폴더> --human <채운 파일>`로 합치면 정확도가 다시 나오고 LLM 판정과 사람 판정의 일치 수가 함께 나온다.
+
+## 2026-12-18 뒤에 고쳐야 할 것
+- 측정값을 전 기간 자료원(API)에서 읽게 바꾸었다(qa/realtime.py, qa/actions.py). 그러면 "자료에 없는 것" 파트의 e164(소양강댐 2005년 7월 최고 수위)와 e171(광동댐 2010년 평균 수위)은 답이 있는 질문이 될 수 있다. 두 문항의 정답은 자료원에서 값을 받아 다시 만들어야 하며, 아직 고치지 않았다(지금 정답은 "자료에 없음").
+- qa/records/20261218_eval180의 결과는 이 변경 전의 실행이다. 다시 돌리지 않았다.

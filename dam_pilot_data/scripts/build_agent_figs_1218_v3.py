@@ -197,8 +197,8 @@ for t, c in acts:
 chip(14, 146, 30, 17, '예', '#f0a030', '#fff', 10, True); text(52, 159, '개선한 구조의 실제 실행 기록', 10.3, GRY, 'start')
 grid(14, 168, [236, 232, 170, 234], ['질문', '① LLM이 요청한 행위', '② KG와 대조', '③ 실행 결과 → 답'],
      [['2012년 8월 한 달 동안 충주댐에|비가 총 얼마나 왔어?', 'A3 기간 집계|(강우량, 2012-08-01~08-31, 합계)', OKT('통과'), OKT('325.1868 mm (744개의 합)|→ "총 325.1868 mm" 정답')],
-      ['횡성댐 지난달 발전량이 얼마였어?', 'A1 저장 측정값 읽기|(발전량, 2026-11-01~11-30)', ('거부: 횡성댐의 측정 변수에|발전량이 없음', ORG, True), ('실행하지 않음|→ "자료에 없음" 정답', INK, False)]],
-     40, [[None, None, F_OK, None], [None, None, F_KG, None]])
+      ['연계운영 실적 평가는 누가 얼마나|자주 해야 해?', 'A6 규정 조문 검색|(연계운영 실적 평가 주체 및 빈도)', OKT('통과'), OKT('연계운영규정 제13조 원문|→ "홍수통제소장이 연 1회" 정답')]],
+     40, [[None, None, F_OK, None], [None, None, F_OK, None]])
 flush('k4', W, 280)
 
 # ================================================================== a1. 행위 6개의 역할과 작동 (실제 실행 기록)
@@ -267,7 +267,7 @@ def node(x, y, w, t, ss, fill, stroke, tcol):
 chip(14, 318, 30, 17, '예', '#f0a030', '#fff', 10, True); text(52, 331, 'LLM이 요청한 행위를 코드가 KG의 경로를 따라가 대조한다 (실제 실행 기록)', 10.3, GRY, 'start')
 
 
-def kgpath(x0, y0, q, act, req, dam, var, vfill, props, ok, result):
+def kgpath(x0, y0, q, act, req, dam, var, vfill, props, ok, result, lab1='읽는 변수', lab2='댐의 측정 변수'):
     """LLM의 요청 → KG 경로(행위 —읽는 변수→ 측정 변수 ← 댐) → 찾은 개체와 요청을 견줌."""
     w = 432; rect(x0, y0, w, 192, '#fafbfc', '#c9d1dc', 8, 1.1)
     text(x0 + 10, y0 + 17, q, 10, INK, 'start', True)
@@ -280,7 +280,7 @@ def kgpath(x0, y0, q, act, req, dam, var, vfill, props, ok, result):
     nd(x0 + 160, y0 + 30, 124, act, F_KG, ORG, ORG); nd(x0 + 318, y0 + 30, 104, dam, F_BASE, '#9aa3b2', NAVY)
     nd(x0 + 196, y0 + 92, 200, var, vfill, ORG if ok else RED, INK)
     arrow(x0 + 222, y0 + 58, x0 + 270, y0 + 90, ORG); arrow(x0 + 370, y0 + 58, x0 + 322, y0 + 90, '#9aa3b2')
-    text(x0 + 206, y0 + 80, '읽는 변수', 9, ORG, 'end'); text(x0 + 424, y0 + 80, '댐의 측정 변수', 9, GRY, 'end')
+    text(x0 + 206, y0 + 80, lab1, 9, ORG, 'end'); text(x0 + 424, y0 + 80, lab2, 9, GRY, 'end')
     arrow(x0 + 144, y0 + 44, x0 + 158, y0 + 44, PUR)
     for k, (name, val, cmp_, good) in enumerate(props):
         y = y0 + 132 + k * 26; c = GRN if good else RED
@@ -295,8 +295,8 @@ def kgpath(x0, y0, q, act, req, dam, var, vfill, props, ok, result):
 
 kgpath(14, 340, '"2012년 8월 한 달 동안 충주댐에 비가 총 얼마나 왔어?"', 'A3 기간 집계', [('변수', '강우량'), ('기간', '2012-08'), ('계산', '합계')], '충주댐', '충주댐 강우량', HL,
        [('변수', '충주댐 강우량', '개체가 있음', True), ('허용 계산', '최대, 평균, 합계 …', '합계 있음', True)], True, ['통과 → 실행', '325.1868 mm'])
-kgpath(454, 340, '"횡성댐 지난달 발전량이 얼마였어?"', 'A1 저장 측정값 읽기', [('변수', '발전량'), ('기간', '2026-11')], '횡성댐', '횡성댐의 측정 변수 6개', '#fff',
-       [('변수', '강우량, 수위, 유입량 …', '발전량 없음', False)], False, ['거부', '실행하지 않음'])
+kgpath(454, 340, '"충주댐 2012년 8월 24일 승인된 방류의 시작 시각에 수위는?"', 'A1 저장 측정값 읽기', [('변수', '수위, 유입량'), ('시각', '승인 APR:1368'), ('', '의 방류 시작')], '충주댐', '방류 승인 APR:1368', HL,
+       [('승인', '충주댐의 승인', '개체가 있음', True), ('방류 시작', '2012-08-24 15:00', '시각을 찾음', True)], True, ['통과 → 실행', '수위 134.17 EL.m'], '시각 개체', '댐의 방류 승인')
 flush('k7', W, 540)
 
 open(os.path.join(OUT, 'agent_1218_v3.html'), 'w', encoding='utf-8').write('<html><body style="margin:0;background:#ddd">' + '<br>'.join(DIVS) + '</body></html>')

@@ -63,7 +63,7 @@ def t_resolve(a, n):
             for _, _, h in kg().neighbors(e['id'], 'hasHydrometeorologicalState'):
                 lo, hi = st.range(h['props']['stationCode'])
                 o.append('  측정 변수 [%s] %s, 단위 %s, 시간 자료 %s ~ %s' % (h['id'], h['props']['variableType'], M.UNITS[h['props']['variableType']],
-                                                                 lo.strftime('%Y-%m-%d %H:%M'), hi.strftime('%Y-%m-%d %H:%M')))
+                                                                 '자료원에 있는 과거' if lo.year <= 1980 else lo.strftime('%Y-%m-%d %H:%M'), hi.strftime('%Y-%m-%d %H:%M')))
             for _, _, c in kg().neighbors(e['id'], 'appliesToDam'):
                 o.append('  운영기준 ' + ent_line(c))
             if not any(True for _ in kg().neighbors(e['id'], 'appliesToDam')):
@@ -151,13 +151,13 @@ def t_measure(a, n, st=None):
         raise ToolError('every는 %s 가운데 하나' % ', '.join(EVERY))
     st = st or C.store(); lo, hi = st.range(code)      # st: 측정자료를 읽는 곳. 기본은 저장소, 행위 KG 구조는 API까지 읽는 것을 넘긴다
     head = head0 + '%s, 기간 %s ~ %s (끝 시각 제외), 자료 범위 %s ~ %s' % (', '.join(vs), s.strftime('%Y-%m-%d %H:%M'), e.strftime('%Y-%m-%d %H:%M'),
-                                                         lo.strftime('%Y-%m-%d %H:%M'), hi.strftime('%Y-%m-%d %H:%M'))
+                                                         '자료원에 있는 과거' if lo.year <= 1980 else lo.strftime('%Y-%m-%d %H:%M'), hi.strftime('%Y-%m-%d %H:%M'))
     if (a.get('at') or a.get('at_id')) and C.parse_t(a['at'] if a.get('at') else kg().ent[a['at_id']]['props'][next(p for p in kg().ent[a['at_id']]['props'] if kg().dtype.get((kg().ent[a['at_id']]['class'], p)) == 'datetime')])[2] == 'time':
         rows = st.at(code, s)                           # 한 시각: 정각이면 그 행, 아니면 앞뒤 정시 두 행
     else:
         rows = st.span(code, max(s, lo), min(e, hi + timedelta(hours=1))) if s <= hi and e > lo else []
     if not rows:
-        return head + '\n해당 기간의 측정값 없음(저장된 자료의 범위 밖이거나 결측)'
+        return head + '\n해당 기간의 측정값 없음(자료가 없는 기간이거나 결측)'
     fl = lambda v: float(v) if v not in ('', None) else None
     if every == 'raw':
         if len(rows) > RAW_CAP:

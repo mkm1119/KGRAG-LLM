@@ -8,7 +8,7 @@
   2. 댐이 필요한 행위인데 댐이 정해졌는가(과정 1~3에서 확정된 댐)
   3. 변수가 그 댐의 측정 변수이고, 이 행위가 읽을 수 있는 변수인가(readsVariable)
   4. 시각을 받는 개체가 이 행위에 허용된 클래스(timeEntityClass)이고 그 댐의 것인가
-  5. 시각·기간이 그 변수의 제공 기간과 겹치는가(dataStart부터. 자료원에서 이어 받는 변수는 지금까지, 아니면 dataEnd까지)
+  5. 시각·기간이 읽을 수 있는 범위인가. 자료원에서 받는 변수(liveSource)는 지금보다 뒤의 시각만 막는다(과거는 자료원에 묻는다). 아니면 dataStart~dataEnd
   6. 계산 종류가 그 변수에 허용된 것인가(allowedAggregation)
   7. 실시간 행위는 질문이 지금의 값을 묻는 것인가(의도에 CQ1)
   8. 계산식의 숫자가 근거에 있는 값인가(tools.t_calc)
@@ -25,7 +25,7 @@ _kg = None; _law = None; _live = None
 
 
 def live():
-    """측정자료를 읽는 곳: 저장소에 있는 구간은 저장소, 그 뒤는 자료원(realtime.LiveStore)."""
+    """측정자료를 읽는 곳(realtime.LiveStore). 기본은 전 기간을 자료원(API)에서 받는다."""
     global _live
     if _live is None:
         import realtime as RT
@@ -75,9 +75,9 @@ def describe_scope(R):
     d = dam_id(R)
     if not d:
         return '- 댐이 정해지지 않았다. 댐이 필요한 행위는 쓸 수 없다.'
-    o = ['- 댐: %s (이 댐의 자료만 읽을 수 있음)' % R['dam'], '- 변수(단위, 제공 기간, 허용되는 계산):']
+    o = ['- 댐: %s (이 댐의 자료만 읽을 수 있음)' % R['dam'], '- 변수(단위, 읽을 수 있는 기간, 허용되는 계산):']
     for _, _, h in sorted(kg().neighbors(d, 'hasHydrometeorologicalState'), key=lambda x: x[2]['id']):
-        p = h['props']; o.append('  - %s (%s, %s ~ %s, %s)' % (p['variableType'], p['unit'], p['dataStart'].replace('T', ' '), '지금' if p.get('liveSource') else p['dataEnd'].replace('T', ' '), p['allowedAggregation']))
+        p = h['props']; o.append('  - %s (%s, %s ~ %s, %s)' % (p['variableType'], p['unit'], '자료원에 있는 과거' if p.get('liveSource') else p['dataStart'].replace('T', ' '), '지금' if p.get('liveSource') else p['dataEnd'].replace('T', ' '), p['allowedAggregation']))
     return '\n'.join(o)
 
 
@@ -105,12 +105,14 @@ def _entity_time(aid, eid, R):
 
 
 def _in_range(hs, s, e):
-    """기간이 그 변수의 제공 기간과 겹치는가. 자료원에서 이어 받는 변수(liveSource)는 끝이 지금이다."""
+    """기간이 읽을 수 있는 범위인가. 자료원에서 받는 변수(liveSource)는 과거를 막지 않고(자료원에 묻는다) 지금보다 뒤만 막는다."""
     import realtime as RT
     for h in hs:
         lo = datetime.strptime(h['props']['dataStart'], '%Y-%m-%dT%H:%M'); hi = datetime.strptime(h['props']['dataEnd'], '%Y-%m-%dT%H:%M')
         if h['props'].get('liveSource'):
-            hi = RT.now_kst()
+            if s > RT.now_kst():
+                raise Refuse('%s: 지금(%s)보다 뒤의 시각은 읽을 수 없음' % (h['props']['variableType'], RT.now_kst().strftime('%Y-%m-%d %H:%M')))
+            continue
         if e <= lo or s > hi:
             raise Refuse('%s의 제공 기간(%s ~ %s) 밖의 시각임' % (h['props']['variableType'], lo.strftime('%Y-%m-%d %H:%M'), hi.strftime('%Y-%m-%d %H:%M')))
 

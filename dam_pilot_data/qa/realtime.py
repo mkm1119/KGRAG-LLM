@@ -6,9 +6,11 @@
 댐 코드는 KG의 stationCode를 그대로 쓴다. 응답의 항목 이름과 변수의 대응은 KG의 행위 A2 속성(fieldMap)에 있다.
 시각: 응답의 시각 라벨(HH=01~24)을 그 날짜 0시 + HH시간으로 읽는다(저장 자료와 같은 약속).
 
-과거 구간도 같은 자료원에서 받는다(fetch_days, LiveStore). 저장소에 이미 받아 둔 구간(2026-09-28까지)은 저장소에서 읽고, 그 뒤는 자료원에서 받는다.
+과거 구간도 같은 자료원에서 받는다(fetch_days, LiveStore). 기본은 전 기간을 자료원에서 받는 것이다(2026-12-18 변경. 받아 둔 저장소의 시작보다 앞선 시각도 받는다).
 받은 구간은 보관해 두고 다시 쓴다(환경변수 RT_CACHE_DIR, 기본 qa/cache). 오늘이 들어 있는 구간은 보관하지 않고 매번 새로 받는다.
-환경변수 MEASURE_SOURCE=api_only 이면 저장소를 쓰지 않고 전 기간을 자료원에서 받는다. REALTIME_CHUNK_DAYS는 한 번에 받는 날 수(기본 7).
+환경변수 MEASURE_SOURCE=hybrid 이면 저장소에 있는 구간(2026-09-28까지)은 저장소에서 읽고 그 앞과 뒤만 자료원에서 받는다(자료원을 덜 부른다).
+REALTIME_CHUNK_DAYS는 한 번에 받는 날 수(기본 7). RT_MAX_CHUNKS는 한 번의 조회에서 새로 받을 수 있는 구간 수(기본 120, 약 2년 4개월). 넘으면 받지 않고 기간을 나누라고 돌려준다.
+자료원이 어느 해까지 거슬러 올라가는지는 확인하지 못했다(2005년은 받아짐). 하한은 FLOOR로 넉넉히 두고, 자료원에 없는 구간은 빈 응답으로 돌아온다.
 """
 import json, os, sys, time, urllib.request
 from datetime import datetime, timedelta
@@ -100,6 +102,8 @@ def latest(code, fieldmap, fetch=None):
 
 # ---------------------------------------------------------------- 과거 구간
 CHUNK = int(os.environ.get('REALTIME_CHUNK_DAYS', '7'))
+MAX_CHUNKS = int(os.environ.get('RT_MAX_CHUNKS', '120'))
+FLOOR = datetime(1980, 1, 1)
 FMAP = {'수위': 'lowlevel', '저수량': 'rsvwtqy', '강우량': 'rf', '유입량': 'inflowqy', '총방류량': 'totdcwtrqy', '저수율': 'rsvwtrt'}
 fetch_hook = None          # 시험용: (code, d0, d1) -> {시각: {변수: 값}} 을 돌려주는 함수를 넣으면 자료원 대신 쓴다
 
@@ -137,14 +141,13 @@ def fetch_days(code, d0, d1):
 
 class LiveStore:
     """측정자료를 읽는 곳. 저장소(scripts/measurement_store.Store)와 같은 쓰임새(range, at, span, latest)를 갖는다.
-    저장소에 있는 시각은 저장소에서, 그 뒤의 시각은 자료원에서 받아 준다. api_only이면 전부 자료원에서 받는다."""
+    기본은 전부 자료원에서 받는다. MEASURE_SOURCE=hybrid이면 저장소에 있는 시각은 저장소에서, 그 앞과 뒤의 시각만 자료원에서 받는다."""
 
     def __init__(self, base):
-        self.base = base; self.api_only = os.environ.get('MEASURE_SOURCE') == 'api_only'; self.mem = {}; self.calls = 0
+        self.base = base; self.api_only = os.environ.get('MEASURE_SOURCE', 'api_only') != 'hybrid'; self.mem = {}; self.calls = 0
 
     def range(self, code):
-        lo, _ = self.base.range(code)
-        return lo, now_kst().replace(minute=0, second=0, microsecond=0)
+        return FLOOR, now_kst().replace(minute=0, second=0, microsecond=0)
 
     def latest(self, code):
         return self.range(code)[1]
@@ -175,8 +178,8 @@ class LiveStore:
     def _one(self, code, t):
         if not self.api_only and (code, t) in self.base.d:
             return self.base.d[(code, t)]
-        lo, hi = self.range(code); stored_hi = self.base.range(code)[1]
-        if t < lo or t > hi or (not self.api_only and t <= stored_hi):
+        lo, hi = self.range(code); stored_lo, stored_hi = self.base.range(code)
+        if t < lo or t > hi or (not self.api_only and stored_lo <= t <= stored_hi):      # hybrid: 저장소 구간 안의 빈 시각은 결측으로 둔다
             return None
         return self._live(code, t)
 
@@ -184,7 +187,24 @@ class LiveStore:
         ts = [t] if (t.minute == 0 and t.second == 0) else [t.replace(minute=0, second=0, microsecond=0), t.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)]
         return [(x, v) for x in ts for v in [self._one(code, x)] if v is not None]
 
+    def _need(self, code, start, end):
+        """이 기간을 읽으려면 자료원에서 새로 받아야 하는 구간 수(보관해 둔 구간과 저장소에서 읽는 구간은 세지 않는다)."""
+        slo, shi = self.base.range(code); origin = slo.replace(hour=0, minute=0, second=0, microsecond=0); n = 0
+        d = origin + timedelta(days=(((start - timedelta(hours=1)) - origin).days // CHUNK) * CHUNK)
+        while d < end:
+            d1 = d + timedelta(days=CHUNK - 1)
+            inside = (not self.api_only) and d >= origin and d1 + timedelta(days=1) <= shi
+            f = os.path.join(cache_dir(), code, '%s_%s.json' % (d.strftime('%Y%m%d'), d1.strftime('%Y%m%d')))
+            if not inside and (code, d) not in self.mem and not os.path.exists(f):
+                n += 1
+            d += timedelta(days=CHUNK)
+        return n
+
     def span(self, code, start, end):
+        end = min(end, self.range(code)[1] + timedelta(hours=1))
+        n = self._need(code, start, end)
+        if n > MAX_CHUNKS and not fetch_hook:
+            raise Unavailable('기간이 길어 자료원에서 한 번에 받지 않음(새로 받을 구간 %d개, 한도 %d개). 기간을 나누어 요청한다' % (n, MAX_CHUNKS))
         t = start.replace(minute=0, second=0, microsecond=0)
         if t < start:
             t += timedelta(hours=1)

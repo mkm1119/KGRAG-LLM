@@ -5,6 +5,8 @@ LLM이 의도나 도구를 제대로 고르는지는 여기서 알 수 없다. �
 기존 구조는 Neo4j 대신, 같은 KG CSV에서 다섯 템플릿과 같은 결과를 돌려주는 대역으로 점검한다.
 사용: python3 qa/test_plumbing.py
 """
+import os
+os.environ.setdefault('MEASURE_SOURCE', 'hybrid')   # 점검은 인증키 없이 돈다. 저장소에 있는 구간은 저장소에서 읽게 한다(기본은 전 기간 API)
 import json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
