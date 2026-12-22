@@ -21,7 +21,7 @@ for x in json.load(open(os.path.join(H, 'gold.json'), encoding='utf-8')):
     dam, d0, d1 = sp[1], sp[2].replace('-', ''), sp[3].replace('-', '')
     rs = sorted((r for r in rows if r[C_CODE].strip() == CODE[dam] and d0 <= day(r[C_APR]) <= d1), key=lambda r: day(r[C_APR]))
     if sp[0] == 'apr_list' and len(sp) > 4:
-        rs = [r for r in rs if float(r[C_AMT]) == sp[4]]
+        rs = [r for r in rs if (float(r[C_AMT]) >= sp[4][1] if isinstance(sp[4], list) else float(r[C_AMT]) == sp[4])]
     if sp[0] == 'apr_pick':
         if sp[4] == 'maxamount':
             m = max(float(r[C_AMT]) for r in rs); rs = [r for r in rs if float(r[C_AMT]) == m]
