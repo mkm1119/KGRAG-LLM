@@ -31,7 +31,7 @@ for x in json.load(open(os.path.join(H, 'gold.json'), encoding='utf-8')):
     if not (a <= x['id'] <= b):
         continue
     if sp[0] == 'diff':
-        _, dam, var, t1, t2 = sp; p, q = at(dam, var, P(t1)), at(dam, var, P(t2)); got = [p, q, round(q - p, 4)]; more = ''
+        _, dam, var, t1, t2 = sp[:5]; p, q = at(dam, var, P(t1)), at(dam, var, P(t2)); got = [p, q, abs(round(q - p, 4)) if 'abs' in sp[5:] else round(q - p, 4)]; more = ''
     elif sp[0] == 'aggdiff':
         _, dam, v1, v2, d0, d1, fn = sp[:7]; m = lambda v: sum(w for _, w in days(dam, v, d0, d1)) / len(days(dam, v, d0, d1))
         p, q = round(m(v1), 4), round(m(v2), 4); got = [p, q, round(p - q, 4) if 'signed' in sp[7:] else abs(round(p - q, 4))]; more = '값 %d개씩' % len(days(dam, v1, d0, d1))
