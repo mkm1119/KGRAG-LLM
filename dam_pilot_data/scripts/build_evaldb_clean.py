@@ -1,5 +1,5 @@
 #!/usr/bin/env python3.13
-"""평가 문항 160개의 질문과 정답만 정리한 엑셀을 만든다(교수님 공유용). 시트는 문항 하나뿐이고, 만든 방법은 넣지 않는다(메일 본문에 적음). qa/eval/gold.json에서 읽는다(실시간 파트 e001~e020은 뺀다).
+"""평가 문항 160개의 질문과 정답만 정리한 엑셀을 만든다(교수님 공유용). 번호는 1~160으로 다시 매긴다(엑셀의 n번 = gold.json의 e(n+20), 예: 1번 = e021). 시트는 문항 하나뿐이고, 만든 방법은 넣지 않는다(메일 본문에 적음). qa/eval/gold.json에서 읽는다(실시간 파트 e001~e020은 뺀다).
 정답의 내용은 바꾸지 않고 표기만 다듬는다(계산에 쓴 값의 개수 같은 부가 표기를 뺌).
 사용: python3.13 build_evaldb_clean.py <출력.xlsx>   (openpyxl 필요)"""
 import json, os, re, sys
@@ -37,7 +37,7 @@ def table(ws, r0, head, rows, widths, center=()):
 
 wb = Workbook()
 ws = wb.active; ws.title = '문항 160'
-table(ws, 1, ['번호', '유형', '질문', '정답'], [[x['id'], x['category'], x['question'], tidy(x)] for x in G], [8, 16, 62, 90], center=(1, 2))
+table(ws, 1, ['번호', '유형', '질문', '정답'], [[i, x['category'], x['question'], tidy(x)] for i, x in enumerate(G, 1)], [8, 16, 62, 90], center=(1, 2))
 ws.freeze_panes = 'C2'; ws.auto_filter.ref = 'A1:D161'; ws.row_dimensions[1].height = 22
 
 wb.save(sys.argv[1]); print('저장', sys.argv[1])
