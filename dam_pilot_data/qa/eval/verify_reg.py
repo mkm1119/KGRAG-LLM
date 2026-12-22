@@ -20,7 +20,7 @@ for x in json.load(open(os.path.join(H, 'gold.json'), encoding='utf-8')):
     if not (a <= x['id'] <= b) or sp[0] not in ('cri', 'text', 'reg'):
         continue
     if sp[0] == 'cri':
-        v = cell.get(sp[1]); ok = (v is None and '자료에 없음' in x['gold']) or (v is not None and x['gold_numbers'] == [v]); more = '별표 3의 칸: %s' % (v if v is not None else '이 댐 없음')
+        v = cell.get(sp[1]); ok = (v is None and '없음' in x['gold'] and not x['gold_numbers']) or (v is not None and x['gold_numbers'] == [v]); more = '별표 3의 칸: %s' % (v if v is not None else '이 댐 없음')
     elif sp[0] == 'text':
         got = {d: cell.get(d) for d in ('충주댐', '소양강댐', '횡성댐', '광동댐')}; vals = [v for v in got.values() if v is not None]; allow = vals + [round(abs(p - q), 4) for p in vals for q in vals]   # 칸의 값이거나 두 칸의 차이
         ok = all(any(abs(g - w) < 1e-9 for w in allow) for g in x['gold_numbers']); more = '별표 3의 칸: %s' % got
