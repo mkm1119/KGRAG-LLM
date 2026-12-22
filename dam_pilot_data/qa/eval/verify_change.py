@@ -33,8 +33,8 @@ for x in json.load(open(os.path.join(H, 'gold.json'), encoding='utf-8')):
     if sp[0] == 'diff':
         _, dam, var, t1, t2 = sp; p, q = at(dam, var, P(t1)), at(dam, var, P(t2)); got = [p, q, round(q - p, 4)]; more = ''
     elif sp[0] == 'aggdiff':
-        _, dam, v1, v2, d0, d1, fn = sp; m = lambda v: sum(w for _, w in days(dam, v, d0, d1)) / len(days(dam, v, d0, d1))
-        p, q = round(m(v1), 4), round(m(v2), 4); got = [p, q, round(p - q, 4)]; more = '값 %d개씩' % len(days(dam, v1, d0, d1))
+        _, dam, v1, v2, d0, d1, fn = sp[:7]; m = lambda v: sum(w for _, w in days(dam, v, d0, d1)) / len(days(dam, v, d0, d1))
+        p, q = round(m(v1), 4), round(m(v2), 4); got = [p, q, round(p - q, 4) if 'signed' in sp[7:] else abs(round(p - q, 4))]; more = '값 %d개씩' % len(days(dam, v1, d0, d1))
     elif sp[0] == 'agg' and sp[5] == 'range':
         _, dam, var, d0, d1, fn = sp; xs = days(dam, var, d0, d1); hi = max(xs, key=lambda p: p[1]); lo = min(xs, key=lambda p: p[1]); got = [round(hi[1] - lo[1], 4)]
         more = '최대 %s (%s) − 최소 %s (%s), 값 %d개' % (hi[1], hi[0].strftime('%m-%d %H시'), lo[1], lo[0].strftime('%m-%d %H시'), len(xs))

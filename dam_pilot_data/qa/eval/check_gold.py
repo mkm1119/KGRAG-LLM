@@ -44,7 +44,7 @@ def tool_groups(dam, var, a, b, every, fn):
 for x in items:
     sp = x['spec']; k = sp[0]
     if k in ('agg', 'aggdiff'):
-        dam = sp[1]; vars_ = [sp[2]] if k == 'agg' else [sp[2], sp[3]]; a, b, fn = sp[-3], sp[-2], sp[-1]
+        dam = sp[1]; vars_ = [sp[2]] if k == 'agg' else [sp[2], sp[3]]; a, b, fn = (sp[3], sp[4], sp[5]) if k == 'agg' else (sp[4], sp[5], sp[6])
         s, e = G.span(a, b); vals = []
         for v in vars_:
             xs = G.series(dam, v, s, e); n_all = int((e - s).total_seconds() // 3600)
