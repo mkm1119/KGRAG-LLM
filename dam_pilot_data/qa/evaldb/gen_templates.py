@@ -106,6 +106,21 @@ for t in sorted(trees, key=repr):
     for m in M:
         groups[tuple(m[p] for p in leaves)].add(m[()])
     maxans = max(len(v) for v in groups.values())
+    # ---- 구조만 보고 정해지는 점검(함수와 무관). 채울 수 있는 모든 경우를 다 보고 판단한다
+    sflags = []
+    def inside(a, b):                                                   # 답 a가 조건 b의 이름 안에 들어 있는가
+        return lab(a).replace('_', ' ') in lab(b).replace('_', ' ') or str(a) in lab(b)
+    if all(all(any(inside(a, v) for v in g if v in ENT) for a in roots) for g, roots in groups.items()):
+        sflags.append('답이 조건의 이름에 들어 있음')
+    if not t[0].startswith('LIT') and all(len(roots) == len(BYCLS[t[0]]) for roots in groups.values()):
+        sflags.append('조건이 아무것도 가르지 못함')
+    for q, typ in nodes.items():                                        # 가운데 노드가 조건만으로 늘 하나로 정해지고 이름으로 부를 수 있으면, 그 개체를 바로 준 더 짧은 틀과 같다
+        if q and q not in leaves and not typ.startswith('LIT') and typ not in UNNAMED:
+            sub = [p for p in leaves if p[:len(q)] == q]; gg = collections.defaultdict(set)
+            for m in M:
+                gg[tuple(m[p] for p in sub)].add(m[q])
+            if max(len(v) for v in gg.values()) == 1:
+                sflags.append('더 짧은 틀과 같음'); break
     for f, fp in funcs:
         fixed = [p for p in leaves if not (p == fp and f in ('가장 큰', '가장 작은'))]
         ok = [m for m in M if all((m[p] == m0[p]) if not (p == fp and f in ('이상', '이하')) else ((key(m[p], nodes[p]) >= key(m0[p], nodes[p])) if f == '이상' else (key(m[p], nodes[p]) <= key(m0[p], nodes[p]))) for p in fixed)]
@@ -127,7 +142,7 @@ for t in sorted(trees, key=repr):
                 arrow = {'p': ' .%s = ' % KO.get(e[1], e[1]), 'q': ' ← %s의 주인: ' % KO.get(e[1], e[1]), 'o': ' -%s→ ' % e[1], 'i': ' ←%s- ' % e[1]}[e[0]]
                 parts.append(arrow + show(c, path + (i,)))
             return me + (' {' + ' ;'.join(parts) + ' }' if parts else '')
-        flags = []                                                       # 자동 점검: 연구자가 거를 때 참고할 표시(지우지는 않음)
+        flags = list(sflags)                                             # 자동 점검: 연구자가 거를 때 참고할 표시(지우지는 않음)
         if any(nodes[p] in UNNAMED for p in fixed):
             flags.append('이름 없는 개체로 채움')
         if any(nodes[p] == 'LIT:string' and len(str(m0[p])) > 30 for p in fixed):
