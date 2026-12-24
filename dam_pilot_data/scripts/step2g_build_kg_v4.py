@@ -21,6 +21,14 @@ HMS_VARS = [('수위', 'DATA1_수위(EL.m)'), ('저수량', 'DATA2_저수량(MCM
             ('유입량', 'DATA4_유입량(CMS)'), ('총방류량', 'DATA6_총방류량(CMS)'), ('저수율', 'DATA7_저수율(%)')]
 
 
+V5 = '--v5' in sys.argv            # --v5: 2026-12에 추가로 받은 자료(승인 2026-09-10까지, 측정 2026-11-30까지)로 만든다. 온톨로지와 규칙은 v4와 같고 출력 이름만 kgv5_*
+KG = 'kgv5' if V5 else 'kgv4'
+APR_FILE = 'approval_records_clean_v2.csv' if V5 else 'approval_records_clean.csv'
+OPS_FILE = 'operation_from_remarks_v2.csv' if V5 else 'operation_from_remarks_5dams.csv'
+APR_TITLE = '기후에너지환경부 한강홍수통제소 댐방류승인 정보' if V5 else '환경부 한강홍수통제소 홍수예보 댐방류승인'
+MEAS_FILES = '03_normalized/kwater_mywater_hydr_H_wide.csv.gz' + (' + kwater_mywater_hydr_H_aligned_wide.csv.gz + kwater_mywater_hydr_H_update_20261130.csv.gz' if V5 else '')
+
+
 def rd(p):
     return list(csv.DictReader(open(os.path.join(N, p), encoding='utf-8-sig')))
 
@@ -66,7 +74,7 @@ def main():
         P(eid, 'sourceTitle', 'K-water MyWater 수문 시간자료')
         P(eid, 'sourceType', '측정자료')
         P(eid, 'sourceLocator', 'DAM_CD=%s %s 시간별 자료' % (code, nm))
-        V(eid, 'entity', '03_normalized/kwater_mywater_hydr_H_wide.csv.gz', 'DAM_CD=' + code, 'MR-EVI-KW', 'real')
+        V(eid, 'entity', MEAS_FILES, 'DAM_CD=' + code, 'MR-EVI-KW', 'real')
     law_id = 'EVI:LAW:별표3'
     E(law_id, 'EvidenceSource', '댐과 보 등의 연계운영규정 별표3')
     P(law_id, 'sourceTitle', '댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)')
@@ -83,33 +91,35 @@ def main():
             P(hid, 'stationCode', code)
             R('DAM:' + code, 'hasHydrometeorologicalState', hid, 'MR-HMS', 'real')
             R(hid, 'supportedBy', 'EVI:KW:' + code, 'MR-SUP-HMS', 'real')
-            V(hid, 'entity', '03_normalized/kwater_mywater_hydr_H_wide.csv.gz', col, 'MR-HMS', 'real',
+            V(hid, 'entity', MEAS_FILES, col, 'MR-HMS', 'real',
               'stationCode는 댐 단위 시설 코드(관측소 코드 아님)')
 
     # ---- Approval + Evidence(승인자료, 순차번호별)
-    aps = [r for r in rd('approval_records_clean.csv') if r['관측소명'] in DAMS]
+    aps = [r for r in rd(APR_FILE) if r['관측소명'] in DAMS]
     for r in aps:
         seq, nm = r['순차번호'], r['관측소명']
         aid, evid = 'APR:' + seq, 'EVI:AP:' + seq
         parts = ['방류시작 ' + r['방류시작시간'].strip(), '접수방류량 %s㎥/s' % r['접수방류량'].strip()]
+        if V5 and r['방류종료시간'].strip():                     # v5: 새 승인 자료에 방류 종료 시각이 있어 승인 내용에 함께 적는다
+            parts.insert(1, '방류종료 ' + r['방류종료시간'].strip())
         if r['비고'].strip():
             parts.append('비고: ' + re.sub(r'\s+', ' ', r['비고'].strip()))
         E(aid, 'Approval', '승인 %s (%s)' % (seq, DAMS[nm][0]))
         P(aid, 'approvalTime', r['승인년월일시분'][:10], 'date')
         P(aid, 'approvalContent', '; '.join(parts))
         E(evid, 'EvidenceSource', '한강홍수통제소 댐방류승인 순차번호 ' + seq)
-        P(evid, 'sourceTitle', '환경부 한강홍수통제소 홍수예보 댐방류승인')
+        P(evid, 'sourceTitle', APR_TITLE)
         P(evid, 'sourceType', '승인자료')
         P(evid, 'sourceLocator', '순차번호 ' + seq)
         R(aid, 'supportedBy', evid, 'MR-SUP-APR', 'real')
         R(aid, 'concernsDam', code2dam[r['관측소코드']], 'MR-APR-DAM', 'real', '승인 레코드의 관측소코드 = 댐 코드(DAM_CD)')
-        V(aid, 'entity', '03_normalized/approval_records_clean.csv', 'row_number_in_file=' + r['row_number_in_file'],
+        V(aid, 'entity', '03_normalized/' + APR_FILE, 'row_number_in_file=' + r['row_number_in_file'],
           'MR-APR', 'real', '승인일은 날짜만 있음')
-        V(evid, 'entity', '03_normalized/approval_records_clean.csv', '순차번호=' + seq, 'MR-EVI-AP', 'real')
+        V(evid, 'entity', '03_normalized/' + APR_FILE, '순차번호=' + seq, 'MR-EVI-AP', 'real')
 
     # ---- Operation: 승인 비고에서 분류한 행위 (연구용 구성, 실행 확인 아님)
     k = collections.Counter()
-    opsrows = rd('operation_from_remarks_5dams.csv')
+    opsrows = rd(OPS_FILE)
     ops_of = collections.defaultdict(list)
     for r in opsrows:
         if r['operation_created'] != 'Y':
@@ -125,7 +135,7 @@ def main():
         R(oid, 'performedOnDam', 'DAM:' + code, 'MR-OPR-DAM', 'derived', '승인 행의 시설 코드')
         R('APR:' + seq, 'authorizes', oid, 'MR-AUTH', 'constructed', '같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)')
         R(oid, 'supportedBy', 'EVI:AP:' + seq, 'MR-SUP-OPR', 'derived')
-        V(oid, 'entity', '03_normalized/operation_from_remarks_5dams.csv', '순차번호=' + seq, r['rule'], 'derived(비고 분류)',
+        V(oid, 'entity', '03_normalized/' + OPS_FILE, '순차번호=' + seq, r['rule'], 'derived(비고 분류)',
           '시각 출처: ' + r['time_source'])
 
     # ---- Criterion: 별표3 홍수기 제한수위 (테스트 댐에 해당하는 것)
@@ -153,17 +163,17 @@ def main():
     for b in root.iter('별표단위'):
         if (b.findtext('별표번호') or '').strip().lstrip('0') == '3':
             docs.append(('별표 3', '댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)', (b.findtext('별표제목') or '').strip() + '\n' + (b.findtext('별표내용') or '').strip()))
-    with open(os.path.join(N, 'kgv4_documents.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+    with open(os.path.join(N, KG + '_documents.csv'), 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f); w.writerow(['sourceLocator', 'doc_title', 'text']); w.writerows(docs)
 
     def out(name, header, rows):
         with open(os.path.join(N, name), 'w', newline='', encoding='utf-8-sig') as f:
             w = csv.writer(f); w.writerow(header); w.writerows(rows)
 
-    out('kgv4_entities.csv', ['entity_id', 'class', 'label'], ent)
-    out('kgv4_properties.csv', ['entity_id', 'property', 'value', 'datatype'], props)
-    out('kgv4_relations.csv', ['subject', 'relation', 'object', 'rule', 'origin', 'note'], rels)
-    out('kgv4_provenance.csv', ['item', 'kind', 'source_file', 'source_locator', 'rule', 'data_origin', 'note'], prov)
+    out(KG + '_entities.csv', ['entity_id', 'class', 'label'], ent)
+    out(KG + '_properties.csv', ['entity_id', 'property', 'value', 'datatype'], props)
+    out(KG + '_relations.csv', ['subject', 'relation', 'object', 'rule', 'origin', 'note'], rels)
+    out(KG + '_provenance.csv', ['item', 'kind', 'source_file', 'source_locator', 'rule', 'data_origin', 'note'], prov)
     print('entities', collections.Counter(c for _, c, _ in ent))
     print('relations', collections.Counter(r for _, r, _, _, _, _ in rels))
     print('documents', len(docs), 'properties', len(props))

@@ -10,8 +10,9 @@
 import csv, re, collections, sys, os
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '03_normalized')
-SRC = os.path.join(BASE, 'approval_records_clean.csv')
-OUT = os.path.join(BASE, 'operation_from_remarks_5dams.csv')
+V2 = '--v2' in sys.argv                                    # --v2: 2026-12에 추가로 받은 승인 자료(step2h_ingest_20261130.py의 출력)로 만든다. 분류 규칙은 같다
+SRC = os.path.join(BASE, 'approval_records_clean_v2.csv' if V2 else 'approval_records_clean.csv')
+OUT = os.path.join(BASE, 'operation_from_remarks_v2.csv' if V2 else 'operation_from_remarks_5dams.csv')
 DAMS = ('충주', '소양강', '횡성', '광동')  # 충주조정지는 테스트 대상에서 제외(2026-10 결정)
 
 QUALIFIERS = [r'\(?\s*발전방류\s*포함\s*\)?', r'발전방류포함', r'여수로\s*자연월류량\s*제외', r'자연월류\s*미포함', r'\(?\s*자연월류[^)]*\)?']

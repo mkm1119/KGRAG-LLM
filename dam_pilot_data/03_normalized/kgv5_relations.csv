@@ -1,0 +1,635 @@
+﻿subject,relation,object,rule,origin,note
+DAM:1003110,hasHydrometeorologicalState,HMS:1003110:수위,MR-HMS,real,
+HMS:1003110:수위,supportedBy,EVI:KW:1003110,MR-SUP-HMS,real,
+DAM:1003110,hasHydrometeorologicalState,HMS:1003110:저수량,MR-HMS,real,
+HMS:1003110:저수량,supportedBy,EVI:KW:1003110,MR-SUP-HMS,real,
+DAM:1003110,hasHydrometeorologicalState,HMS:1003110:강우량,MR-HMS,real,
+HMS:1003110:강우량,supportedBy,EVI:KW:1003110,MR-SUP-HMS,real,
+DAM:1003110,hasHydrometeorologicalState,HMS:1003110:유입량,MR-HMS,real,
+HMS:1003110:유입량,supportedBy,EVI:KW:1003110,MR-SUP-HMS,real,
+DAM:1003110,hasHydrometeorologicalState,HMS:1003110:총방류량,MR-HMS,real,
+HMS:1003110:총방류량,supportedBy,EVI:KW:1003110,MR-SUP-HMS,real,
+DAM:1003110,hasHydrometeorologicalState,HMS:1003110:저수율,MR-HMS,real,
+HMS:1003110:저수율,supportedBy,EVI:KW:1003110,MR-SUP-HMS,real,
+DAM:1012110,hasHydrometeorologicalState,HMS:1012110:수위,MR-HMS,real,
+HMS:1012110:수위,supportedBy,EVI:KW:1012110,MR-SUP-HMS,real,
+DAM:1012110,hasHydrometeorologicalState,HMS:1012110:저수량,MR-HMS,real,
+HMS:1012110:저수량,supportedBy,EVI:KW:1012110,MR-SUP-HMS,real,
+DAM:1012110,hasHydrometeorologicalState,HMS:1012110:강우량,MR-HMS,real,
+HMS:1012110:강우량,supportedBy,EVI:KW:1012110,MR-SUP-HMS,real,
+DAM:1012110,hasHydrometeorologicalState,HMS:1012110:유입량,MR-HMS,real,
+HMS:1012110:유입량,supportedBy,EVI:KW:1012110,MR-SUP-HMS,real,
+DAM:1012110,hasHydrometeorologicalState,HMS:1012110:총방류량,MR-HMS,real,
+HMS:1012110:총방류량,supportedBy,EVI:KW:1012110,MR-SUP-HMS,real,
+DAM:1012110,hasHydrometeorologicalState,HMS:1012110:저수율,MR-HMS,real,
+HMS:1012110:저수율,supportedBy,EVI:KW:1012110,MR-SUP-HMS,real,
+DAM:1006110,hasHydrometeorologicalState,HMS:1006110:수위,MR-HMS,real,
+HMS:1006110:수위,supportedBy,EVI:KW:1006110,MR-SUP-HMS,real,
+DAM:1006110,hasHydrometeorologicalState,HMS:1006110:저수량,MR-HMS,real,
+HMS:1006110:저수량,supportedBy,EVI:KW:1006110,MR-SUP-HMS,real,
+DAM:1006110,hasHydrometeorologicalState,HMS:1006110:강우량,MR-HMS,real,
+HMS:1006110:강우량,supportedBy,EVI:KW:1006110,MR-SUP-HMS,real,
+DAM:1006110,hasHydrometeorologicalState,HMS:1006110:유입량,MR-HMS,real,
+HMS:1006110:유입량,supportedBy,EVI:KW:1006110,MR-SUP-HMS,real,
+DAM:1006110,hasHydrometeorologicalState,HMS:1006110:총방류량,MR-HMS,real,
+HMS:1006110:총방류량,supportedBy,EVI:KW:1006110,MR-SUP-HMS,real,
+DAM:1006110,hasHydrometeorologicalState,HMS:1006110:저수율,MR-HMS,real,
+HMS:1006110:저수율,supportedBy,EVI:KW:1006110,MR-SUP-HMS,real,
+DAM:1001210,hasHydrometeorologicalState,HMS:1001210:수위,MR-HMS,real,
+HMS:1001210:수위,supportedBy,EVI:KW:1001210,MR-SUP-HMS,real,
+DAM:1001210,hasHydrometeorologicalState,HMS:1001210:저수량,MR-HMS,real,
+HMS:1001210:저수량,supportedBy,EVI:KW:1001210,MR-SUP-HMS,real,
+DAM:1001210,hasHydrometeorologicalState,HMS:1001210:강우량,MR-HMS,real,
+HMS:1001210:강우량,supportedBy,EVI:KW:1001210,MR-SUP-HMS,real,
+DAM:1001210,hasHydrometeorologicalState,HMS:1001210:유입량,MR-HMS,real,
+HMS:1001210:유입량,supportedBy,EVI:KW:1001210,MR-SUP-HMS,real,
+DAM:1001210,hasHydrometeorologicalState,HMS:1001210:총방류량,MR-HMS,real,
+HMS:1001210:총방류량,supportedBy,EVI:KW:1001210,MR-SUP-HMS,real,
+DAM:1001210,hasHydrometeorologicalState,HMS:1001210:저수율,MR-HMS,real,
+HMS:1001210:저수율,supportedBy,EVI:KW:1001210,MR-SUP-HMS,real,
+APR:291,supportedBy,EVI:AP:291,MR-SUP-APR,real,
+APR:291,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:407,supportedBy,EVI:AP:407,MR-SUP-APR,real,
+APR:407,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:431,supportedBy,EVI:AP:431,MR-SUP-APR,real,
+APR:431,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:490,supportedBy,EVI:AP:490,MR-SUP-APR,real,
+APR:490,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:521,supportedBy,EVI:AP:521,MR-SUP-APR,real,
+APR:521,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:592,supportedBy,EVI:AP:592,MR-SUP-APR,real,
+APR:592,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:615,supportedBy,EVI:AP:615,MR-SUP-APR,real,
+APR:615,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:630,supportedBy,EVI:AP:630,MR-SUP-APR,real,
+APR:630,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:644,supportedBy,EVI:AP:644,MR-SUP-APR,real,
+APR:644,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:833,supportedBy,EVI:AP:833,MR-SUP-APR,real,
+APR:833,concernsDam,DAM:1012110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:834,supportedBy,EVI:AP:834,MR-SUP-APR,real,
+APR:834,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:862,supportedBy,EVI:AP:862,MR-SUP-APR,real,
+APR:862,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1122,supportedBy,EVI:AP:1122,MR-SUP-APR,real,
+APR:1122,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1123,supportedBy,EVI:AP:1123,MR-SUP-APR,real,
+APR:1123,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1134,supportedBy,EVI:AP:1134,MR-SUP-APR,real,
+APR:1134,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1394,supportedBy,EVI:AP:1394,MR-SUP-APR,real,
+APR:1394,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1395,supportedBy,EVI:AP:1395,MR-SUP-APR,real,
+APR:1395,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1472,supportedBy,EVI:AP:1472,MR-SUP-APR,real,
+APR:1472,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1473,supportedBy,EVI:AP:1473,MR-SUP-APR,real,
+APR:1473,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1609,supportedBy,EVI:AP:1609,MR-SUP-APR,real,
+APR:1609,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1698,supportedBy,EVI:AP:1698,MR-SUP-APR,real,
+APR:1698,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1699,supportedBy,EVI:AP:1699,MR-SUP-APR,real,
+APR:1699,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:1716,supportedBy,EVI:AP:1716,MR-SUP-APR,real,
+APR:1716,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2022,supportedBy,EVI:AP:2022,MR-SUP-APR,real,
+APR:2022,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2248,supportedBy,EVI:AP:2248,MR-SUP-APR,real,
+APR:2248,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2249,supportedBy,EVI:AP:2249,MR-SUP-APR,real,
+APR:2249,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2250,supportedBy,EVI:AP:2250,MR-SUP-APR,real,
+APR:2250,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2357,supportedBy,EVI:AP:2357,MR-SUP-APR,real,
+APR:2357,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2377,supportedBy,EVI:AP:2377,MR-SUP-APR,real,
+APR:2377,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2383,supportedBy,EVI:AP:2383,MR-SUP-APR,real,
+APR:2383,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2401,supportedBy,EVI:AP:2401,MR-SUP-APR,real,
+APR:2401,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2463,supportedBy,EVI:AP:2463,MR-SUP-APR,real,
+APR:2463,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2557,supportedBy,EVI:AP:2557,MR-SUP-APR,real,
+APR:2557,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2705,supportedBy,EVI:AP:2705,MR-SUP-APR,real,
+APR:2705,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2761,supportedBy,EVI:AP:2761,MR-SUP-APR,real,
+APR:2761,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2762,supportedBy,EVI:AP:2762,MR-SUP-APR,real,
+APR:2762,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2805,supportedBy,EVI:AP:2805,MR-SUP-APR,real,
+APR:2805,concernsDam,DAM:1012110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2806,supportedBy,EVI:AP:2806,MR-SUP-APR,real,
+APR:2806,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2857,supportedBy,EVI:AP:2857,MR-SUP-APR,real,
+APR:2857,concernsDam,DAM:1012110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:2919,supportedBy,EVI:AP:2919,MR-SUP-APR,real,
+APR:2919,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3048,supportedBy,EVI:AP:3048,MR-SUP-APR,real,
+APR:3048,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3052,supportedBy,EVI:AP:3052,MR-SUP-APR,real,
+APR:3052,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3092,supportedBy,EVI:AP:3092,MR-SUP-APR,real,
+APR:3092,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3110,supportedBy,EVI:AP:3110,MR-SUP-APR,real,
+APR:3110,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3149,supportedBy,EVI:AP:3149,MR-SUP-APR,real,
+APR:3149,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3200,supportedBy,EVI:AP:3200,MR-SUP-APR,real,
+APR:3200,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3236,supportedBy,EVI:AP:3236,MR-SUP-APR,real,
+APR:3236,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3255,supportedBy,EVI:AP:3255,MR-SUP-APR,real,
+APR:3255,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3289,supportedBy,EVI:AP:3289,MR-SUP-APR,real,
+APR:3289,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3290,supportedBy,EVI:AP:3290,MR-SUP-APR,real,
+APR:3290,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3330,supportedBy,EVI:AP:3330,MR-SUP-APR,real,
+APR:3330,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3338,supportedBy,EVI:AP:3338,MR-SUP-APR,real,
+APR:3338,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3339,supportedBy,EVI:AP:3339,MR-SUP-APR,real,
+APR:3339,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3361,supportedBy,EVI:AP:3361,MR-SUP-APR,real,
+APR:3361,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3365,supportedBy,EVI:AP:3365,MR-SUP-APR,real,
+APR:3365,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3367,supportedBy,EVI:AP:3367,MR-SUP-APR,real,
+APR:3367,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3418,supportedBy,EVI:AP:3418,MR-SUP-APR,real,
+APR:3418,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3438,supportedBy,EVI:AP:3438,MR-SUP-APR,real,
+APR:3438,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3453,supportedBy,EVI:AP:3453,MR-SUP-APR,real,
+APR:3453,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3492,supportedBy,EVI:AP:3492,MR-SUP-APR,real,
+APR:3492,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3531,supportedBy,EVI:AP:3531,MR-SUP-APR,real,
+APR:3531,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3556,supportedBy,EVI:AP:3556,MR-SUP-APR,real,
+APR:3556,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3590,supportedBy,EVI:AP:3590,MR-SUP-APR,real,
+APR:3590,concernsDam,DAM:1012110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3606,supportedBy,EVI:AP:3606,MR-SUP-APR,real,
+APR:3606,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3738,supportedBy,EVI:AP:3738,MR-SUP-APR,real,
+APR:3738,concernsDam,DAM:1012110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3739,supportedBy,EVI:AP:3739,MR-SUP-APR,real,
+APR:3739,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3740,supportedBy,EVI:AP:3740,MR-SUP-APR,real,
+APR:3740,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3755,supportedBy,EVI:AP:3755,MR-SUP-APR,real,
+APR:3755,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3829,supportedBy,EVI:AP:3829,MR-SUP-APR,real,
+APR:3829,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3830,supportedBy,EVI:AP:3830,MR-SUP-APR,real,
+APR:3830,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3839,supportedBy,EVI:AP:3839,MR-SUP-APR,real,
+APR:3839,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3855,supportedBy,EVI:AP:3855,MR-SUP-APR,real,
+APR:3855,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3864,supportedBy,EVI:AP:3864,MR-SUP-APR,real,
+APR:3864,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3867,supportedBy,EVI:AP:3867,MR-SUP-APR,real,
+APR:3867,concernsDam,DAM:1012110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3868,supportedBy,EVI:AP:3868,MR-SUP-APR,real,
+APR:3868,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3870,supportedBy,EVI:AP:3870,MR-SUP-APR,real,
+APR:3870,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3963,supportedBy,EVI:AP:3963,MR-SUP-APR,real,
+APR:3963,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:3964,supportedBy,EVI:AP:3964,MR-SUP-APR,real,
+APR:3964,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4000,supportedBy,EVI:AP:4000,MR-SUP-APR,real,
+APR:4000,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4019,supportedBy,EVI:AP:4019,MR-SUP-APR,real,
+APR:4019,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4020,supportedBy,EVI:AP:4020,MR-SUP-APR,real,
+APR:4020,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4041,supportedBy,EVI:AP:4041,MR-SUP-APR,real,
+APR:4041,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4042,supportedBy,EVI:AP:4042,MR-SUP-APR,real,
+APR:4042,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4055,supportedBy,EVI:AP:4055,MR-SUP-APR,real,
+APR:4055,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4060,supportedBy,EVI:AP:4060,MR-SUP-APR,real,
+APR:4060,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4064,supportedBy,EVI:AP:4064,MR-SUP-APR,real,
+APR:4064,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4232,supportedBy,EVI:AP:4232,MR-SUP-APR,real,
+APR:4232,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4268,supportedBy,EVI:AP:4268,MR-SUP-APR,real,
+APR:4268,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4300,supportedBy,EVI:AP:4300,MR-SUP-APR,real,
+APR:4300,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4301,supportedBy,EVI:AP:4301,MR-SUP-APR,real,
+APR:4301,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4306,supportedBy,EVI:AP:4306,MR-SUP-APR,real,
+APR:4306,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4326,supportedBy,EVI:AP:4326,MR-SUP-APR,real,
+APR:4326,concernsDam,DAM:1012110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4356,supportedBy,EVI:AP:4356,MR-SUP-APR,real,
+APR:4356,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4466,supportedBy,EVI:AP:4466,MR-SUP-APR,real,
+APR:4466,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4557,supportedBy,EVI:AP:4557,MR-SUP-APR,real,
+APR:4557,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4567,supportedBy,EVI:AP:4567,MR-SUP-APR,real,
+APR:4567,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4574,supportedBy,EVI:AP:4574,MR-SUP-APR,real,
+APR:4574,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4578,supportedBy,EVI:AP:4578,MR-SUP-APR,real,
+APR:4578,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4583,supportedBy,EVI:AP:4583,MR-SUP-APR,real,
+APR:4583,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4602,supportedBy,EVI:AP:4602,MR-SUP-APR,real,
+APR:4602,concernsDam,DAM:1012110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4668,supportedBy,EVI:AP:4668,MR-SUP-APR,real,
+APR:4668,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4669,supportedBy,EVI:AP:4669,MR-SUP-APR,real,
+APR:4669,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4728,supportedBy,EVI:AP:4728,MR-SUP-APR,real,
+APR:4728,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4770,supportedBy,EVI:AP:4770,MR-SUP-APR,real,
+APR:4770,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4771,supportedBy,EVI:AP:4771,MR-SUP-APR,real,
+APR:4771,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4826,supportedBy,EVI:AP:4826,MR-SUP-APR,real,
+APR:4826,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4836,supportedBy,EVI:AP:4836,MR-SUP-APR,real,
+APR:4836,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4858,supportedBy,EVI:AP:4858,MR-SUP-APR,real,
+APR:4858,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4859,supportedBy,EVI:AP:4859,MR-SUP-APR,real,
+APR:4859,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4868,supportedBy,EVI:AP:4868,MR-SUP-APR,real,
+APR:4868,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4910,supportedBy,EVI:AP:4910,MR-SUP-APR,real,
+APR:4910,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4964,supportedBy,EVI:AP:4964,MR-SUP-APR,real,
+APR:4964,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:4974,supportedBy,EVI:AP:4974,MR-SUP-APR,real,
+APR:4974,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5009,supportedBy,EVI:AP:5009,MR-SUP-APR,real,
+APR:5009,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5148,supportedBy,EVI:AP:5148,MR-SUP-APR,real,
+APR:5148,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5154,supportedBy,EVI:AP:5154,MR-SUP-APR,real,
+APR:5154,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5165,supportedBy,EVI:AP:5165,MR-SUP-APR,real,
+APR:5165,concernsDam,DAM:1003110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5166,supportedBy,EVI:AP:5166,MR-SUP-APR,real,
+APR:5166,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5233,supportedBy,EVI:AP:5233,MR-SUP-APR,real,
+APR:5233,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5277,supportedBy,EVI:AP:5277,MR-SUP-APR,real,
+APR:5277,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5342,supportedBy,EVI:AP:5342,MR-SUP-APR,real,
+APR:5342,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5344,supportedBy,EVI:AP:5344,MR-SUP-APR,real,
+APR:5344,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5347,supportedBy,EVI:AP:5347,MR-SUP-APR,real,
+APR:5347,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5473,supportedBy,EVI:AP:5473,MR-SUP-APR,real,
+APR:5473,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5646,supportedBy,EVI:AP:5646,MR-SUP-APR,real,
+APR:5646,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5651,supportedBy,EVI:AP:5651,MR-SUP-APR,real,
+APR:5651,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5682,supportedBy,EVI:AP:5682,MR-SUP-APR,real,
+APR:5682,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5711,supportedBy,EVI:AP:5711,MR-SUP-APR,real,
+APR:5711,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5712,supportedBy,EVI:AP:5712,MR-SUP-APR,real,
+APR:5712,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5844,supportedBy,EVI:AP:5844,MR-SUP-APR,real,
+APR:5844,concernsDam,DAM:1006110,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+APR:5848,supportedBy,EVI:AP:5848,MR-SUP-APR,real,
+APR:5848,concernsDam,DAM:1001210,MR-APR-DAM,real,승인 레코드의 관측소코드 = 댐 코드(DAM_CD)
+OPR:291:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:291,authorizes,OPR:291:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:291:1,supportedBy,EVI:AP:291,MR-SUP-OPR,derived,
+OPR:407:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:407,authorizes,OPR:407:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:407:1,supportedBy,EVI:AP:407,MR-SUP-OPR,derived,
+OPR:431:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:431,authorizes,OPR:431:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:431:1,supportedBy,EVI:AP:431,MR-SUP-OPR,derived,
+OPR:490:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:490,authorizes,OPR:490:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:490:1,supportedBy,EVI:AP:490,MR-SUP-OPR,derived,
+OPR:521:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:521,authorizes,OPR:521:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:521:1,supportedBy,EVI:AP:521,MR-SUP-OPR,derived,
+OPR:592:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:592,authorizes,OPR:592:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:592:1,supportedBy,EVI:AP:592,MR-SUP-OPR,derived,
+OPR:615:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:615,authorizes,OPR:615:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:615:1,supportedBy,EVI:AP:615,MR-SUP-OPR,derived,
+OPR:630:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:630,authorizes,OPR:630:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:630:1,supportedBy,EVI:AP:630,MR-SUP-OPR,derived,
+OPR:644:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:644,authorizes,OPR:644:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:644:1,supportedBy,EVI:AP:644,MR-SUP-OPR,derived,
+OPR:833:1,performedOnDam,DAM:1012110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:833,authorizes,OPR:833:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:833:1,supportedBy,EVI:AP:833,MR-SUP-OPR,derived,
+OPR:834:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:834,authorizes,OPR:834:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:834:1,supportedBy,EVI:AP:834,MR-SUP-OPR,derived,
+OPR:862:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:862,authorizes,OPR:862:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:862:1,supportedBy,EVI:AP:862,MR-SUP-OPR,derived,
+OPR:862:2,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:862,authorizes,OPR:862:2,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:862:2,supportedBy,EVI:AP:862,MR-SUP-OPR,derived,
+OPR:1122:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:1122,authorizes,OPR:1122:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:1122:1,supportedBy,EVI:AP:1122,MR-SUP-OPR,derived,
+OPR:1123:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:1123,authorizes,OPR:1123:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:1123:1,supportedBy,EVI:AP:1123,MR-SUP-OPR,derived,
+OPR:1134:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:1134,authorizes,OPR:1134:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:1134:1,supportedBy,EVI:AP:1134,MR-SUP-OPR,derived,
+OPR:1394:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:1394,authorizes,OPR:1394:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:1394:1,supportedBy,EVI:AP:1394,MR-SUP-OPR,derived,
+OPR:1472:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:1472,authorizes,OPR:1472:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:1472:1,supportedBy,EVI:AP:1472,MR-SUP-OPR,derived,
+OPR:1473:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:1473,authorizes,OPR:1473:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:1473:1,supportedBy,EVI:AP:1473,MR-SUP-OPR,derived,
+OPR:1609:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:1609,authorizes,OPR:1609:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:1609:1,supportedBy,EVI:AP:1609,MR-SUP-OPR,derived,
+OPR:1698:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:1698,authorizes,OPR:1698:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:1698:1,supportedBy,EVI:AP:1698,MR-SUP-OPR,derived,
+OPR:1699:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:1699,authorizes,OPR:1699:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:1699:1,supportedBy,EVI:AP:1699,MR-SUP-OPR,derived,
+OPR:2022:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2022,authorizes,OPR:2022:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2022:1,supportedBy,EVI:AP:2022,MR-SUP-OPR,derived,
+OPR:2248:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2248,authorizes,OPR:2248:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2248:1,supportedBy,EVI:AP:2248,MR-SUP-OPR,derived,
+OPR:2249:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2249,authorizes,OPR:2249:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2249:1,supportedBy,EVI:AP:2249,MR-SUP-OPR,derived,
+OPR:2250:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2250,authorizes,OPR:2250:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2250:1,supportedBy,EVI:AP:2250,MR-SUP-OPR,derived,
+OPR:2357:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2357,authorizes,OPR:2357:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2357:1,supportedBy,EVI:AP:2357,MR-SUP-OPR,derived,
+OPR:2377:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2377,authorizes,OPR:2377:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2377:1,supportedBy,EVI:AP:2377,MR-SUP-OPR,derived,
+OPR:2383:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2383,authorizes,OPR:2383:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2383:1,supportedBy,EVI:AP:2383,MR-SUP-OPR,derived,
+OPR:2401:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2401,authorizes,OPR:2401:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2401:1,supportedBy,EVI:AP:2401,MR-SUP-OPR,derived,
+OPR:2463:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2463,authorizes,OPR:2463:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2463:1,supportedBy,EVI:AP:2463,MR-SUP-OPR,derived,
+OPR:2557:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2557,authorizes,OPR:2557:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2557:1,supportedBy,EVI:AP:2557,MR-SUP-OPR,derived,
+OPR:2705:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2705,authorizes,OPR:2705:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2705:1,supportedBy,EVI:AP:2705,MR-SUP-OPR,derived,
+OPR:2761:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2761,authorizes,OPR:2761:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2761:1,supportedBy,EVI:AP:2761,MR-SUP-OPR,derived,
+OPR:2762:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2762,authorizes,OPR:2762:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2762:1,supportedBy,EVI:AP:2762,MR-SUP-OPR,derived,
+OPR:2805:1,performedOnDam,DAM:1012110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2805,authorizes,OPR:2805:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2805:1,supportedBy,EVI:AP:2805,MR-SUP-OPR,derived,
+OPR:2805:2,performedOnDam,DAM:1012110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2805,authorizes,OPR:2805:2,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2805:2,supportedBy,EVI:AP:2805,MR-SUP-OPR,derived,
+OPR:2806:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2806,authorizes,OPR:2806:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2806:1,supportedBy,EVI:AP:2806,MR-SUP-OPR,derived,
+OPR:2806:2,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2806,authorizes,OPR:2806:2,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2806:2,supportedBy,EVI:AP:2806,MR-SUP-OPR,derived,
+OPR:2919:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2919,authorizes,OPR:2919:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2919:1,supportedBy,EVI:AP:2919,MR-SUP-OPR,derived,
+OPR:2919:2,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:2919,authorizes,OPR:2919:2,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:2919:2,supportedBy,EVI:AP:2919,MR-SUP-OPR,derived,
+OPR:3048:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3048,authorizes,OPR:3048:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3048:1,supportedBy,EVI:AP:3048,MR-SUP-OPR,derived,
+OPR:3052:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3052,authorizes,OPR:3052:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3052:1,supportedBy,EVI:AP:3052,MR-SUP-OPR,derived,
+OPR:3110:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3110,authorizes,OPR:3110:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3110:1,supportedBy,EVI:AP:3110,MR-SUP-OPR,derived,
+OPR:3149:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3149,authorizes,OPR:3149:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3149:1,supportedBy,EVI:AP:3149,MR-SUP-OPR,derived,
+OPR:3236:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3236,authorizes,OPR:3236:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3236:1,supportedBy,EVI:AP:3236,MR-SUP-OPR,derived,
+OPR:3255:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3255,authorizes,OPR:3255:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3255:1,supportedBy,EVI:AP:3255,MR-SUP-OPR,derived,
+OPR:3289:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3289,authorizes,OPR:3289:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3289:1,supportedBy,EVI:AP:3289,MR-SUP-OPR,derived,
+OPR:3289:2,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3289,authorizes,OPR:3289:2,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3289:2,supportedBy,EVI:AP:3289,MR-SUP-OPR,derived,
+OPR:3290:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3290,authorizes,OPR:3290:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3290:1,supportedBy,EVI:AP:3290,MR-SUP-OPR,derived,
+OPR:3330:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3330,authorizes,OPR:3330:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3330:1,supportedBy,EVI:AP:3330,MR-SUP-OPR,derived,
+OPR:3338:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3338,authorizes,OPR:3338:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3338:1,supportedBy,EVI:AP:3338,MR-SUP-OPR,derived,
+OPR:3339:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3339,authorizes,OPR:3339:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3339:1,supportedBy,EVI:AP:3339,MR-SUP-OPR,derived,
+OPR:3361:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3361,authorizes,OPR:3361:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3361:1,supportedBy,EVI:AP:3361,MR-SUP-OPR,derived,
+OPR:3367:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3367,authorizes,OPR:3367:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3367:1,supportedBy,EVI:AP:3367,MR-SUP-OPR,derived,
+OPR:3418:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3418,authorizes,OPR:3418:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3418:1,supportedBy,EVI:AP:3418,MR-SUP-OPR,derived,
+OPR:3438:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3438,authorizes,OPR:3438:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3438:1,supportedBy,EVI:AP:3438,MR-SUP-OPR,derived,
+OPR:3492:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3492,authorizes,OPR:3492:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3492:1,supportedBy,EVI:AP:3492,MR-SUP-OPR,derived,
+OPR:3531:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3531,authorizes,OPR:3531:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3531:1,supportedBy,EVI:AP:3531,MR-SUP-OPR,derived,
+OPR:3556:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3556,authorizes,OPR:3556:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3556:1,supportedBy,EVI:AP:3556,MR-SUP-OPR,derived,
+OPR:3590:1,performedOnDam,DAM:1012110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3590,authorizes,OPR:3590:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3590:1,supportedBy,EVI:AP:3590,MR-SUP-OPR,derived,
+OPR:3829:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3829,authorizes,OPR:3829:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3829:1,supportedBy,EVI:AP:3829,MR-SUP-OPR,derived,
+OPR:3830:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3830,authorizes,OPR:3830:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3830:1,supportedBy,EVI:AP:3830,MR-SUP-OPR,derived,
+OPR:3839:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3839,authorizes,OPR:3839:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3839:1,supportedBy,EVI:AP:3839,MR-SUP-OPR,derived,
+OPR:3855:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3855,authorizes,OPR:3855:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3855:1,supportedBy,EVI:AP:3855,MR-SUP-OPR,derived,
+OPR:3867:1,performedOnDam,DAM:1012110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3867,authorizes,OPR:3867:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3867:1,supportedBy,EVI:AP:3867,MR-SUP-OPR,derived,
+OPR:3868:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3868,authorizes,OPR:3868:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3868:1,supportedBy,EVI:AP:3868,MR-SUP-OPR,derived,
+OPR:3963:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:3963,authorizes,OPR:3963:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:3963:1,supportedBy,EVI:AP:3963,MR-SUP-OPR,derived,
+OPR:4000:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4000,authorizes,OPR:4000:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4000:1,supportedBy,EVI:AP:4000,MR-SUP-OPR,derived,
+OPR:4041:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4041,authorizes,OPR:4041:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4041:1,supportedBy,EVI:AP:4041,MR-SUP-OPR,derived,
+OPR:4042:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4042,authorizes,OPR:4042:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4042:1,supportedBy,EVI:AP:4042,MR-SUP-OPR,derived,
+OPR:4055:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4055,authorizes,OPR:4055:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4055:1,supportedBy,EVI:AP:4055,MR-SUP-OPR,derived,
+OPR:4060:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4060,authorizes,OPR:4060:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4060:1,supportedBy,EVI:AP:4060,MR-SUP-OPR,derived,
+OPR:4232:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4232,authorizes,OPR:4232:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4232:1,supportedBy,EVI:AP:4232,MR-SUP-OPR,derived,
+OPR:4268:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4268,authorizes,OPR:4268:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4268:1,supportedBy,EVI:AP:4268,MR-SUP-OPR,derived,
+OPR:4301:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4301,authorizes,OPR:4301:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4301:1,supportedBy,EVI:AP:4301,MR-SUP-OPR,derived,
+OPR:4306:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4306,authorizes,OPR:4306:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4306:1,supportedBy,EVI:AP:4306,MR-SUP-OPR,derived,
+OPR:4326:1,performedOnDam,DAM:1012110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4326,authorizes,OPR:4326:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4326:1,supportedBy,EVI:AP:4326,MR-SUP-OPR,derived,
+OPR:4557:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4557,authorizes,OPR:4557:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4557:1,supportedBy,EVI:AP:4557,MR-SUP-OPR,derived,
+OPR:4567:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4567,authorizes,OPR:4567:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4567:1,supportedBy,EVI:AP:4567,MR-SUP-OPR,derived,
+OPR:4574:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4574,authorizes,OPR:4574:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4574:1,supportedBy,EVI:AP:4574,MR-SUP-OPR,derived,
+OPR:4602:1,performedOnDam,DAM:1012110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4602,authorizes,OPR:4602:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4602:1,supportedBy,EVI:AP:4602,MR-SUP-OPR,derived,
+OPR:4668:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4668,authorizes,OPR:4668:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4668:1,supportedBy,EVI:AP:4668,MR-SUP-OPR,derived,
+OPR:4669:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4669,authorizes,OPR:4669:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4669:1,supportedBy,EVI:AP:4669,MR-SUP-OPR,derived,
+OPR:4728:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4728,authorizes,OPR:4728:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4728:1,supportedBy,EVI:AP:4728,MR-SUP-OPR,derived,
+OPR:4770:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4770,authorizes,OPR:4770:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4770:1,supportedBy,EVI:AP:4770,MR-SUP-OPR,derived,
+OPR:4771:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4771,authorizes,OPR:4771:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4771:1,supportedBy,EVI:AP:4771,MR-SUP-OPR,derived,
+OPR:4826:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4826,authorizes,OPR:4826:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4826:1,supportedBy,EVI:AP:4826,MR-SUP-OPR,derived,
+OPR:4836:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4836,authorizes,OPR:4836:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4836:1,supportedBy,EVI:AP:4836,MR-SUP-OPR,derived,
+OPR:4858:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4858,authorizes,OPR:4858:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4858:1,supportedBy,EVI:AP:4858,MR-SUP-OPR,derived,
+OPR:4964:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:4964,authorizes,OPR:4964:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:4964:1,supportedBy,EVI:AP:4964,MR-SUP-OPR,derived,
+OPR:5009:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5009,authorizes,OPR:5009:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5009:1,supportedBy,EVI:AP:5009,MR-SUP-OPR,derived,
+OPR:5148:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5148,authorizes,OPR:5148:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5148:1,supportedBy,EVI:AP:5148,MR-SUP-OPR,derived,
+OPR:5154:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5154,authorizes,OPR:5154:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5154:1,supportedBy,EVI:AP:5154,MR-SUP-OPR,derived,
+OPR:5165:1,performedOnDam,DAM:1003110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5165,authorizes,OPR:5165:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5165:1,supportedBy,EVI:AP:5165,MR-SUP-OPR,derived,
+OPR:5166:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5166,authorizes,OPR:5166:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5166:1,supportedBy,EVI:AP:5166,MR-SUP-OPR,derived,
+OPR:5233:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5233,authorizes,OPR:5233:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5233:1,supportedBy,EVI:AP:5233,MR-SUP-OPR,derived,
+OPR:5342:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5342,authorizes,OPR:5342:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5342:1,supportedBy,EVI:AP:5342,MR-SUP-OPR,derived,
+OPR:5344:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5344,authorizes,OPR:5344:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5344:1,supportedBy,EVI:AP:5344,MR-SUP-OPR,derived,
+OPR:5347:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5347,authorizes,OPR:5347:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5347:1,supportedBy,EVI:AP:5347,MR-SUP-OPR,derived,
+OPR:5473:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5473,authorizes,OPR:5473:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5473:1,supportedBy,EVI:AP:5473,MR-SUP-OPR,derived,
+OPR:5646:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5646,authorizes,OPR:5646:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5646:1,supportedBy,EVI:AP:5646,MR-SUP-OPR,derived,
+OPR:5711:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5711,authorizes,OPR:5711:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5711:1,supportedBy,EVI:AP:5711,MR-SUP-OPR,derived,
+OPR:5712:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5712,authorizes,OPR:5712:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5712:1,supportedBy,EVI:AP:5712,MR-SUP-OPR,derived,
+OPR:5844:1,performedOnDam,DAM:1006110,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5844,authorizes,OPR:5844:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5844:1,supportedBy,EVI:AP:5844,MR-SUP-OPR,derived,
+OPR:5848:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
+APR:5848,authorizes,OPR:5848:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
+OPR:5848:1,supportedBy,EVI:AP:5848,MR-SUP-OPR,derived,
+CRI:CR-01,appliesToDam,DAM:1012110,MR-CRI-DAM,name-match,별표3 시설명 일치(코드 없음)
+CRI:CR-01,supportedBy,EVI:LAW:별표3,MR-SUP-CRI,real,
+CRI:CR-02,appliesToDam,DAM:1003110,MR-CRI-DAM,name-match,별표3 시설명 일치(코드 없음)
+CRI:CR-02,supportedBy,EVI:LAW:별표3,MR-SUP-CRI,real,
+CRI:CR-03,appliesToDam,DAM:1006110,MR-CRI-DAM,name-match,별표3 시설명 일치(코드 없음)
+CRI:CR-03,supportedBy,EVI:LAW:별표3,MR-SUP-CRI,real,

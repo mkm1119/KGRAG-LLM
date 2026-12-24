@@ -1,0 +1,948 @@
+﻿entity_id,property,value,datatype
+DAM:1003110,damName,충주댐,string
+DAM:1003110,damType,다목적댐,string
+DAM:1012110,damName,소양강댐,string
+DAM:1012110,damType,다목적댐,string
+DAM:1006110,damName,횡성댐,string
+DAM:1006110,damType,다목적댐,string
+DAM:1001210,damName,광동댐,string
+DAM:1001210,damType,용수댐,string
+EVI:KW:1003110,sourceTitle,K-water MyWater 수문 시간자료,string
+EVI:KW:1003110,sourceType,측정자료,string
+EVI:KW:1003110,sourceLocator,DAM_CD=1003110 충주댐 시간별 자료,string
+EVI:KW:1012110,sourceTitle,K-water MyWater 수문 시간자료,string
+EVI:KW:1012110,sourceType,측정자료,string
+EVI:KW:1012110,sourceLocator,DAM_CD=1012110 소양강댐 시간별 자료,string
+EVI:KW:1006110,sourceTitle,K-water MyWater 수문 시간자료,string
+EVI:KW:1006110,sourceType,측정자료,string
+EVI:KW:1006110,sourceLocator,DAM_CD=1006110 횡성댐 시간별 자료,string
+EVI:KW:1001210,sourceTitle,K-water MyWater 수문 시간자료,string
+EVI:KW:1001210,sourceType,측정자료,string
+EVI:KW:1001210,sourceLocator,DAM_CD=1001210 광동댐 시간별 자료,string
+EVI:LAW:별표3,sourceTitle,"댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)",string
+EVI:LAW:별표3,sourceType,규정,string
+EVI:LAW:별표3,sourceLocator,별표 3,string
+HMS:1003110:수위,variableType,수위,string
+HMS:1003110:수위,stationCode,1003110,string
+HMS:1003110:저수량,variableType,저수량,string
+HMS:1003110:저수량,stationCode,1003110,string
+HMS:1003110:강우량,variableType,강우량,string
+HMS:1003110:강우량,stationCode,1003110,string
+HMS:1003110:유입량,variableType,유입량,string
+HMS:1003110:유입량,stationCode,1003110,string
+HMS:1003110:총방류량,variableType,총방류량,string
+HMS:1003110:총방류량,stationCode,1003110,string
+HMS:1003110:저수율,variableType,저수율,string
+HMS:1003110:저수율,stationCode,1003110,string
+HMS:1012110:수위,variableType,수위,string
+HMS:1012110:수위,stationCode,1012110,string
+HMS:1012110:저수량,variableType,저수량,string
+HMS:1012110:저수량,stationCode,1012110,string
+HMS:1012110:강우량,variableType,강우량,string
+HMS:1012110:강우량,stationCode,1012110,string
+HMS:1012110:유입량,variableType,유입량,string
+HMS:1012110:유입량,stationCode,1012110,string
+HMS:1012110:총방류량,variableType,총방류량,string
+HMS:1012110:총방류량,stationCode,1012110,string
+HMS:1012110:저수율,variableType,저수율,string
+HMS:1012110:저수율,stationCode,1012110,string
+HMS:1006110:수위,variableType,수위,string
+HMS:1006110:수위,stationCode,1006110,string
+HMS:1006110:저수량,variableType,저수량,string
+HMS:1006110:저수량,stationCode,1006110,string
+HMS:1006110:강우량,variableType,강우량,string
+HMS:1006110:강우량,stationCode,1006110,string
+HMS:1006110:유입량,variableType,유입량,string
+HMS:1006110:유입량,stationCode,1006110,string
+HMS:1006110:총방류량,variableType,총방류량,string
+HMS:1006110:총방류량,stationCode,1006110,string
+HMS:1006110:저수율,variableType,저수율,string
+HMS:1006110:저수율,stationCode,1006110,string
+HMS:1001210:수위,variableType,수위,string
+HMS:1001210:수위,stationCode,1001210,string
+HMS:1001210:저수량,variableType,저수량,string
+HMS:1001210:저수량,stationCode,1001210,string
+HMS:1001210:강우량,variableType,강우량,string
+HMS:1001210:강우량,stationCode,1001210,string
+HMS:1001210:유입량,variableType,유입량,string
+HMS:1001210:유입량,stationCode,1001210,string
+HMS:1001210:총방류량,variableType,총방류량,string
+HMS:1001210:총방류량,stationCode,1001210,string
+HMS:1001210:저수율,variableType,저수율,string
+HMS:1001210:저수율,stationCode,1001210,string
+APR:291,approvalTime,2010-09-10,date
+APR:291,approvalContent,방류시작 2010-09-10 17:00; 방류종료 2010-09-11 16:00; 접수방류량 100㎥/s; 비고: 9.11 16:00 수문방류종료,string
+EVI:AP:291,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:291,sourceType,승인자료,string
+EVI:AP:291,sourceLocator,순차번호 291,string
+APR:407,approvalTime,2010-09-20,date
+APR:407,approvalContent,방류시작 2010-09-20 17:50; 접수방류량 40㎥/s; 비고: 10cms 증,string
+EVI:AP:407,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:407,sourceType,승인자료,string
+EVI:AP:407,sourceLocator,순차번호 407,string
+APR:431,approvalTime,2010-09-22,date
+APR:431,approvalContent,방류시작 2010-09-22 15:00; 접수방류량 2000㎥/s,string
+EVI:AP:431,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:431,sourceType,승인자료,string
+EVI:AP:431,sourceLocator,순차번호 431,string
+APR:490,approvalTime,2011-06-24,date
+APR:490,approvalContent,방류시작 2011-06-24 18:00; 접수방류량 100㎥/s; 비고: 수문방류 승인,string
+EVI:AP:490,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:490,sourceType,승인자료,string
+EVI:AP:490,sourceLocator,순차번호 490,string
+APR:521,approvalTime,2011-06-27,date
+APR:521,approvalContent,방류시작 2011-06-27 18:00; 접수방류량 2000㎥/s; 비고: (실제방류는 20시부터),string
+EVI:AP:521,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:521,sourceType,승인자료,string
+EVI:AP:521,sourceLocator,순차번호 521,string
+APR:592,approvalTime,2011-07-01,date
+APR:592,approvalContent,방류시작 2011-07-01 18:00; 접수방류량 2000㎥/s; 비고: (실제 방류는 19시부터),string
+EVI:AP:592,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:592,sourceType,승인자료,string
+EVI:AP:592,sourceLocator,순차번호 592,string
+APR:615,approvalTime,2011-07-03,date
+APR:615,approvalContent,방류시작 2011-07-04 06:00; 접수방류량 3000㎥/s; 비고: 이내 증가방류,string
+EVI:AP:615,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:615,sourceType,승인자료,string
+EVI:AP:615,sourceLocator,순차번호 615,string
+APR:630,approvalTime,2011-07-04,date
+APR:630,approvalContent,방류시작 2011-07-04 10:00; 접수방류량 100㎥/s; 비고: 수문조작에 의한 방류,string
+EVI:AP:630,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:630,sourceType,승인자료,string
+EVI:AP:630,sourceLocator,순차번호 630,string
+APR:644,approvalTime,2011-07-05,date
+APR:644,approvalContent,"방류시작 2011-07-05 17:00; 접수방류량 4000㎥/s; 비고: (증가방류 1,000 ㎥/s)",string
+EVI:AP:644,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:644,sourceType,승인자료,string
+EVI:AP:644,sourceLocator,순차번호 644,string
+APR:833,approvalTime,2011-07-27,date
+APR:833,approvalContent,방류시작 2011-07-27 10:00; 접수방류량 1500㎥/s,string
+EVI:AP:833,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:833,sourceType,승인자료,string
+EVI:AP:833,sourceLocator,순차번호 833,string
+APR:834,approvalTime,2011-07-27,date
+APR:834,approvalContent,방류시작 2011-07-27 14:00; 접수방류량 100㎥/s,string
+EVI:AP:834,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:834,sourceType,승인자료,string
+EVI:AP:834,sourceLocator,순차번호 834,string
+APR:862,approvalTime,2011-07-27,date
+APR:862,approvalContent,방류시작 2011-07-28 00:00; 접수방류량 200㎥/s; 비고: (승인량내에서 탄력적 증가방류),string
+EVI:AP:862,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:862,sourceType,승인자료,string
+EVI:AP:862,sourceLocator,순차번호 862,string
+APR:1122,approvalTime,2011-08-17,date
+APR:1122,approvalContent,방류시작 2011-08-17 17:00; 접수방류량 50㎥/s; 비고: 이내 방류,string
+EVI:AP:1122,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1122,sourceType,승인자료,string
+EVI:AP:1122,sourceLocator,순차번호 1122,string
+APR:1123,approvalTime,2011-08-17,date
+APR:1123,approvalContent,방류시작 2011-08-17 18:00; 접수방류량 1300㎥/s; 비고: 이내 점증방류,string
+EVI:AP:1123,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1123,sourceType,승인자료,string
+EVI:AP:1123,sourceLocator,순차번호 1123,string
+APR:1134,approvalTime,2011-08-18,date
+APR:1134,approvalContent,방류시작 2011-08-18 17:00; 접수방류량 1500㎥/s; 비고: (증가방류 200 ㎥/s),string
+EVI:AP:1134,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1134,sourceType,승인자료,string
+EVI:AP:1134,sourceLocator,순차번호 1134,string
+APR:1394,approvalTime,2012-08-24,date
+APR:1394,approvalContent,방류시작 2012-08-24 15:00; 접수방류량 2000㎥/s; 비고: 이내 탄력적 조정,string
+EVI:AP:1394,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1394,sourceType,승인자료,string
+EVI:AP:1394,sourceLocator,순차번호 1394,string
+APR:1395,approvalTime,2012-08-24,date
+APR:1395,approvalContent,방류시작 2012-08-24 15:00; 접수방류량 100㎥/s; 비고: 방류 시간 정정,string
+EVI:AP:1395,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1395,sourceType,승인자료,string
+EVI:AP:1395,sourceLocator,순차번호 1395,string
+APR:1472,approvalTime,2012-09-14,date
+APR:1472,approvalContent,방류시작 2012-09-14 17:00; 접수방류량 2000㎥/s; 비고: 이내 탄력적 방류,string
+EVI:AP:1472,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1472,sourceType,승인자료,string
+EVI:AP:1472,sourceLocator,순차번호 1472,string
+APR:1473,approvalTime,2012-09-14,date
+APR:1473,approvalContent,방류시작 2012-09-14 17:00; 접수방류량 150㎥/s; 비고: 이내 탄력적 방류,string
+EVI:AP:1473,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1473,sourceType,승인자료,string
+EVI:AP:1473,sourceLocator,순차번호 1473,string
+APR:1609,approvalTime,2013-07-13,date
+APR:1609,approvalContent,방류시작 2013-07-13 13:00; 접수방류량 100㎥/s; 비고: 이내 탄력적 방류,string
+EVI:AP:1609,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1609,sourceType,승인자료,string
+EVI:AP:1609,sourceLocator,순차번호 1609,string
+APR:1698,approvalTime,2013-07-15,date
+APR:1698,approvalContent,방류시작 2013-07-15 08:00; 접수방류량 300㎥/s,string
+EVI:AP:1698,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1698,sourceType,승인자료,string
+EVI:AP:1698,sourceLocator,순차번호 1698,string
+APR:1699,approvalTime,2013-07-15,date
+APR:1699,approvalContent,방류시작 2013-07-15 13:00; 접수방류량 500㎥/s,string
+EVI:AP:1699,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1699,sourceType,승인자료,string
+EVI:AP:1699,sourceLocator,순차번호 1699,string
+APR:1716,approvalTime,2013-07-15,date
+APR:1716,approvalContent,방류시작 2013-07-15 15:40; 접수방류량 800㎥/s; 비고: 이내 변경승인(기존 500 ㎥/s),string
+EVI:AP:1716,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:1716,sourceType,승인자료,string
+EVI:AP:1716,sourceLocator,순차번호 1716,string
+APR:2022,approvalTime,2013-07-22,date
+APR:2022,approvalContent,방류시작 2013-07-22 16:00; 접수방류량 100㎥/s,string
+EVI:AP:2022,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2022,sourceType,승인자료,string
+EVI:AP:2022,sourceLocator,순차번호 2022,string
+APR:2248,approvalTime,2016-07-04,date
+APR:2248,approvalContent,방류시작 2016-07-04 18:00; 방류종료 2016-07-11 14:00; 접수방류량 200㎥/s,string
+EVI:AP:2248,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2248,sourceType,승인자료,string
+EVI:AP:2248,sourceLocator,순차번호 2248,string
+APR:2249,approvalTime,2016-07-04,date
+APR:2249,approvalContent,방류시작 2016-07-04 18:40; 방류종료 2016-07-11 14:00; 접수방류량 200㎥/s,string
+EVI:AP:2249,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2249,sourceType,승인자료,string
+EVI:AP:2249,sourceLocator,순차번호 2249,string
+APR:2250,approvalTime,2016-07-04,date
+APR:2250,approvalContent,방류시작 2016-07-04 18:00; 방류종료 2016-07-11 14:00; 접수방류량 200㎥/s,string
+EVI:AP:2250,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2250,sourceType,승인자료,string
+EVI:AP:2250,sourceLocator,순차번호 2250,string
+APR:2357,approvalTime,2016-07-15,date
+APR:2357,approvalContent,방류시작 2016-07-16 12:00; 방류종료 2016-07-19 16:00; 접수방류량 100㎥/s; 비고: (초기수문방류 100㎥/s),string
+EVI:AP:2357,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2357,sourceType,승인자료,string
+EVI:AP:2357,sourceLocator,순차번호 2357,string
+APR:2377,approvalTime,2016-08-28,date
+APR:2377,approvalContent,방류시작 2016-08-29 00:00; 방류종료 2016-09-02 15:00; 접수방류량 100㎥/s; 비고: (초기수문방류 100㎥/s),string
+EVI:AP:2377,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2377,sourceType,승인자료,string
+EVI:AP:2377,sourceLocator,순차번호 2377,string
+APR:2383,approvalTime,2016-09-30,date
+APR:2383,approvalContent,방류시작 2016-10-02 17:00; 접수방류량 200㎥/s; 비고: 이내 탄력적 방류,string
+EVI:AP:2383,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2383,sourceType,승인자료,string
+EVI:AP:2383,sourceLocator,순차번호 2383,string
+APR:2401,approvalTime,2017-07-04,date
+APR:2401,approvalContent,방류시작 2017-07-04 06:00; 접수방류량 100㎥/s; 비고: (초기수문방류 100㎥/s),string
+EVI:AP:2401,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2401,sourceType,승인자료,string
+EVI:AP:2401,sourceLocator,순차번호 2401,string
+APR:2463,approvalTime,2017-07-11,date
+APR:2463,approvalContent,방류시작 2017-07-11 09:00; 방류종료 2017-07-17 17:00; 접수방류량 200㎥/s; 비고: (초기수문방류 200㎥/s),string
+EVI:AP:2463,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2463,sourceType,승인자료,string
+EVI:AP:2463,sourceLocator,순차번호 2463,string
+APR:2557,approvalTime,2017-07-21,date
+APR:2557,approvalContent,방류시작 2017-07-21 19:00; 방류종료 2017-07-28 17:00; 접수방류량 100㎥/s; 비고: (초기수문방류 100㎥/s),string
+EVI:AP:2557,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2557,sourceType,승인자료,string
+EVI:AP:2557,sourceLocator,순차번호 2557,string
+APR:2705,approvalTime,2017-08-16,date
+APR:2705,approvalContent,방류시작 2017-08-16 16:00; 접수방류량 100㎥/s; 비고: (초기수문방류 100㎥/s),string
+EVI:AP:2705,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2705,sourceType,승인자료,string
+EVI:AP:2705,sourceLocator,순차번호 2705,string
+APR:2761,approvalTime,2017-08-23,date
+APR:2761,approvalContent,방류시작 2017-08-23 17:00; 방류종료 2017-08-31 17:00; 접수방류량 100㎥/s; 비고: 100㎥/s(발전방류포함)이내 탄력적 방류,string
+EVI:AP:2761,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2761,sourceType,승인자료,string
+EVI:AP:2761,sourceLocator,순차번호 2761,string
+APR:2762,approvalTime,2017-08-23,date
+APR:2762,approvalContent,방류시작 2017-08-23 17:00; 방류종료 2017-08-31 17:00; 접수방류량 100㎥/s; 비고: 최대 100㎥/s(자연월류 미포함)이내 탄력적 방류,string
+EVI:AP:2762,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2762,sourceType,승인자료,string
+EVI:AP:2762,sourceLocator,순차번호 2762,string
+APR:2805,approvalTime,2017-08-24,date
+APR:2805,approvalContent,방류시작 2017-08-25 14:00; 방류종료 2017-08-27 17:00; 접수방류량 1500㎥/s; 비고: 최대 1500㎥/s(발전방류 포함)이내 탄력적 방류 (초기 1000㎥/s이내 방류),string
+EVI:AP:2805,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2805,sourceType,승인자료,string
+EVI:AP:2805,sourceLocator,순차번호 2805,string
+APR:2806,approvalTime,2017-08-24,date
+APR:2806,approvalContent,방류시작 2017-08-25 14:00; 방류종료 2017-08-27 17:00; 접수방류량 2000㎥/s; 비고: 최대 2000㎥/s(발전방류 포함)이내 탄력적방류(초기 1500 ㎥/s이내 방류),string
+EVI:AP:2806,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2806,sourceType,승인자료,string
+EVI:AP:2806,sourceLocator,순차번호 2806,string
+APR:2857,approvalTime,2017-08-27,date
+APR:2857,approvalContent,방류시작 2017-08-25 14:00; 방류종료 2017-08-28 12:00; 접수방류량 1500㎥/s; 비고: 최대 1500㎥/s(발전방류포함) 이내 탄력적 방류(기간연장),string
+EVI:AP:2857,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2857,sourceType,승인자료,string
+EVI:AP:2857,sourceLocator,순차번호 2857,string
+APR:2919,approvalTime,2017-08-24,date
+APR:2919,approvalContent,방류시작 2017-08-23 17:00; 방류종료 2017-08-31 17:00; 접수방류량 200㎥/s; 비고: (증가방류 100㎥/s) 최대 200㎥/s(발전방류 포함)이내 탄력적 방류,string
+EVI:AP:2919,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:2919,sourceType,승인자료,string
+EVI:AP:2919,sourceLocator,순차번호 2919,string
+APR:3048,approvalTime,2018-06-29,date
+APR:3048,approvalContent,방류시작 2018-06-29 16:30; 방류종료 2018-07-06 00:00; 접수방류량 100㎥/s; 비고: 100㎥/s이내 탄력적 방류(발전방류 포함),string
+EVI:AP:3048,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3048,sourceType,승인자료,string
+EVI:AP:3048,sourceLocator,순차번호 3048,string
+APR:3052,approvalTime,2018-06-29,date
+APR:3052,approvalContent,방류시작 2018-06-30 12:00; 방류종료 2018-07-06 12:00; 접수방류량 100㎥/s; 비고: 최대 100㎥/s이내 탄력적 방류(여수로 자연월류량 제외),string
+EVI:AP:3052,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3052,sourceType,승인자료,string
+EVI:AP:3052,sourceLocator,순차번호 3052,string
+APR:3092,approvalTime,2018-07-06,date
+APR:3092,approvalContent,방류시작 2018-07-06 12:00; 방류종료 2018-07-11 00:00; 접수방류량 100㎥/s; 비고: (기간연장 승인) 최대 100㎥/s이내 탄력적 방류(여수로 자연월류량 제외),string
+EVI:AP:3092,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3092,sourceType,승인자료,string
+EVI:AP:3092,sourceLocator,순차번호 3092,string
+APR:3110,approvalTime,2018-08-23,date
+APR:3110,approvalContent,방류시작 2018-08-23 22:00; 접수방류량 300㎥/s; 비고: 최대 300㎥/s이내 탄력적 방류(여수로 자연월류량 제외),string
+EVI:AP:3110,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3110,sourceType,승인자료,string
+EVI:AP:3110,sourceLocator,순차번호 3110,string
+APR:3149,approvalTime,2018-08-29,date
+APR:3149,approvalContent,방류시작 2018-08-23 22:00; 방류종료 2018-09-01 00:00; 접수방류량 300㎥/s,string
+EVI:AP:3149,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3149,sourceType,승인자료,string
+EVI:AP:3149,sourceLocator,순차번호 3149,string
+APR:3200,approvalTime,2018-08-31,date
+APR:3200,approvalContent,방류시작 2018-08-31 18:00; 방류종료 2018-09-08 00:00; 접수방류량 100㎥/s; 비고: (당초) 300㎥/s (변경) 100㎥/s이내 탄력적 방류,string
+EVI:AP:3200,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3200,sourceType,승인자료,string
+EVI:AP:3200,sourceLocator,순차번호 3200,string
+APR:3236,approvalTime,2018-09-04,date
+APR:3236,approvalContent,방류시작 2018-09-05 14:00; 방류종료 2018-09-10 14:00; 접수방류량 1500㎥/s; 비고: 최대 1500㎥/s이내 탄력적 방류(발전방류 포함),string
+EVI:AP:3236,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3236,sourceType,승인자료,string
+EVI:AP:3236,sourceLocator,순차번호 3236,string
+APR:3255,approvalTime,2018-10-04,date
+APR:3255,approvalContent,방류시작 2018-10-05 10:00; 방류종료 2018-10-11 00:00; 접수방류량 450㎥/s; 비고: 최대 450㎥/s이내 탄력적 방류(여수로 자연월류량 제외),string
+EVI:AP:3255,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3255,sourceType,승인자료,string
+EVI:AP:3255,sourceLocator,순차번호 3255,string
+APR:3289,approvalTime,2019-06-20,date
+APR:3289,approvalContent,방류시작 2019-06-20 18:00; 방류종료 2019-06-22 00:00; 접수방류량 10㎥/s; 비고: 10㎥/s 이내 탄력적 방류(초기수문방류),string
+EVI:AP:3289,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3289,sourceType,승인자료,string
+EVI:AP:3289,sourceLocator,순차번호 3289,string
+APR:3290,approvalTime,2019-07-19,date
+APR:3290,approvalContent,방류시작 2019-07-19 13:00; 방류종료 2019-07-22 14:00; 접수방류량 80㎥/s,string
+EVI:AP:3290,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3290,sourceType,승인자료,string
+EVI:AP:3290,sourceLocator,순차번호 3290,string
+APR:3330,approvalTime,2019-08-05,date
+APR:3330,approvalContent,방류시작 2019-08-06 14:00; 방류종료 2019-08-08 18:00; 접수방류량 80㎥/s,string
+EVI:AP:3330,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3330,sourceType,승인자료,string
+EVI:AP:3330,sourceLocator,순차번호 3330,string
+APR:3338,approvalTime,2019-08-14,date
+APR:3338,approvalContent,방류시작 2019-08-14 17:00; 방류종료 2019-08-17 12:00; 접수방류량 80㎥/s,string
+EVI:AP:3338,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3338,sourceType,승인자료,string
+EVI:AP:3338,sourceLocator,순차번호 3338,string
+APR:3339,approvalTime,2019-09-03,date
+APR:3339,approvalContent,방류시작 2019-09-03 21:00; 방류종료 2019-09-09 10:00; 접수방류량 80㎥/s; 비고: (최대 80㎥/s 이내 탄력적 방류),string
+EVI:AP:3339,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3339,sourceType,승인자료,string
+EVI:AP:3339,sourceLocator,순차번호 3339,string
+APR:3361,approvalTime,2019-09-20,date
+APR:3361,approvalContent,방류시작 2019-09-20 16:00; 접수방류량 100㎥/s; 비고: (최대 100㎥/s 이내 탄력적 방류),string
+EVI:AP:3361,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3361,sourceType,승인자료,string
+EVI:AP:3361,sourceLocator,순차번호 3361,string
+APR:3365,approvalTime,2019-09-22,date
+APR:3365,approvalContent,방류시작 2019-09-20 16:00; 방류종료 2019-09-24 11:00; 접수방류량 400㎥/s; 비고: (변경승인) 100㎥/s → 400㎥/s,string
+EVI:AP:3365,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3365,sourceType,승인자료,string
+EVI:AP:3365,sourceLocator,순차번호 3365,string
+APR:3367,approvalTime,2019-10-02,date
+APR:3367,approvalContent,방류시작 2019-10-02 13:00; 방류종료 2019-10-05 11:00; 접수방류량 300㎥/s; 비고: (최대 300㎥/s 이내 탄력적 방류),string
+EVI:AP:3367,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3367,sourceType,승인자료,string
+EVI:AP:3367,sourceLocator,순차번호 3367,string
+APR:3418,approvalTime,2020-06-29,date
+APR:3418,approvalContent,방류시작 2020-06-29 18:00; 방류종료 2020-07-01 09:00; 접수방류량 120㎥/s; 비고: (최대 120㎥/s 이내 탄력적 방류),string
+EVI:AP:3418,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3418,sourceType,승인자료,string
+EVI:AP:3418,sourceLocator,순차번호 3418,string
+APR:3438,approvalTime,2020-07-23,date
+APR:3438,approvalContent,방류시작 2020-07-23 16:30; 방류종료 2020-07-27 12:00; 접수방류량 150㎥/s; 비고: 최대 150 ㎥/s 이내 탄력적 방류 시행,string
+EVI:AP:3438,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3438,sourceType,승인자료,string
+EVI:AP:3438,sourceLocator,순차번호 3438,string
+APR:3453,approvalTime,2020-07-27,date
+APR:3453,approvalContent,"방류시작 2020-07-23 16:30; 방류종료 2020-07-31 12:00; 접수방류량 150㎥/s; 비고: 광동댐 수문방류 변경(방류기간연장) 승인. 당초: 7.23 16:30~7.27 12:00, 변경: 7.23 16:30~7.31 12:00",string
+EVI:AP:3453,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3453,sourceType,승인자료,string
+EVI:AP:3453,sourceLocator,순차번호 3453,string
+APR:3492,approvalTime,2020-08-02,date
+APR:3492,approvalContent,방류시작 2020-08-02 18:00; 방류종료 2020-08-12 18:00; 접수방류량 3000㎥/s,string
+EVI:AP:3492,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3492,sourceType,승인자료,string
+EVI:AP:3492,sourceLocator,순차번호 3492,string
+APR:3531,approvalTime,2020-08-03,date
+APR:3531,approvalContent,방류시작 2020-08-03 16:00; 방류종료 2020-08-07 15:00; 접수방류량 100㎥/s; 비고: (증가방류이내100㎥/s),string
+EVI:AP:3531,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3531,sourceType,승인자료,string
+EVI:AP:3531,sourceLocator,순차번호 3531,string
+APR:3556,approvalTime,2020-08-04,date
+APR:3556,approvalContent,방류시작 2020-08-04 15:00; 방류종료 2020-08-15 00:00; 접수방류량 300㎥/s; 비고: 횡성댐 방류승인 최대 300㎥/s (강우상황에 따라 방류량 탄력 조절예정),string
+EVI:AP:3556,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3556,sourceType,승인자료,string
+EVI:AP:3556,sourceLocator,순차번호 3556,string
+APR:3590,approvalTime,2020-08-05,date
+APR:3590,approvalContent,방류시작 2020-08-05 15:00; 방류종료 2020-08-16 00:00; 접수방류량 3000㎥/s,string
+EVI:AP:3590,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3590,sourceType,승인자료,string
+EVI:AP:3590,sourceLocator,순차번호 3590,string
+APR:3606,approvalTime,2020-08-06,date
+APR:3606,approvalContent,방류시작 2020-08-02 18:00; 방류종료 2020-08-17 00:00; 접수방류량 7000㎥/s; 비고: 방류기간 (당초) 08/02 18:00 ~ 08/12 18:00 (변경) 08/02 18:00 ~ 08/16 24:00 방류량 (당초) 3000㎥/s (변경) 7000㎥/s,string
+EVI:AP:3606,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3606,sourceType,승인자료,string
+EVI:AP:3606,sourceLocator,순차번호 3606,string
+APR:3738,approvalTime,2020-08-12,date
+APR:3738,approvalContent,"방류시작 2020-08-05 15:00; 방류종료 2020-08-22 00:00; 접수방류량 3000㎥/s; 비고: 수문방류 변경승인(방류기간연장), 최대방류량내 탄력적 방류 방류기간 (당초) 08/05 15:00 ~ 08/16 00:00 (변경) 08/05 15:00 ~ 08/22 00:00",string
+EVI:AP:3738,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3738,sourceType,승인자료,string
+EVI:AP:3738,sourceLocator,순차번호 3738,string
+APR:3739,approvalTime,2020-08-12,date
+APR:3739,approvalContent,"방류시작 2020-08-06 06:00; 방류종료 2020-08-22 00:00; 접수방류량 7000㎥/s; 비고: 수문방류 변경승인(방류기간연장), 최대방류량내 탄력적 방류 방류기간 (당초) 08/06 06:00 ~ 08/17 00:00 (변경) 08/06 06:00 ~ 08/22 00:00",string
+EVI:AP:3739,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3739,sourceType,승인자료,string
+EVI:AP:3739,sourceLocator,순차번호 3739,string
+APR:3740,approvalTime,2020-08-12,date
+APR:3740,approvalContent,"방류시작 2020-08-04 15:00; 방류종료 2020-08-22 00:00; 접수방류량 300㎥/s; 비고: 수문방류 변경승인(방류기간연장), 최대방류량내 탄력적 방류 방류기간 (당초) 08/04 15:00 ~ 08/15 00:00 (변경) 08/04 15:00 ~ 08/22 00:00",string
+EVI:AP:3740,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3740,sourceType,승인자료,string
+EVI:AP:3740,sourceLocator,순차번호 3740,string
+APR:3755,approvalTime,2020-08-13,date
+APR:3755,approvalContent,방류시작 2020-08-03 16:00; 접수방류량 100㎥/s; 비고: 방류기간 (당초) 08/03 16:00 ~ 08/14 15:00 (변경) 08/03 16:00 ~ 08/21 15:00,string
+EVI:AP:3755,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3755,sourceType,승인자료,string
+EVI:AP:3755,sourceLocator,순차번호 3755,string
+APR:3829,approvalTime,2020-08-26,date
+APR:3829,approvalContent,방류시작 2020-08-26 16:00; 방류종료 2020-09-01 00:00; 접수방류량 50㎥/s; 비고: (발전방류 포함),string
+EVI:AP:3829,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3829,sourceType,승인자료,string
+EVI:AP:3829,sourceLocator,순차번호 3829,string
+APR:3830,approvalTime,2020-08-26,date
+APR:3830,approvalContent,방류시작 2020-08-26 19:00; 방류종료 2020-08-28 19:00; 접수방류량 70㎥/s; 비고: 광동댐 수문방류 승인,string
+EVI:AP:3830,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3830,sourceType,승인자료,string
+EVI:AP:3830,sourceLocator,순차번호 3830,string
+APR:3839,approvalTime,2020-08-29,date
+APR:3839,approvalContent,방류시작 2020-08-29 11:00; 방류종료 2020-09-05 00:00; 접수방류량 100㎥/s; 비고: (강우상황 고려 발전방류 포함 최대 100㎥/s 탄력방류),string
+EVI:AP:3839,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3839,sourceType,승인자료,string
+EVI:AP:3839,sourceLocator,순차번호 3839,string
+APR:3855,approvalTime,2020-09-01,date
+APR:3855,approvalContent,방류시작 2020-09-01 17:00; 방류종료 2020-09-04 17:00; 접수방류량 190㎥/s; 비고: (최대 190㎥/s 이내 탄력적 방류),string
+EVI:AP:3855,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3855,sourceType,승인자료,string
+EVI:AP:3855,sourceLocator,순차번호 3855,string
+APR:3864,approvalTime,2020-09-02,date
+APR:3864,approvalContent,방류시작 2020-08-29 11:00; 방류종료 2020-09-12 00:00; 접수방류량 300㎥/s; 비고: (횡성댐 수문방류 변경승인) 방류기간 (당초) 08/29 11:00 ~ 09/05 00:00 (변경) 08/29 11:00 ~ 09/12 00:00 방류량 (당초) 100㎥/s (변경) 300㎥/s,string
+EVI:AP:3864,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3864,sourceType,승인자료,string
+EVI:AP:3864,sourceLocator,순차번호 3864,string
+APR:3867,approvalTime,2020-09-02,date
+APR:3867,approvalContent,방류시작 2020-09-03 12:00; 방류종료 2020-09-12 00:00; 접수방류량 1000㎥/s; 비고: (소양강댐 수문방류 승인 최대 1000㎥/s),string
+EVI:AP:3867,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3867,sourceType,승인자료,string
+EVI:AP:3867,sourceLocator,순차번호 3867,string
+APR:3868,approvalTime,2020-09-02,date
+APR:3868,approvalContent,방류시작 2020-09-03 12:00; 방류종료 2020-09-12 00:00; 접수방류량 2000㎥/s; 비고: (충주댐 수문방류 승인 최대 2000㎥/s),string
+EVI:AP:3868,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3868,sourceType,승인자료,string
+EVI:AP:3868,sourceLocator,순차번호 3868,string
+APR:3870,approvalTime,2020-09-03,date
+APR:3870,approvalContent,방류시작 2020-09-03 07:00; 방류종료 2020-09-04 04:47; 접수방류량 400㎥/s; 비고: 방류기간 (당초) 09/01 17:00 ~ 09/04 17:00 (변경) 09/01 17:00 ~ 09/08 17:00 방류량 (당초) 190㎥/s (변경) 400㎥/s,string
+EVI:AP:3870,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3870,sourceType,승인자료,string
+EVI:AP:3870,sourceLocator,순차번호 3870,string
+APR:3963,approvalTime,2020-07-14,date
+APR:3963,approvalContent,방류시작 2020-07-14 13:30; 방류종료 2020-07-15 13:30; 접수방류량 50㎥/s; 비고: 광동댐수문방류,string
+EVI:AP:3963,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3963,sourceType,승인자료,string
+EVI:AP:3963,sourceLocator,순차번호 3963,string
+APR:3964,approvalTime,2020-08-07,date
+APR:3964,approvalContent,방류시작 2020-08-03 16:00; 방류종료 2020-08-14 15:00; 접수방류량 100㎥/s; 비고: 광동댐 기간연장,string
+EVI:AP:3964,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:3964,sourceType,승인자료,string
+EVI:AP:3964,sourceLocator,순차번호 3964,string
+APR:4000,approvalTime,2021-07-02,date
+APR:4000,approvalContent,방류시작 2021-07-03 14:00; 방류종료 2021-07-09 18:00; 접수방류량 100㎥/s,string
+EVI:AP:4000,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4000,sourceType,승인자료,string
+EVI:AP:4000,sourceLocator,순차번호 4000,string
+APR:4019,approvalTime,2021-07-09,date
+APR:4019,approvalContent,방류시작 2021-07-03 14:00; 방류종료 2021-07-16 18:00; 접수방류량 100㎥/s; 비고: 방류기간 정정 (당초) 07/03 14:00 ~ 07/09 18:00 (변경) 07/03 14:00 ~ 07/16 18:00 방류량 (변경없음) 100㎥/s,string
+EVI:AP:4019,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4019,sourceType,승인자료,string
+EVI:AP:4019,sourceLocator,순차번호 4019,string
+APR:4020,approvalTime,2021-07-09,date
+APR:4020,approvalContent,방류시작 2021-07-03 14:00; 방류종료 2021-10-16 18:00; 접수방류량 100㎥/s; 비고: 방류기간 오류 정정 방류기간 (당초) 07/03 14:00 ~ 07/09 18:00 (변경) 07/03 14:00 ~ 07/16 18:00 방류량 (변경없음) 100㎥/s,string
+EVI:AP:4020,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4020,sourceType,승인자료,string
+EVI:AP:4020,sourceLocator,순차번호 4020,string
+APR:4041,approvalTime,2021-08-08,date
+APR:4041,approvalContent,방류시작 2021-08-08 20:00; 방류종료 2021-08-16 18:00; 접수방류량 100㎥/s; 비고: 방류량 100㎥/s 이내 방류기간 8/8 20:00 ~ 8/16 18:00,string
+EVI:AP:4041,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4041,sourceType,승인자료,string
+EVI:AP:4041,sourceLocator,순차번호 4041,string
+APR:4042,approvalTime,2021-08-17,date
+APR:4042,approvalContent,방류시작 2021-08-18 01:00; 방류종료 2021-08-25 18:00; 접수방류량 150㎥/s,string
+EVI:AP:4042,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4042,sourceType,승인자료,string
+EVI:AP:4042,sourceLocator,순차번호 4042,string
+APR:4055,approvalTime,2021-08-30,date
+APR:4055,approvalContent,방류시작 2021-08-31 10:00; 방류종료 2021-09-08 18:00; 접수방류량 300㎥/s; 비고: (승인범위내 수문방류 탄력적 시행),string
+EVI:AP:4055,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4055,sourceType,승인자료,string
+EVI:AP:4055,sourceLocator,순차번호 4055,string
+APR:4060,approvalTime,2021-08-31,date
+APR:4060,approvalContent,"방류시작 2021-09-01 15:00; 방류종료 2021-09-10 18:00; 접수방류량 2000㎥/s; 비고: (최대 2,000㎥/s 이내 탄력방류)",string
+EVI:AP:4060,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4060,sourceType,승인자료,string
+EVI:AP:4060,sourceLocator,순차번호 4060,string
+APR:4064,approvalTime,2021-09-01,date
+APR:4064,approvalContent,방류시작 2021-09-01 15:00; 방류종료 2021-09-10 18:00; 접수방류량 0㎥/s; 비고: 충주댐 유역의 강우예보 변경에 따라 댐 수문방류를 미실시할 예정임을 알려드립니다.,string
+EVI:AP:4064,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4064,sourceType,승인자료,string
+EVI:AP:4064,sourceLocator,순차번호 4064,string
+APR:4232,approvalTime,2022-07-21,date
+APR:4232,approvalContent,방류시작 2022-07-21 18:00; 방류종료 2022-07-27 16:00; 접수방류량 50㎥/s; 비고: (초기수문방류 50㎥/s),string
+EVI:AP:4232,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4232,sourceType,승인자료,string
+EVI:AP:4232,sourceLocator,순차번호 4232,string
+APR:4268,approvalTime,2022-08-03,date
+APR:4268,approvalContent,방류시작 2022-08-03 16:00; 방류종료 2022-08-09 16:00; 접수방류량 50㎥/s; 비고: 횡성댐 수문방류 승인(최대 50㎥/s),string
+EVI:AP:4268,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4268,sourceType,승인자료,string
+EVI:AP:4268,sourceLocator,순차번호 4268,string
+APR:4300,approvalTime,2022-08-07,date
+APR:4300,approvalContent,"방류시작 2022-08-03 16:00; 방류종료 2022-08-16 18:00; 접수방류량 500㎥/s; 비고: (당초) 08.03 16:00~ 08:09 16:00, 50㎥/s이내, (변경) 08.03 16:00~ 08:16 18:00, 500㎥/s이내",string
+EVI:AP:4300,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4300,sourceType,승인자료,string
+EVI:AP:4300,sourceLocator,순차번호 4300,string
+APR:4301,approvalTime,2022-08-07,date
+APR:4301,approvalContent,방류시작 2022-08-08 18:00; 방류종료 2022-08-19 16:00; 접수방류량 5000㎥/s; 비고: 8.8~11 중부지방 집중호우 예보에 따른 충주댐 수문방류 승인,string
+EVI:AP:4301,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4301,sourceType,승인자료,string
+EVI:AP:4301,sourceLocator,순차번호 4301,string
+APR:4306,approvalTime,2022-08-08,date
+APR:4306,approvalContent,방류시작 2022-08-08 15:00; 방류종료 2022-08-14 16:00; 접수방류량 150㎥/s,string
+EVI:AP:4306,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4306,sourceType,승인자료,string
+EVI:AP:4306,sourceLocator,순차번호 4306,string
+APR:4326,approvalTime,2022-08-08,date
+APR:4326,approvalContent,방류시작 2022-08-09 12:00; 방류종료 2022-08-19 16:00; 접수방류량 2500㎥/s; 비고: 중부지방 집중호우에 따른 소양강댐 수문방류 승인(방류량은 기상상황에 따라 탄력적 조정 시행),string
+EVI:AP:4326,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4326,sourceType,승인자료,string
+EVI:AP:4326,sourceLocator,순차번호 4326,string
+APR:4356,approvalTime,2022-08-09,date
+APR:4356,approvalContent,"방류시작 2022-08-03 16:00; 방류종료 2022-08-16 18:00; 접수방류량 700㎥/s; 비고: 횡성댐 수문방류 변경승인 (방류기간: 8.3 16:00~8.16 18:00(변동없음), 방류량: (당초) 500㎥/s, (변경) 700㎥/s)",string
+EVI:AP:4356,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4356,sourceType,승인자료,string
+EVI:AP:4356,sourceLocator,순차번호 4356,string
+APR:4466,approvalTime,2022-08-12,date
+APR:4466,approvalContent,"방류시작 2022-08-08 15:00; 방류종료 2022-08-22 18:00; 접수방류량 150㎥/s; 비고: 기간연장 (당초) 8.8 15:00~ 8.14 16:00 (변경) 8.8 15:00 ~ 8.22 18:00 ), 방류량 변화없음",string
+EVI:AP:4466,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4466,sourceType,승인자료,string
+EVI:AP:4466,sourceLocator,순차번호 4466,string
+APR:4557,approvalTime,2022-08-29,date
+APR:4557,approvalContent,방류시작 2022-08-30 12:00; 방류종료 2022-09-08 18:00; 접수방류량 100㎥/s; 비고: 강수예보에 따른 횡성댐 수문방류(최대 100㎥/s 이내 탄력적 방류),string
+EVI:AP:4557,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4557,sourceType,승인자료,string
+EVI:AP:4557,sourceLocator,순차번호 4557,string
+APR:4567,approvalTime,2022-08-30,date
+APR:4567,approvalContent,방류시작 2022-08-30 17:00; 방류종료 2022-09-05 18:00; 접수방류량 50㎥/s,string
+EVI:AP:4567,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4567,sourceType,승인자료,string
+EVI:AP:4567,sourceLocator,순차번호 4567,string
+APR:4574,approvalTime,2022-09-02,date
+APR:4574,approvalContent,"방류시작 2022-09-03 15:00; 방류종료 2022-09-12 15:00; 접수방류량 3000㎥/s; 비고: 태풍 '힌남노' 북상에 따른 충주댐수문방류 승인(발전방류 포함 최대 3,000㎥/s)",string
+EVI:AP:4574,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4574,sourceType,승인자료,string
+EVI:AP:4574,sourceLocator,순차번호 4574,string
+APR:4578,approvalTime,2022-09-02,date
+APR:4578,approvalContent,방류시작 2022-08-30 17:00; 방류종료 2022-09-13 18:00; 접수방류량 300㎥/s; 비고: 제11호 태풍 '힌남노' 대비 수문방류 변경승인 (당초) 8.30 17:00 ~ 9.5. 18:00 (변경) 8.30 17:00 ~ 9.13 18:00 (당초) 50㎥/s (변경) 300㎥/s,string
+EVI:AP:4578,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4578,sourceType,승인자료,string
+EVI:AP:4578,sourceLocator,순차번호 4578,string
+APR:4583,approvalTime,2022-09-03,date
+APR:4583,approvalContent,"방류시작 2022-08-30 12:00; 방류종료 2022-09-13 18:00; 접수방류량 400㎥/s; 비고: (변경승인 (당초) 08.30. 12:00 ~ 09.05. 18:00, (변경) 08.30. 12:00 ~ 09.13. 18:00 / (당초) 100㎥/s, (변경) 400㎥/s)",string
+EVI:AP:4583,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4583,sourceType,승인자료,string
+EVI:AP:4583,sourceLocator,순차번호 4583,string
+APR:4602,approvalTime,2022-09-05,date
+APR:4602,approvalContent,"방류시작 2022-09-06 12:00; 방류종료 2022-09-13 18:00; 접수방류량 2000㎥/s; 비고: 제11호 태풍 '힌남노' 에 따른 홍수조절을 위해 소양강댐 수문방류 실시(최대 2,000㎥/s, 발전방류포함)",string
+EVI:AP:4602,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4602,sourceType,승인자료,string
+EVI:AP:4602,sourceLocator,순차번호 4602,string
+APR:4668,approvalTime,2022-09-07,date
+APR:4668,approvalContent,방류시작 2022-09-07 09:30; 방류종료 2022-09-08 09:30; 접수방류량 3700㎥/s; 비고: (감소방류 -700㎥/s),string
+EVI:AP:4668,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4668,sourceType,승인자료,string
+EVI:AP:4668,sourceLocator,순차번호 4668,string
+APR:4669,approvalTime,2022-09-07,date
+APR:4669,approvalContent,방류시작 2022-09-07 09:30; 방류종료 2022-09-08 09:30; 접수방류량 0㎥/s; 비고: 시스템 입력 오류로 광동댐 방류승인 취소,string
+EVI:AP:4669,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4669,sourceType,승인자료,string
+EVI:AP:4669,sourceLocator,순차번호 4669,string
+APR:4728,approvalTime,2022-10-06,date
+APR:4728,approvalContent,방류시작 2022-10-06 19:00; 방류종료 2022-10-11 18:00; 접수방류량 20㎥/s; 비고: 강원영동지방 강수에 따른 홍수조절을 위해 수문방류 승인,string
+EVI:AP:4728,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4728,sourceType,승인자료,string
+EVI:AP:4728,sourceLocator,순차번호 4728,string
+APR:4770,approvalTime,2023-06-29,date
+APR:4770,approvalContent,방류시작 2023-06-29 12:00; 방류종료 2023-07-07 18:00; 접수방류량 400㎥/s; 비고: (초기수문방류 100㎥/s),string
+EVI:AP:4770,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4770,sourceType,승인자료,string
+EVI:AP:4770,sourceLocator,순차번호 4770,string
+APR:4771,approvalTime,2023-06-29,date
+APR:4771,approvalContent,방류시작 2023-06-29 12:00; 방류종료 2023-07-07 18:00; 접수방류량 120㎥/s; 비고: (초기수문방류 50㎥/s),string
+EVI:AP:4771,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4771,sourceType,승인자료,string
+EVI:AP:4771,sourceLocator,순차번호 4771,string
+APR:4826,approvalTime,2023-07-10,date
+APR:4826,approvalContent,방류시작 2023-07-10 16:00; 방류종료 2023-07-20 18:00; 접수방류량 400㎥/s; 비고: (초기수문방류 100㎥/s),string
+EVI:AP:4826,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4826,sourceType,승인자료,string
+EVI:AP:4826,sourceLocator,순차번호 4826,string
+APR:4836,approvalTime,2023-07-11,date
+APR:4836,approvalContent,"방류시작 2023-07-11 16:00; 방류종료 2023-07-21 18:00; 접수방류량 2000㎥/s; 비고: (초기수문방류 1,000㎥/s)",string
+EVI:AP:4836,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4836,sourceType,승인자료,string
+EVI:AP:4836,sourceLocator,순차번호 4836,string
+APR:4858,approvalTime,2023-07-13,date
+APR:4858,approvalContent,방류시작 2023-07-13 16:00; 방류종료 2023-07-21 18:00; 접수방류량 150㎥/s; 비고: (초기수문방류 10㎥/s),string
+EVI:AP:4858,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4858,sourceType,승인자료,string
+EVI:AP:4858,sourceLocator,순차번호 4858,string
+APR:4859,approvalTime,2023-07-13,date
+APR:4859,approvalContent,"방류시작 2023-07-11 16:00; 방류종료 2023-07-25 18:00; 접수방류량 5000㎥/s; 비고: (변경승인 2,000㎥/s → 5,000㎥/s)",string
+EVI:AP:4859,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4859,sourceType,승인자료,string
+EVI:AP:4859,sourceLocator,순차번호 4859,string
+APR:4868,approvalTime,2023-07-13,date
+APR:4868,approvalContent,방류시작 2023-07-13 16:00; 방류종료 2023-07-21 18:00; 접수방류량 350㎥/s; 비고: (방류량 150㎥/s→350㎥/s 변경승인),string
+EVI:AP:4868,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4868,sourceType,승인자료,string
+EVI:AP:4868,sourceLocator,순차번호 4868,string
+APR:4910,approvalTime,2023-07-15,date
+APR:4910,approvalContent,방류시작 2023-07-11 16:00; 방류종료 2023-07-28 18:00; 접수방류량 9000㎥/s; 비고: 방류시작시간 정정 : 7.11 16:00 ~ 7.28 18:00,string
+EVI:AP:4910,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4910,sourceType,승인자료,string
+EVI:AP:4910,sourceLocator,순차번호 4910,string
+APR:4964,approvalTime,2023-08-08,date
+APR:4964,approvalContent,방류시작 2023-08-08 16:00; 방류종료 2023-08-18 18:00; 접수방류량 450㎥/s; 비고: (초기수문방류 10㎥/s),string
+EVI:AP:4964,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4964,sourceType,승인자료,string
+EVI:AP:4964,sourceLocator,순차번호 4964,string
+APR:4974,approvalTime,2023-08-09,date
+APR:4974,approvalContent,방류시작 2023-08-09 18:00; 방류종료 2023-08-18 18:00; 접수방류량 900㎥/s; 비고: (변경승인 450 → 900㎥/s),string
+EVI:AP:4974,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:4974,sourceType,승인자료,string
+EVI:AP:4974,sourceLocator,순차번호 4974,string
+APR:5009,approvalTime,2023-09-15,date
+APR:5009,approvalContent,방류시작 2023-09-16 13:00; 방류종료 2023-09-22 18:00; 접수방류량 80㎥/s,string
+EVI:AP:5009,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5009,sourceType,승인자료,string
+EVI:AP:5009,sourceLocator,순차번호 5009,string
+APR:5148,approvalTime,2024-07-04,date
+APR:5148,approvalContent,방류시작 2024-07-04 17:00; 방류종료 2024-07-06 18:00; 접수방류량 60㎥/s; 비고: (초기수문방류 20㎥/s),string
+EVI:AP:5148,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5148,sourceType,승인자료,string
+EVI:AP:5148,sourceLocator,순차번호 5148,string
+APR:5154,approvalTime,2024-07-08,date
+APR:5154,approvalContent,방류시작 2024-07-08 15:00; 방류종료 2024-07-13 12:00; 접수방류량 70㎥/s; 비고: (자연월류량 미포함),string
+EVI:AP:5154,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5154,sourceType,승인자료,string
+EVI:AP:5154,sourceLocator,순차번호 5154,string
+APR:5165,approvalTime,2024-07-09,date
+APR:5165,approvalContent,"방류시작 2024-07-09 15:00; 방류종료 2024-07-19 18:00; 접수방류량 1500㎥/s; 비고: (초기수문방류 1,500㎥/s 이내, 발전방류 포함)",string
+EVI:AP:5165,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5165,sourceType,승인자료,string
+EVI:AP:5165,sourceLocator,순차번호 5165,string
+APR:5166,approvalTime,2024-07-09,date
+APR:5166,approvalContent,"방류시작 2024-07-09 15:00; 방류종료 2024-07-19 18:00; 접수방류량 100㎥/s; 비고: (초기수문방류 100㎥/s 이내, 발전방류 포함)",string
+EVI:AP:5166,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5166,sourceType,승인자료,string
+EVI:AP:5166,sourceLocator,순차번호 5166,string
+APR:5233,approvalTime,2024-07-19,date
+APR:5233,approvalContent,방류시작 2024-07-19 15:00; 방류종료 2024-07-26 18:00; 접수방류량 120㎥/s; 비고: (초기수문방류 120㎥/s)(발전포함),string
+EVI:AP:5233,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5233,sourceType,승인자료,string
+EVI:AP:5233,sourceLocator,순차번호 5233,string
+APR:5277,approvalTime,2024-07-25,date
+APR:5277,approvalContent,"방류시작 2024-07-19 15:00; 방류종료 2024-08-02 18:00; 접수방류량 120㎥/s; 비고: (변경승인(방류량 변경없음, 방류기간 연장))",string
+EVI:AP:5277,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5277,sourceType,승인자료,string
+EVI:AP:5277,sourceLocator,순차번호 5277,string
+APR:5342,approvalTime,2024-09-19,date
+APR:5342,approvalContent,방류시작 2024-09-19 18:00; 방류종료 2024-09-24 18:00; 접수방류량 160㎥/s; 비고: (초기수문방류 30㎥/s),string
+EVI:AP:5342,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5342,sourceType,승인자료,string
+EVI:AP:5342,sourceLocator,순차번호 5342,string
+APR:5344,approvalTime,2024-09-20,date
+APR:5344,approvalContent,방류시작 2024-09-20 14:00; 방류종료 2024-09-27 14:00; 접수방류량 80㎥/s; 비고: (초기수문방류 50㎥/s),string
+EVI:AP:5344,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5344,sourceType,승인자료,string
+EVI:AP:5344,sourceLocator,순차번호 5344,string
+APR:5347,approvalTime,2024-09-20,date
+APR:5347,approvalContent,방류시작 2024-09-19 18:00; 방류종료 2024-09-24 18:00; 접수방류량 250㎥/s; 비고: (증가방류 +90㎥/s),string
+EVI:AP:5347,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5347,sourceType,승인자료,string
+EVI:AP:5347,sourceLocator,순차번호 5347,string
+APR:5473,approvalTime,2025-07-16,date
+APR:5473,approvalContent,방류시작 2025-07-17 14:00; 방류종료 2025-07-21 18:00; 접수방류량 70㎥/s; 비고: (자연월류량 미포함),string
+EVI:AP:5473,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5473,sourceType,승인자료,string
+EVI:AP:5473,sourceLocator,순차번호 5473,string
+APR:5646,approvalTime,2025-09-15,date
+APR:5646,approvalContent,"방류시작 2025-09-15 17:00; 방류종료 2025-09-18 18:00; 접수방류량 55㎥/s; 비고: (증가방류 50㎥/s 이내, 발전방류 포함)",string
+EVI:AP:5646,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5646,sourceType,승인자료,string
+EVI:AP:5646,sourceLocator,순차번호 5646,string
+APR:5651,approvalTime,2025-09-17,date
+APR:5651,approvalContent,방류시작 2025-09-15 17:00; 방류종료 2025-09-22 18:00; 접수방류량 55㎥/s; 비고: (방류기간 변경),string
+EVI:AP:5651,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5651,sourceType,승인자료,string
+EVI:AP:5651,sourceLocator,순차번호 5651,string
+APR:5682,approvalTime,2025-09-22,date
+APR:5682,approvalContent,"방류시작 2025-09-15 17:00; 방류종료 2025-09-26 18:00; 접수방류량 55㎥/s; 비고: (방류기간 변경, 최대방류량 54.7㎥/s 이내)",string
+EVI:AP:5682,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5682,sourceType,승인자료,string
+EVI:AP:5682,sourceLocator,순차번호 5682,string
+APR:5711,approvalTime,2025-10-13,date
+APR:5711,approvalContent,"방류시작 2025-10-13 16:00; 방류종료 2025-10-20 16:00; 접수방류량 70㎥/s; 비고: (최대방류량 70㎥/s 이내, 자연월류량 미포함)",string
+EVI:AP:5711,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5711,sourceType,승인자료,string
+EVI:AP:5711,sourceLocator,순차번호 5711,string
+APR:5712,approvalTime,2025-10-13,date
+APR:5712,approvalContent,방류시작 2025-10-13 16:00; 방류종료 2025-10-17 18:00; 접수방류량 52㎥/s; 비고: (최대방류량 52.0㎥/s 이내),string
+EVI:AP:5712,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5712,sourceType,승인자료,string
+EVI:AP:5712,sourceLocator,순차번호 5712,string
+APR:5844,approvalTime,2026-07-17,date
+APR:5844,approvalContent,방류시작 2026-07-18 15:00; 방류종료 2026-07-22 18:00; 접수방류량 125㎥/s; 비고: (최대방류량 124.66㎥/s 이내),string
+EVI:AP:5844,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5844,sourceType,승인자료,string
+EVI:AP:5844,sourceLocator,순차번호 5844,string
+APR:5848,approvalTime,2026-07-17,date
+APR:5848,approvalContent,"방류시작 2026-07-18 12:00; 방류종료 2026-07-25 18:00; 접수방류량 120㎥/s; 비고: (최대방류량 120㎥/s 이내, 자연월류량 미포함)",string
+EVI:AP:5848,sourceTitle,기후에너지환경부 한강홍수통제소 댐방류승인 정보,string
+EVI:AP:5848,sourceType,승인자료,string
+EVI:AP:5848,sourceLocator,순차번호 5848,string
+OPR:291:1,operationType,방류종료,string
+OPR:291:1,operationTime,2010-09-11T16:00,datetime
+OPR:407:1,operationType,증가방류,string
+OPR:407:1,operationTime,2010-09-20T17:50,datetime
+OPR:431:1,operationType,방류,string
+OPR:431:1,operationTime,2010-09-22T15:00,datetime
+OPR:490:1,operationType,방류,string
+OPR:490:1,operationTime,2011-06-24T18:00,datetime
+OPR:521:1,operationType,방류,string
+OPR:521:1,operationTime,2011-06-27T20:00,datetime
+OPR:592:1,operationType,방류,string
+OPR:592:1,operationTime,2011-07-01T19:00,datetime
+OPR:615:1,operationType,증가방류,string
+OPR:615:1,operationTime,2011-07-04T06:00,datetime
+OPR:630:1,operationType,방류,string
+OPR:630:1,operationTime,2011-07-04T10:00,datetime
+OPR:644:1,operationType,증가방류,string
+OPR:644:1,operationTime,2011-07-05T17:00,datetime
+OPR:833:1,operationType,방류,string
+OPR:833:1,operationTime,2011-07-27T10:00,datetime
+OPR:834:1,operationType,방류,string
+OPR:834:1,operationTime,2011-07-27T14:00,datetime
+OPR:862:1,operationType,증가방류,string
+OPR:862:1,operationTime,2011-07-28T00:00,datetime
+OPR:862:2,operationType,탄력적 방류,string
+OPR:862:2,operationTime,2011-07-28T00:00,datetime
+OPR:1122:1,operationType,방류,string
+OPR:1122:1,operationTime,2011-08-17T17:00,datetime
+OPR:1123:1,operationType,점진·점증방류,string
+OPR:1123:1,operationTime,2011-08-17T18:00,datetime
+OPR:1134:1,operationType,증가방류,string
+OPR:1134:1,operationTime,2011-08-18T17:00,datetime
+OPR:1394:1,operationType,탄력적 방류,string
+OPR:1394:1,operationTime,2012-08-24T15:00,datetime
+OPR:1472:1,operationType,탄력적 방류,string
+OPR:1472:1,operationTime,2012-09-14T17:00,datetime
+OPR:1473:1,operationType,탄력적 방류,string
+OPR:1473:1,operationTime,2012-09-14T17:00,datetime
+OPR:1609:1,operationType,탄력적 방류,string
+OPR:1609:1,operationTime,2013-07-13T13:00,datetime
+OPR:1698:1,operationType,방류,string
+OPR:1698:1,operationTime,2013-07-15T08:00,datetime
+OPR:1699:1,operationType,방류,string
+OPR:1699:1,operationTime,2013-07-15T13:00,datetime
+OPR:2022:1,operationType,방류,string
+OPR:2022:1,operationTime,2013-07-22T16:00,datetime
+OPR:2248:1,operationType,방류,string
+OPR:2248:1,operationTime,2016-07-04T18:00,datetime
+OPR:2249:1,operationType,방류,string
+OPR:2249:1,operationTime,2016-07-04T18:40,datetime
+OPR:2250:1,operationType,방류,string
+OPR:2250:1,operationTime,2016-07-04T18:00,datetime
+OPR:2357:1,operationType,초기방류,string
+OPR:2357:1,operationTime,2016-07-16T12:00,datetime
+OPR:2377:1,operationType,초기방류,string
+OPR:2377:1,operationTime,2016-08-29T00:00,datetime
+OPR:2383:1,operationType,탄력적 방류,string
+OPR:2383:1,operationTime,2016-10-02T17:00,datetime
+OPR:2401:1,operationType,초기방류,string
+OPR:2401:1,operationTime,2017-07-04T06:00,datetime
+OPR:2463:1,operationType,초기방류,string
+OPR:2463:1,operationTime,2017-07-11T09:00,datetime
+OPR:2557:1,operationType,초기방류,string
+OPR:2557:1,operationTime,2017-07-21T19:00,datetime
+OPR:2705:1,operationType,초기방류,string
+OPR:2705:1,operationTime,2017-08-16T16:00,datetime
+OPR:2761:1,operationType,탄력적 방류,string
+OPR:2761:1,operationTime,2017-08-23T17:00,datetime
+OPR:2762:1,operationType,탄력적 방류,string
+OPR:2762:1,operationTime,2017-08-23T17:00,datetime
+OPR:2805:1,operationType,초기방류,string
+OPR:2805:1,operationTime,2017-08-25T14:00,datetime
+OPR:2805:2,operationType,탄력적 방류,string
+OPR:2805:2,operationTime,2017-08-25T14:00,datetime
+OPR:2806:1,operationType,초기방류,string
+OPR:2806:1,operationTime,2017-08-25T14:00,datetime
+OPR:2806:2,operationType,탄력적 방류,string
+OPR:2806:2,operationTime,2017-08-25T14:00,datetime
+OPR:2919:1,operationType,증가방류,string
+OPR:2919:1,operationTime,2017-08-23T17:00,datetime
+OPR:2919:2,operationType,탄력적 방류,string
+OPR:2919:2,operationTime,2017-08-23T17:00,datetime
+OPR:3048:1,operationType,탄력적 방류,string
+OPR:3048:1,operationTime,2018-06-29T16:30,datetime
+OPR:3052:1,operationType,탄력적 방류,string
+OPR:3052:1,operationTime,2018-06-30T12:00,datetime
+OPR:3110:1,operationType,탄력적 방류,string
+OPR:3110:1,operationTime,2018-08-23T22:00,datetime
+OPR:3149:1,operationType,방류,string
+OPR:3149:1,operationTime,2018-08-23T22:00,datetime
+OPR:3236:1,operationType,탄력적 방류,string
+OPR:3236:1,operationTime,2018-09-05T14:00,datetime
+OPR:3255:1,operationType,탄력적 방류,string
+OPR:3255:1,operationTime,2018-10-05T10:00,datetime
+OPR:3289:1,operationType,초기방류,string
+OPR:3289:1,operationTime,2019-06-20T18:00,datetime
+OPR:3289:2,operationType,탄력적 방류,string
+OPR:3289:2,operationTime,2019-06-20T18:00,datetime
+OPR:3290:1,operationType,방류,string
+OPR:3290:1,operationTime,2019-07-19T13:00,datetime
+OPR:3330:1,operationType,방류,string
+OPR:3330:1,operationTime,2019-08-06T14:00,datetime
+OPR:3338:1,operationType,방류,string
+OPR:3338:1,operationTime,2019-08-14T17:00,datetime
+OPR:3339:1,operationType,탄력적 방류,string
+OPR:3339:1,operationTime,2019-09-03T21:00,datetime
+OPR:3361:1,operationType,탄력적 방류,string
+OPR:3361:1,operationTime,2019-09-20T16:00,datetime
+OPR:3367:1,operationType,탄력적 방류,string
+OPR:3367:1,operationTime,2019-10-02T13:00,datetime
+OPR:3418:1,operationType,탄력적 방류,string
+OPR:3418:1,operationTime,2020-06-29T18:00,datetime
+OPR:3438:1,operationType,탄력적 방류,string
+OPR:3438:1,operationTime,2020-07-23T16:30,datetime
+OPR:3492:1,operationType,방류,string
+OPR:3492:1,operationTime,2020-08-02T18:00,datetime
+OPR:3531:1,operationType,증가방류,string
+OPR:3531:1,operationTime,2020-08-03T16:00,datetime
+OPR:3556:1,operationType,탄력적 방류,string
+OPR:3556:1,operationTime,2020-08-04T15:00,datetime
+OPR:3590:1,operationType,방류,string
+OPR:3590:1,operationTime,2020-08-05T15:00,datetime
+OPR:3829:1,operationType,방류,string
+OPR:3829:1,operationTime,2020-08-26T16:00,datetime
+OPR:3830:1,operationType,방류,string
+OPR:3830:1,operationTime,2020-08-26T19:00,datetime
+OPR:3839:1,operationType,탄력적 방류,string
+OPR:3839:1,operationTime,2020-08-29T11:00,datetime
+OPR:3855:1,operationType,탄력적 방류,string
+OPR:3855:1,operationTime,2020-09-01T17:00,datetime
+OPR:3867:1,operationType,방류,string
+OPR:3867:1,operationTime,2020-09-03T12:00,datetime
+OPR:3868:1,operationType,방류,string
+OPR:3868:1,operationTime,2020-09-03T12:00,datetime
+OPR:3963:1,operationType,방류,string
+OPR:3963:1,operationTime,2020-07-14T13:30,datetime
+OPR:4000:1,operationType,방류,string
+OPR:4000:1,operationTime,2021-07-03T14:00,datetime
+OPR:4041:1,operationType,방류,string
+OPR:4041:1,operationTime,2021-08-08T20:00,datetime
+OPR:4042:1,operationType,방류,string
+OPR:4042:1,operationTime,2021-08-18T01:00,datetime
+OPR:4055:1,operationType,탄력적 방류,string
+OPR:4055:1,operationTime,2021-08-31T10:00,datetime
+OPR:4060:1,operationType,탄력적 방류,string
+OPR:4060:1,operationTime,2021-09-01T15:00,datetime
+OPR:4232:1,operationType,초기방류,string
+OPR:4232:1,operationTime,2022-07-21T18:00,datetime
+OPR:4268:1,operationType,방류,string
+OPR:4268:1,operationTime,2022-08-03T16:00,datetime
+OPR:4301:1,operationType,방류,string
+OPR:4301:1,operationTime,2022-08-08T18:00,datetime
+OPR:4306:1,operationType,방류,string
+OPR:4306:1,operationTime,2022-08-08T15:00,datetime
+OPR:4326:1,operationType,탄력적 방류,string
+OPR:4326:1,operationTime,2022-08-09T12:00,datetime
+OPR:4557:1,operationType,탄력적 방류,string
+OPR:4557:1,operationTime,2022-08-30T12:00,datetime
+OPR:4567:1,operationType,방류,string
+OPR:4567:1,operationTime,2022-08-30T17:00,datetime
+OPR:4574:1,operationType,방류,string
+OPR:4574:1,operationTime,2022-09-03T15:00,datetime
+OPR:4602:1,operationType,방류,string
+OPR:4602:1,operationTime,2022-09-06T12:00,datetime
+OPR:4668:1,operationType,감소방류,string
+OPR:4668:1,operationTime,2022-09-07T09:30,datetime
+OPR:4669:1,operationType,방류,string
+OPR:4669:1,operationTime,2022-09-07T09:30,datetime
+OPR:4728:1,operationType,방류,string
+OPR:4728:1,operationTime,2022-10-06T19:00,datetime
+OPR:4770:1,operationType,초기방류,string
+OPR:4770:1,operationTime,2023-06-29T12:00,datetime
+OPR:4771:1,operationType,초기방류,string
+OPR:4771:1,operationTime,2023-06-29T12:00,datetime
+OPR:4826:1,operationType,초기방류,string
+OPR:4826:1,operationTime,2023-07-10T16:00,datetime
+OPR:4836:1,operationType,초기방류,string
+OPR:4836:1,operationTime,2023-07-11T16:00,datetime
+OPR:4858:1,operationType,초기방류,string
+OPR:4858:1,operationTime,2023-07-13T16:00,datetime
+OPR:4964:1,operationType,초기방류,string
+OPR:4964:1,operationTime,2023-08-08T16:00,datetime
+OPR:5009:1,operationType,방류,string
+OPR:5009:1,operationTime,2023-09-16T13:00,datetime
+OPR:5148:1,operationType,초기방류,string
+OPR:5148:1,operationTime,2024-07-04T17:00,datetime
+OPR:5154:1,operationType,방류,string
+OPR:5154:1,operationTime,2024-07-08T15:00,datetime
+OPR:5165:1,operationType,초기방류,string
+OPR:5165:1,operationTime,2024-07-09T15:00,datetime
+OPR:5166:1,operationType,초기방류,string
+OPR:5166:1,operationTime,2024-07-09T15:00,datetime
+OPR:5233:1,operationType,초기방류,string
+OPR:5233:1,operationTime,2024-07-19T15:00,datetime
+OPR:5342:1,operationType,초기방류,string
+OPR:5342:1,operationTime,2024-09-19T18:00,datetime
+OPR:5344:1,operationType,초기방류,string
+OPR:5344:1,operationTime,2024-09-20T14:00,datetime
+OPR:5347:1,operationType,증가방류,string
+OPR:5347:1,operationTime,2024-09-19T18:00,datetime
+OPR:5473:1,operationType,방류,string
+OPR:5473:1,operationTime,2025-07-17T14:00,datetime
+OPR:5646:1,operationType,증가방류,string
+OPR:5646:1,operationTime,2025-09-15T17:00,datetime
+OPR:5711:1,operationType,방류,string
+OPR:5711:1,operationTime,2025-10-13T16:00,datetime
+OPR:5712:1,operationType,방류,string
+OPR:5712:1,operationTime,2025-10-13T16:00,datetime
+OPR:5844:1,operationType,방류,string
+OPR:5844:1,operationTime,2026-07-18T15:00,datetime
+OPR:5848:1,operationType,방류,string
+OPR:5848:1,operationTime,2026-07-18T12:00,datetime
+CRI:CR-01,criterionType,홍수기 제한수위,string
+CRI:CR-01,criterionValue,190.3,decimal
+CRI:CR-01,unit,EL.m,string
+CRI:CR-02,criterionType,홍수기 제한수위,string
+CRI:CR-02,criterionValue,138.0,decimal
+CRI:CR-02,unit,EL.m,string
+CRI:CR-03,criterionType,홍수기 제한수위,string
+CRI:CR-03,criterionValue,178.2,decimal
+CRI:CR-03,unit,EL.m,string

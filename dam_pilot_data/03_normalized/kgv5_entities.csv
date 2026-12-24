@@ -1,0 +1,405 @@
+﻿entity_id,class,label
+DAM:1003110,Dam,충주댐
+DAM:1012110,Dam,소양강댐
+DAM:1006110,Dam,횡성댐
+DAM:1001210,Dam,광동댐
+EVI:KW:1003110,EvidenceSource,K-water MyWater 수문자료 충주댐
+EVI:KW:1012110,EvidenceSource,K-water MyWater 수문자료 소양강댐
+EVI:KW:1006110,EvidenceSource,K-water MyWater 수문자료 횡성댐
+EVI:KW:1001210,EvidenceSource,K-water MyWater 수문자료 광동댐
+EVI:LAW:별표3,EvidenceSource,댐과 보 등의 연계운영규정 별표3
+HMS:1003110:수위,HydrometeorologicalState,충주댐_수위
+HMS:1003110:저수량,HydrometeorologicalState,충주댐_저수량
+HMS:1003110:강우량,HydrometeorologicalState,충주댐_강우량
+HMS:1003110:유입량,HydrometeorologicalState,충주댐_유입량
+HMS:1003110:총방류량,HydrometeorologicalState,충주댐_총방류량
+HMS:1003110:저수율,HydrometeorologicalState,충주댐_저수율
+HMS:1012110:수위,HydrometeorologicalState,소양강댐_수위
+HMS:1012110:저수량,HydrometeorologicalState,소양강댐_저수량
+HMS:1012110:강우량,HydrometeorologicalState,소양강댐_강우량
+HMS:1012110:유입량,HydrometeorologicalState,소양강댐_유입량
+HMS:1012110:총방류량,HydrometeorologicalState,소양강댐_총방류량
+HMS:1012110:저수율,HydrometeorologicalState,소양강댐_저수율
+HMS:1006110:수위,HydrometeorologicalState,횡성댐_수위
+HMS:1006110:저수량,HydrometeorologicalState,횡성댐_저수량
+HMS:1006110:강우량,HydrometeorologicalState,횡성댐_강우량
+HMS:1006110:유입량,HydrometeorologicalState,횡성댐_유입량
+HMS:1006110:총방류량,HydrometeorologicalState,횡성댐_총방류량
+HMS:1006110:저수율,HydrometeorologicalState,횡성댐_저수율
+HMS:1001210:수위,HydrometeorologicalState,광동댐_수위
+HMS:1001210:저수량,HydrometeorologicalState,광동댐_저수량
+HMS:1001210:강우량,HydrometeorologicalState,광동댐_강우량
+HMS:1001210:유입량,HydrometeorologicalState,광동댐_유입량
+HMS:1001210:총방류량,HydrometeorologicalState,광동댐_총방류량
+HMS:1001210:저수율,HydrometeorologicalState,광동댐_저수율
+APR:291,Approval,승인 291 (횡성댐)
+EVI:AP:291,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 291
+APR:407,Approval,승인 407 (횡성댐)
+EVI:AP:407,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 407
+APR:431,Approval,승인 431 (충주댐)
+EVI:AP:431,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 431
+APR:490,Approval,승인 490 (횡성댐)
+EVI:AP:490,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 490
+APR:521,Approval,승인 521 (충주댐)
+EVI:AP:521,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 521
+APR:592,Approval,승인 592 (충주댐)
+EVI:AP:592,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 592
+APR:615,Approval,승인 615 (충주댐)
+EVI:AP:615,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 615
+APR:630,Approval,승인 630 (횡성댐)
+EVI:AP:630,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 630
+APR:644,Approval,승인 644 (충주댐)
+EVI:AP:644,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 644
+APR:833,Approval,승인 833 (소양강댐)
+EVI:AP:833,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 833
+APR:834,Approval,승인 834 (횡성댐)
+EVI:AP:834,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 834
+APR:862,Approval,승인 862 (횡성댐)
+EVI:AP:862,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 862
+APR:1122,Approval,승인 1122 (횡성댐)
+EVI:AP:1122,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1122
+APR:1123,Approval,승인 1123 (충주댐)
+EVI:AP:1123,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1123
+APR:1134,Approval,승인 1134 (충주댐)
+EVI:AP:1134,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1134
+APR:1394,Approval,승인 1394 (충주댐)
+EVI:AP:1394,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1394
+APR:1395,Approval,승인 1395 (횡성댐)
+EVI:AP:1395,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1395
+APR:1472,Approval,승인 1472 (충주댐)
+EVI:AP:1472,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1472
+APR:1473,Approval,승인 1473 (횡성댐)
+EVI:AP:1473,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1473
+APR:1609,Approval,승인 1609 (횡성댐)
+EVI:AP:1609,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1609
+APR:1698,Approval,승인 1698 (횡성댐)
+EVI:AP:1698,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1698
+APR:1699,Approval,승인 1699 (횡성댐)
+EVI:AP:1699,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1699
+APR:1716,Approval,승인 1716 (횡성댐)
+EVI:AP:1716,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 1716
+APR:2022,Approval,승인 2022 (횡성댐)
+EVI:AP:2022,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2022
+APR:2248,Approval,승인 2248 (광동댐)
+EVI:AP:2248,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2248
+APR:2249,Approval,승인 2249 (광동댐)
+EVI:AP:2249,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2249
+APR:2250,Approval,승인 2250 (광동댐)
+EVI:AP:2250,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2250
+APR:2357,Approval,승인 2357 (광동댐)
+EVI:AP:2357,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2357
+APR:2377,Approval,승인 2377 (광동댐)
+EVI:AP:2377,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2377
+APR:2383,Approval,승인 2383 (광동댐)
+EVI:AP:2383,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2383
+APR:2401,Approval,승인 2401 (광동댐)
+EVI:AP:2401,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2401
+APR:2463,Approval,승인 2463 (횡성댐)
+EVI:AP:2463,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2463
+APR:2557,Approval,승인 2557 (횡성댐)
+EVI:AP:2557,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2557
+APR:2705,Approval,승인 2705 (광동댐)
+EVI:AP:2705,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2705
+APR:2761,Approval,승인 2761 (횡성댐)
+EVI:AP:2761,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2761
+APR:2762,Approval,승인 2762 (광동댐)
+EVI:AP:2762,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2762
+APR:2805,Approval,승인 2805 (소양강댐)
+EVI:AP:2805,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2805
+APR:2806,Approval,승인 2806 (충주댐)
+EVI:AP:2806,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2806
+APR:2857,Approval,승인 2857 (소양강댐)
+EVI:AP:2857,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2857
+APR:2919,Approval,승인 2919 (횡성댐)
+EVI:AP:2919,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 2919
+APR:3048,Approval,승인 3048 (횡성댐)
+EVI:AP:3048,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3048
+APR:3052,Approval,승인 3052 (광동댐)
+EVI:AP:3052,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3052
+APR:3092,Approval,승인 3092 (광동댐)
+EVI:AP:3092,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3092
+APR:3110,Approval,승인 3110 (광동댐)
+EVI:AP:3110,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3110
+APR:3149,Approval,승인 3149 (광동댐)
+EVI:AP:3149,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3149
+APR:3200,Approval,승인 3200 (광동댐)
+EVI:AP:3200,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3200
+APR:3236,Approval,승인 3236 (충주댐)
+EVI:AP:3236,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3236
+APR:3255,Approval,승인 3255 (광동댐)
+EVI:AP:3255,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3255
+APR:3289,Approval,승인 3289 (광동댐)
+EVI:AP:3289,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3289
+APR:3290,Approval,승인 3290 (광동댐)
+EVI:AP:3290,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3290
+APR:3330,Approval,승인 3330 (광동댐)
+EVI:AP:3330,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3330
+APR:3338,Approval,승인 3338 (광동댐)
+EVI:AP:3338,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3338
+APR:3339,Approval,승인 3339 (광동댐)
+EVI:AP:3339,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3339
+APR:3361,Approval,승인 3361 (광동댐)
+EVI:AP:3361,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3361
+APR:3365,Approval,승인 3365 (광동댐)
+EVI:AP:3365,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3365
+APR:3367,Approval,승인 3367 (광동댐)
+EVI:AP:3367,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3367
+APR:3418,Approval,승인 3418 (광동댐)
+EVI:AP:3418,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3418
+APR:3438,Approval,승인 3438 (광동댐)
+EVI:AP:3438,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3438
+APR:3453,Approval,승인 3453 (광동댐)
+EVI:AP:3453,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3453
+APR:3492,Approval,승인 3492 (충주댐)
+EVI:AP:3492,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3492
+APR:3531,Approval,승인 3531 (광동댐)
+EVI:AP:3531,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3531
+APR:3556,Approval,승인 3556 (횡성댐)
+EVI:AP:3556,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3556
+APR:3590,Approval,승인 3590 (소양강댐)
+EVI:AP:3590,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3590
+APR:3606,Approval,승인 3606 (충주댐)
+EVI:AP:3606,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3606
+APR:3738,Approval,승인 3738 (소양강댐)
+EVI:AP:3738,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3738
+APR:3739,Approval,승인 3739 (충주댐)
+EVI:AP:3739,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3739
+APR:3740,Approval,승인 3740 (횡성댐)
+EVI:AP:3740,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3740
+APR:3755,Approval,승인 3755 (광동댐)
+EVI:AP:3755,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3755
+APR:3829,Approval,승인 3829 (횡성댐)
+EVI:AP:3829,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3829
+APR:3830,Approval,승인 3830 (광동댐)
+EVI:AP:3830,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3830
+APR:3839,Approval,승인 3839 (횡성댐)
+EVI:AP:3839,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3839
+APR:3855,Approval,승인 3855 (광동댐)
+EVI:AP:3855,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3855
+APR:3864,Approval,승인 3864 (횡성댐)
+EVI:AP:3864,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3864
+APR:3867,Approval,승인 3867 (소양강댐)
+EVI:AP:3867,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3867
+APR:3868,Approval,승인 3868 (충주댐)
+EVI:AP:3868,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3868
+APR:3870,Approval,승인 3870 (광동댐)
+EVI:AP:3870,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3870
+APR:3963,Approval,승인 3963 (광동댐)
+EVI:AP:3963,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3963
+APR:3964,Approval,승인 3964 (광동댐)
+EVI:AP:3964,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 3964
+APR:4000,Approval,승인 4000 (광동댐)
+EVI:AP:4000,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4000
+APR:4019,Approval,승인 4019 (광동댐)
+EVI:AP:4019,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4019
+APR:4020,Approval,승인 4020 (광동댐)
+EVI:AP:4020,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4020
+APR:4041,Approval,승인 4041 (광동댐)
+EVI:AP:4041,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4041
+APR:4042,Approval,승인 4042 (광동댐)
+EVI:AP:4042,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4042
+APR:4055,Approval,승인 4055 (광동댐)
+EVI:AP:4055,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4055
+APR:4060,Approval,승인 4060 (충주댐)
+EVI:AP:4060,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4060
+APR:4064,Approval,승인 4064 (충주댐)
+EVI:AP:4064,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4064
+APR:4232,Approval,승인 4232 (광동댐)
+EVI:AP:4232,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4232
+APR:4268,Approval,승인 4268 (횡성댐)
+EVI:AP:4268,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4268
+APR:4300,Approval,승인 4300 (횡성댐)
+EVI:AP:4300,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4300
+APR:4301,Approval,승인 4301 (충주댐)
+EVI:AP:4301,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4301
+APR:4306,Approval,승인 4306 (광동댐)
+EVI:AP:4306,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4306
+APR:4326,Approval,승인 4326 (소양강댐)
+EVI:AP:4326,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4326
+APR:4356,Approval,승인 4356 (횡성댐)
+EVI:AP:4356,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4356
+APR:4466,Approval,승인 4466 (광동댐)
+EVI:AP:4466,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4466
+APR:4557,Approval,승인 4557 (횡성댐)
+EVI:AP:4557,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4557
+APR:4567,Approval,승인 4567 (광동댐)
+EVI:AP:4567,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4567
+APR:4574,Approval,승인 4574 (충주댐)
+EVI:AP:4574,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4574
+APR:4578,Approval,승인 4578 (광동댐)
+EVI:AP:4578,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4578
+APR:4583,Approval,승인 4583 (횡성댐)
+EVI:AP:4583,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4583
+APR:4602,Approval,승인 4602 (소양강댐)
+EVI:AP:4602,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4602
+APR:4668,Approval,승인 4668 (광동댐)
+EVI:AP:4668,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4668
+APR:4669,Approval,승인 4669 (광동댐)
+EVI:AP:4669,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4669
+APR:4728,Approval,승인 4728 (광동댐)
+EVI:AP:4728,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4728
+APR:4770,Approval,승인 4770 (횡성댐)
+EVI:AP:4770,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4770
+APR:4771,Approval,승인 4771 (광동댐)
+EVI:AP:4771,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4771
+APR:4826,Approval,승인 4826 (횡성댐)
+EVI:AP:4826,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4826
+APR:4836,Approval,승인 4836 (충주댐)
+EVI:AP:4836,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4836
+APR:4858,Approval,승인 4858 (광동댐)
+EVI:AP:4858,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4858
+APR:4859,Approval,승인 4859 (충주댐)
+EVI:AP:4859,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4859
+APR:4868,Approval,승인 4868 (광동댐)
+EVI:AP:4868,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4868
+APR:4910,Approval,승인 4910 (충주댐)
+EVI:AP:4910,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4910
+APR:4964,Approval,승인 4964 (광동댐)
+EVI:AP:4964,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4964
+APR:4974,Approval,승인 4974 (광동댐)
+EVI:AP:4974,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 4974
+APR:5009,Approval,승인 5009 (횡성댐)
+EVI:AP:5009,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5009
+APR:5148,Approval,승인 5148 (광동댐)
+EVI:AP:5148,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5148
+APR:5154,Approval,승인 5154 (광동댐)
+EVI:AP:5154,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5154
+APR:5165,Approval,승인 5165 (충주댐)
+EVI:AP:5165,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5165
+APR:5166,Approval,승인 5166 (횡성댐)
+EVI:AP:5166,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5166
+APR:5233,Approval,승인 5233 (횡성댐)
+EVI:AP:5233,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5233
+APR:5277,Approval,승인 5277 (횡성댐)
+EVI:AP:5277,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5277
+APR:5342,Approval,승인 5342 (광동댐)
+EVI:AP:5342,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5342
+APR:5344,Approval,승인 5344 (횡성댐)
+EVI:AP:5344,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5344
+APR:5347,Approval,승인 5347 (광동댐)
+EVI:AP:5347,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5347
+APR:5473,Approval,승인 5473 (광동댐)
+EVI:AP:5473,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5473
+APR:5646,Approval,승인 5646 (횡성댐)
+EVI:AP:5646,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5646
+APR:5651,Approval,승인 5651 (횡성댐)
+EVI:AP:5651,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5651
+APR:5682,Approval,승인 5682 (횡성댐)
+EVI:AP:5682,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5682
+APR:5711,Approval,승인 5711 (광동댐)
+EVI:AP:5711,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5711
+APR:5712,Approval,승인 5712 (횡성댐)
+EVI:AP:5712,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5712
+APR:5844,Approval,승인 5844 (횡성댐)
+EVI:AP:5844,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5844
+APR:5848,Approval,승인 5848 (광동댐)
+EVI:AP:5848,EvidenceSource,한강홍수통제소 댐방류승인 순차번호 5848
+OPR:291:1,Operation,횡성댐 방류종료 (2010-09-11 16:00)
+OPR:407:1,Operation,횡성댐 증가방류 (2010-09-20 17:50)
+OPR:431:1,Operation,충주댐 방류 (2010-09-22 15:00)
+OPR:490:1,Operation,횡성댐 방류 (2011-06-24 18:00)
+OPR:521:1,Operation,충주댐 방류 (2011-06-27 20:00)
+OPR:592:1,Operation,충주댐 방류 (2011-07-01 19:00)
+OPR:615:1,Operation,충주댐 증가방류 (2011-07-04 06:00)
+OPR:630:1,Operation,횡성댐 방류 (2011-07-04 10:00)
+OPR:644:1,Operation,충주댐 증가방류 (2011-07-05 17:00)
+OPR:833:1,Operation,소양강댐 방류 (2011-07-27 10:00)
+OPR:834:1,Operation,횡성댐 방류 (2011-07-27 14:00)
+OPR:862:1,Operation,횡성댐 증가방류 (2011-07-28 00:00)
+OPR:862:2,Operation,횡성댐 탄력적 방류 (2011-07-28 00:00)
+OPR:1122:1,Operation,횡성댐 방류 (2011-08-17 17:00)
+OPR:1123:1,Operation,충주댐 점진·점증방류 (2011-08-17 18:00)
+OPR:1134:1,Operation,충주댐 증가방류 (2011-08-18 17:00)
+OPR:1394:1,Operation,충주댐 탄력적 방류 (2012-08-24 15:00)
+OPR:1472:1,Operation,충주댐 탄력적 방류 (2012-09-14 17:00)
+OPR:1473:1,Operation,횡성댐 탄력적 방류 (2012-09-14 17:00)
+OPR:1609:1,Operation,횡성댐 탄력적 방류 (2013-07-13 13:00)
+OPR:1698:1,Operation,횡성댐 방류 (2013-07-15 08:00)
+OPR:1699:1,Operation,횡성댐 방류 (2013-07-15 13:00)
+OPR:2022:1,Operation,횡성댐 방류 (2013-07-22 16:00)
+OPR:2248:1,Operation,광동댐 방류 (2016-07-04 18:00)
+OPR:2249:1,Operation,광동댐 방류 (2016-07-04 18:40)
+OPR:2250:1,Operation,광동댐 방류 (2016-07-04 18:00)
+OPR:2357:1,Operation,광동댐 초기방류 (2016-07-16 12:00)
+OPR:2377:1,Operation,광동댐 초기방류 (2016-08-29 00:00)
+OPR:2383:1,Operation,광동댐 탄력적 방류 (2016-10-02 17:00)
+OPR:2401:1,Operation,광동댐 초기방류 (2017-07-04 06:00)
+OPR:2463:1,Operation,횡성댐 초기방류 (2017-07-11 09:00)
+OPR:2557:1,Operation,횡성댐 초기방류 (2017-07-21 19:00)
+OPR:2705:1,Operation,광동댐 초기방류 (2017-08-16 16:00)
+OPR:2761:1,Operation,횡성댐 탄력적 방류 (2017-08-23 17:00)
+OPR:2762:1,Operation,광동댐 탄력적 방류 (2017-08-23 17:00)
+OPR:2805:1,Operation,소양강댐 초기방류 (2017-08-25 14:00)
+OPR:2805:2,Operation,소양강댐 탄력적 방류 (2017-08-25 14:00)
+OPR:2806:1,Operation,충주댐 초기방류 (2017-08-25 14:00)
+OPR:2806:2,Operation,충주댐 탄력적 방류 (2017-08-25 14:00)
+OPR:2919:1,Operation,횡성댐 증가방류 (2017-08-23 17:00)
+OPR:2919:2,Operation,횡성댐 탄력적 방류 (2017-08-23 17:00)
+OPR:3048:1,Operation,횡성댐 탄력적 방류 (2018-06-29 16:30)
+OPR:3052:1,Operation,광동댐 탄력적 방류 (2018-06-30 12:00)
+OPR:3110:1,Operation,광동댐 탄력적 방류 (2018-08-23 22:00)
+OPR:3149:1,Operation,광동댐 방류 (2018-08-23 22:00)
+OPR:3236:1,Operation,충주댐 탄력적 방류 (2018-09-05 14:00)
+OPR:3255:1,Operation,광동댐 탄력적 방류 (2018-10-05 10:00)
+OPR:3289:1,Operation,광동댐 초기방류 (2019-06-20 18:00)
+OPR:3289:2,Operation,광동댐 탄력적 방류 (2019-06-20 18:00)
+OPR:3290:1,Operation,광동댐 방류 (2019-07-19 13:00)
+OPR:3330:1,Operation,광동댐 방류 (2019-08-06 14:00)
+OPR:3338:1,Operation,광동댐 방류 (2019-08-14 17:00)
+OPR:3339:1,Operation,광동댐 탄력적 방류 (2019-09-03 21:00)
+OPR:3361:1,Operation,광동댐 탄력적 방류 (2019-09-20 16:00)
+OPR:3367:1,Operation,광동댐 탄력적 방류 (2019-10-02 13:00)
+OPR:3418:1,Operation,광동댐 탄력적 방류 (2020-06-29 18:00)
+OPR:3438:1,Operation,광동댐 탄력적 방류 (2020-07-23 16:30)
+OPR:3492:1,Operation,충주댐 방류 (2020-08-02 18:00)
+OPR:3531:1,Operation,광동댐 증가방류 (2020-08-03 16:00)
+OPR:3556:1,Operation,횡성댐 탄력적 방류 (2020-08-04 15:00)
+OPR:3590:1,Operation,소양강댐 방류 (2020-08-05 15:00)
+OPR:3829:1,Operation,횡성댐 방류 (2020-08-26 16:00)
+OPR:3830:1,Operation,광동댐 방류 (2020-08-26 19:00)
+OPR:3839:1,Operation,횡성댐 탄력적 방류 (2020-08-29 11:00)
+OPR:3855:1,Operation,광동댐 탄력적 방류 (2020-09-01 17:00)
+OPR:3867:1,Operation,소양강댐 방류 (2020-09-03 12:00)
+OPR:3868:1,Operation,충주댐 방류 (2020-09-03 12:00)
+OPR:3963:1,Operation,광동댐 방류 (2020-07-14 13:30)
+OPR:4000:1,Operation,광동댐 방류 (2021-07-03 14:00)
+OPR:4041:1,Operation,광동댐 방류 (2021-08-08 20:00)
+OPR:4042:1,Operation,광동댐 방류 (2021-08-18 01:00)
+OPR:4055:1,Operation,광동댐 탄력적 방류 (2021-08-31 10:00)
+OPR:4060:1,Operation,충주댐 탄력적 방류 (2021-09-01 15:00)
+OPR:4232:1,Operation,광동댐 초기방류 (2022-07-21 18:00)
+OPR:4268:1,Operation,횡성댐 방류 (2022-08-03 16:00)
+OPR:4301:1,Operation,충주댐 방류 (2022-08-08 18:00)
+OPR:4306:1,Operation,광동댐 방류 (2022-08-08 15:00)
+OPR:4326:1,Operation,소양강댐 탄력적 방류 (2022-08-09 12:00)
+OPR:4557:1,Operation,횡성댐 탄력적 방류 (2022-08-30 12:00)
+OPR:4567:1,Operation,광동댐 방류 (2022-08-30 17:00)
+OPR:4574:1,Operation,충주댐 방류 (2022-09-03 15:00)
+OPR:4602:1,Operation,소양강댐 방류 (2022-09-06 12:00)
+OPR:4668:1,Operation,광동댐 감소방류 (2022-09-07 09:30)
+OPR:4669:1,Operation,광동댐 방류 (2022-09-07 09:30)
+OPR:4728:1,Operation,광동댐 방류 (2022-10-06 19:00)
+OPR:4770:1,Operation,횡성댐 초기방류 (2023-06-29 12:00)
+OPR:4771:1,Operation,광동댐 초기방류 (2023-06-29 12:00)
+OPR:4826:1,Operation,횡성댐 초기방류 (2023-07-10 16:00)
+OPR:4836:1,Operation,충주댐 초기방류 (2023-07-11 16:00)
+OPR:4858:1,Operation,광동댐 초기방류 (2023-07-13 16:00)
+OPR:4964:1,Operation,광동댐 초기방류 (2023-08-08 16:00)
+OPR:5009:1,Operation,횡성댐 방류 (2023-09-16 13:00)
+OPR:5148:1,Operation,광동댐 초기방류 (2024-07-04 17:00)
+OPR:5154:1,Operation,광동댐 방류 (2024-07-08 15:00)
+OPR:5165:1,Operation,충주댐 초기방류 (2024-07-09 15:00)
+OPR:5166:1,Operation,횡성댐 초기방류 (2024-07-09 15:00)
+OPR:5233:1,Operation,횡성댐 초기방류 (2024-07-19 15:00)
+OPR:5342:1,Operation,광동댐 초기방류 (2024-09-19 18:00)
+OPR:5344:1,Operation,횡성댐 초기방류 (2024-09-20 14:00)
+OPR:5347:1,Operation,광동댐 증가방류 (2024-09-19 18:00)
+OPR:5473:1,Operation,광동댐 방류 (2025-07-17 14:00)
+OPR:5646:1,Operation,횡성댐 증가방류 (2025-09-15 17:00)
+OPR:5711:1,Operation,광동댐 방류 (2025-10-13 16:00)
+OPR:5712:1,Operation,횡성댐 방류 (2025-10-13 16:00)
+OPR:5844:1,Operation,횡성댐 방류 (2026-07-18 15:00)
+OPR:5848:1,Operation,광동댐 방류 (2026-07-18 12:00)
+CRI:CR-01,Criterion,소양강댐 홍수기 제한수위
+CRI:CR-02,Criterion,충주댐 홍수기 제한수위
+CRI:CR-03,Criterion,횡성댐 홍수기 제한수위
