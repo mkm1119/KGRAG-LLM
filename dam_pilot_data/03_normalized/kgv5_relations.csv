@@ -558,9 +558,6 @@ OPR:4602:1,supportedBy,EVI:AP:4602,MR-SUP-OPR,derived,
 OPR:4668:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
 APR:4668,authorizes,OPR:4668:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
 OPR:4668:1,supportedBy,EVI:AP:4668,MR-SUP-OPR,derived,
-OPR:4669:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
-APR:4669,authorizes,OPR:4669:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
-OPR:4669:1,supportedBy,EVI:AP:4669,MR-SUP-OPR,derived,
 OPR:4728:1,performedOnDam,DAM:1001210,MR-OPR-DAM,derived,승인 행의 시설 코드
 APR:4728,authorizes,OPR:4728:1,MR-AUTH,constructed,"같은 승인 행의 비고에서 분류한 행위(연구용 구성, 실행 확인 아님)"
 OPR:4728:1,supportedBy,EVI:AP:4728,MR-SUP-OPR,derived,

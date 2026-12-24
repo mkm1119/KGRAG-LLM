@@ -377,7 +377,6 @@ OPR:4567:1,entity,03_normalized/operation_from_remarks_v2.csv,순차번호=4567,
 OPR:4574:1,entity,03_normalized/operation_from_remarks_v2.csv,순차번호=4574,방류 문구,derived(비고 분류),시각 출처: 방류시작시간
 OPR:4602:1,entity,03_normalized/operation_from_remarks_v2.csv,순차번호=4602,방류 문구,derived(비고 분류),시각 출처: 방류시작시간
 OPR:4668:1,entity,03_normalized/operation_from_remarks_v2.csv,순차번호=4668,감소 문구,derived(비고 분류),시각 출처: 방류시작시간
-OPR:4669:1,entity,03_normalized/operation_from_remarks_v2.csv,순차번호=4669,한정어/수치만→승인 자체(일반 방류),derived(비고 분류),시각 출처: 방류시작시간
 OPR:4728:1,entity,03_normalized/operation_from_remarks_v2.csv,순차번호=4728,방류 문구,derived(비고 분류),시각 출처: 방류시작시간
 OPR:4770:1,entity,03_normalized/operation_from_remarks_v2.csv,순차번호=4770,초기방류 문구,derived(비고 분류),시각 출처: 방류시작시간
 OPR:4771:1,entity,03_normalized/operation_from_remarks_v2.csv,순차번호=4771,초기방류 문구,derived(비고 분류),시각 출처: 방류시작시간

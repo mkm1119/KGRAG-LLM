@@ -891,8 +891,6 @@ OPR:4602:1,operationType,방류,string
 OPR:4602:1,operationTime,2022-09-06T12:00,datetime
 OPR:4668:1,operationType,감소방류,string
 OPR:4668:1,operationTime,2022-09-07T09:30,datetime
-OPR:4669:1,operationType,방류,string
-OPR:4669:1,operationTime,2022-09-07T09:30,datetime
 OPR:4728:1,operationType,방류,string
 OPR:4728:1,operationTime,2022-10-06T19:00,datetime
 OPR:4770:1,operationType,초기방류,string

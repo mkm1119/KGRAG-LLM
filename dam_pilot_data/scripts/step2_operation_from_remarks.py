@@ -26,6 +26,7 @@ ACTION_RULES = [
     ('감소방류', r'감소\s*방류', '감소 문구'),
     ('탄력적 방류', r'탄력', '탄력 문구'),
 ]
+CANCEL_RE = re.compile(r'취소|미실시')  # 승인 취소·방류 미실시: 방류하지 않으므로 Operation을 만들지 않는다(2026-12 결정. 새로 받은 승인 자료에 처음 나온 문구)
 CHANGE_RE = re.compile(r'변경|연장|정정')  # 승인 변경: 행위가 아니라 승인 쪽 변경으로 본다
 GENERIC_RE = re.compile(r'수문\s*방류|수문조작에\s*의한\s*방류|이내\s*방류|방류\s*시작|방류\s*\)')
 GATE_OTHER_RE = re.compile(r'수문조작')
@@ -73,6 +74,8 @@ def classify(rec):
         ops.append({'operationType': t, 'rule': why, 'operationTime': op_time, 'time_source': tsrc,
                     'amount_raw': amt.group(0).strip() if amt else '', 'has_change_text': 'Y' if has_change else 'N'})
     # 결정(2026-10): 변경 문구가 있는 승인은 같은 방류 사건의 변경이므로 새 Operation을 만들지 않는다(행위 문구가 함께 있어도). 원 승인의 Operation에 잇는 일은 step2b에서 한다.
+    if CANCEL_RE.search(b):
+        return [], '승인 취소·방류 미실시(방류하지 않음)'
     if has_change:
         return [], '승인 변경(같은 방류의 변경, 원 승인의 행위 참조)'
     if ops:
