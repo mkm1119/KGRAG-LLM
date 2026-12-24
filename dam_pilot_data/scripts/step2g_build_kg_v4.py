@@ -157,12 +157,39 @@ def main():
         V(cid, 'entity', '03_normalized/criterion_list.csv', r['criterion_id(연구용 임시ID)'], 'MR-CRI', 'real',
           '별표3 해당 행(각주 표시 없음)')
 
+    # ---- (v5) Criterion: 조문으로 정한 운영기준. 값이 숫자 하나가 아니어서 기준값과 단위는 두지 않고, 내용은 문서 저장소의 조문에서 읽는다
+    #      적용 댐: 제3조 "이 규정은 별표1에 따른 시설간 연계운영 업무에 적용한다" + 별표1에 적힌 시설명(han_system_membership_byeolpyo1.csv)
+    arts = []
+    if V5:
+        listed = ' '.join(r['facilities_verbatim'] for r in rd('han_system_membership_byeolpyo1.csv'))
+        in_b1 = [nm for nm in name2code if nm in listed]
+        title = {r['article']: r['article_title'] for r in rd('kgv4_law_articles.csv') if r['source_id'] == 'EVI:LAW:댐과보등의연계운영규정'}
+        text = {r['article']: r['text'] for r in rd('kgv4_law_articles.csv') if r['source_id'] == 'EVI:LAW:댐과보등의연계운영규정'}
+        doc_title = '댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)'
+        for r in rd('criterion_list.csv'):
+            art = r['locator_in_document'].strip()
+            if not art.startswith('제') or '별표1 참조' not in r['applies_to_facility_per_source']:
+                continue
+            ctype = '홍수기 기간' if art == '제2조' else title[art].replace(' 등', '')   # 기준 종류는 조문의 제목 그대로. 제2조(정의)는 그 가운데 홍수기의 기간을 정한 호
+            cid, evid = 'CRI:' + r['criterion_id(연구용 임시ID)'], 'EVI:LAW:' + art
+            E(cid, 'Criterion', ctype)
+            P(cid, 'criterionType', ctype)
+            E(evid, 'EvidenceSource', '댐과 보 등의 연계운영규정 ' + art)
+            P(evid, 'sourceTitle', doc_title); P(evid, 'sourceType', '규정'); P(evid, 'sourceLocator', art)
+            R(cid, 'supportedBy', evid, 'MR-SUP-CRI', 'real')
+            for nm in in_b1:
+                R(cid, 'appliesToDam', 'DAM:' + name2code[nm], 'MR-CRI-DAM-B1', 'name-match', '제3조(별표1의 시설에 적용) + 별표1 시설명 일치')
+            V(cid, 'entity', '03_normalized/criterion_list.csv', r['criterion_id(연구용 임시ID)'], 'MR-CRI-ART', 'real', '조문 단위의 기준. 기준 종류는 조문 제목')
+            V(evid, 'entity', '01_raw/Law/admrul_2100000282102_댐과보등의연계운영규정_현행20260708.xml', art, 'MR-EVI-LAW', 'real')
+            arts.append((art, doc_title, text[art]))
+
     # ---- 문서 저장소: 별표3 현행 1개 판(조회 키 = EvidenceSource.sourceLocator)
     root = ET.parse(LAW_XML).getroot()
     docs = []
     for b in root.iter('별표단위'):
         if (b.findtext('별표번호') or '').strip().lstrip('0') == '3':
             docs.append(('별표 3', '댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)', (b.findtext('별표제목') or '').strip() + '\n' + (b.findtext('별표내용') or '').strip()))
+    docs += arts
     with open(os.path.join(N, KG + '_documents.csv'), 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f); w.writerow(['sourceLocator', 'doc_title', 'text']); w.writerows(docs)
 

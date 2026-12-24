@@ -630,3 +630,33 @@ CRI:CR-02,appliesToDam,DAM:1003110,MR-CRI-DAM,name-match,별표3 시설명 일�
 CRI:CR-02,supportedBy,EVI:LAW:별표3,MR-SUP-CRI,real,
 CRI:CR-03,appliesToDam,DAM:1006110,MR-CRI-DAM,name-match,별표3 시설명 일치(코드 없음)
 CRI:CR-03,supportedBy,EVI:LAW:별표3,MR-SUP-CRI,real,
+CRI:CR-10,supportedBy,EVI:LAW:제2조,MR-SUP-CRI,real,
+CRI:CR-10,appliesToDam,DAM:1003110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-10,appliesToDam,DAM:1012110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-10,appliesToDam,DAM:1006110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-10,appliesToDam,DAM:1001210,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-11,supportedBy,EVI:LAW:제6조,MR-SUP-CRI,real,
+CRI:CR-11,appliesToDam,DAM:1003110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-11,appliesToDam,DAM:1012110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-11,appliesToDam,DAM:1006110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-11,appliesToDam,DAM:1001210,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-12,supportedBy,EVI:LAW:제7조,MR-SUP-CRI,real,
+CRI:CR-12,appliesToDam,DAM:1003110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-12,appliesToDam,DAM:1012110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-12,appliesToDam,DAM:1006110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-12,appliesToDam,DAM:1001210,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-13,supportedBy,EVI:LAW:제11조,MR-SUP-CRI,real,
+CRI:CR-13,appliesToDam,DAM:1003110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-13,appliesToDam,DAM:1012110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-13,appliesToDam,DAM:1006110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-13,appliesToDam,DAM:1001210,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-14,supportedBy,EVI:LAW:제13조,MR-SUP-CRI,real,
+CRI:CR-14,appliesToDam,DAM:1003110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-14,appliesToDam,DAM:1012110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-14,appliesToDam,DAM:1006110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-14,appliesToDam,DAM:1001210,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-15,supportedBy,EVI:LAW:제14조,MR-SUP-CRI,real,
+CRI:CR-15,appliesToDam,DAM:1003110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-15,appliesToDam,DAM:1012110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-15,appliesToDam,DAM:1006110,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치
+CRI:CR-15,appliesToDam,DAM:1001210,MR-CRI-DAM-B1,name-match,제3조(별표1의 시설에 적용) + 별표1 시설명 일치

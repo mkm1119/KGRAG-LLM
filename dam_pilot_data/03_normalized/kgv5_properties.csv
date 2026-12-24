@@ -944,3 +944,27 @@ CRI:CR-02,unit,EL.m,string
 CRI:CR-03,criterionType,홍수기 제한수위,string
 CRI:CR-03,criterionValue,178.2,decimal
 CRI:CR-03,unit,EL.m,string
+CRI:CR-10,criterionType,홍수기 기간,string
+EVI:LAW:제2조,sourceTitle,"댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)",string
+EVI:LAW:제2조,sourceType,규정,string
+EVI:LAW:제2조,sourceLocator,제2조,string
+CRI:CR-11,criterionType,홍수기 운영,string
+EVI:LAW:제6조,sourceTitle,"댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)",string
+EVI:LAW:제6조,sourceType,규정,string
+EVI:LAW:제6조,sourceLocator,제6조,string
+CRI:CR-12,criterionType,갈수기 운영,string
+EVI:LAW:제7조,sourceTitle,"댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)",string
+EVI:LAW:제7조,sourceType,규정,string
+EVI:LAW:제7조,sourceLocator,제7조,string
+CRI:CR-13,criterionType,연계운영 모니터링,string
+EVI:LAW:제11조,sourceTitle,"댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)",string
+EVI:LAW:제11조,sourceType,규정,string
+EVI:LAW:제11조,sourceLocator,제11조,string
+CRI:CR-14,criterionType,운영실적 평가,string
+EVI:LAW:제13조,sourceTitle,"댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)",string
+EVI:LAW:제13조,sourceType,규정,string
+EVI:LAW:제13조,sourceLocator,제13조,string
+CRI:CR-15,criterionType,비상방류,string
+EVI:LAW:제14조,sourceTitle,"댐과 보 등의 연계운영규정 (기후에너지환경부 훈령 제42호, 시행 2026-07-08)",string
+EVI:LAW:제14조,sourceType,규정,string
+EVI:LAW:제14조,sourceLocator,제14조,string

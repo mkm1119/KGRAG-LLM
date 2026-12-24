@@ -402,3 +402,15 @@ OPR:5848:1,entity,03_normalized/operation_from_remarks_v2.csv,순차번호=5848,
 CRI:CR-01,entity,03_normalized/criterion_list.csv,CR-01,MR-CRI,real,별표3 해당 행(각주 표시 없음)
 CRI:CR-02,entity,03_normalized/criterion_list.csv,CR-02,MR-CRI,real,별표3 해당 행(각주 표시 없음)
 CRI:CR-03,entity,03_normalized/criterion_list.csv,CR-03,MR-CRI,real,별표3 해당 행(각주 표시 없음)
+CRI:CR-10,entity,03_normalized/criterion_list.csv,CR-10,MR-CRI-ART,real,조문 단위의 기준. 기준 종류는 조문 제목
+EVI:LAW:제2조,entity,01_raw/Law/admrul_2100000282102_댐과보등의연계운영규정_현행20260708.xml,제2조,MR-EVI-LAW,real,
+CRI:CR-11,entity,03_normalized/criterion_list.csv,CR-11,MR-CRI-ART,real,조문 단위의 기준. 기준 종류는 조문 제목
+EVI:LAW:제6조,entity,01_raw/Law/admrul_2100000282102_댐과보등의연계운영규정_현행20260708.xml,제6조,MR-EVI-LAW,real,
+CRI:CR-12,entity,03_normalized/criterion_list.csv,CR-12,MR-CRI-ART,real,조문 단위의 기준. 기준 종류는 조문 제목
+EVI:LAW:제7조,entity,01_raw/Law/admrul_2100000282102_댐과보등의연계운영규정_현행20260708.xml,제7조,MR-EVI-LAW,real,
+CRI:CR-13,entity,03_normalized/criterion_list.csv,CR-13,MR-CRI-ART,real,조문 단위의 기준. 기준 종류는 조문 제목
+EVI:LAW:제11조,entity,01_raw/Law/admrul_2100000282102_댐과보등의연계운영규정_현행20260708.xml,제11조,MR-EVI-LAW,real,
+CRI:CR-14,entity,03_normalized/criterion_list.csv,CR-14,MR-CRI-ART,real,조문 단위의 기준. 기준 종류는 조문 제목
+EVI:LAW:제13조,entity,01_raw/Law/admrul_2100000282102_댐과보등의연계운영규정_현행20260708.xml,제13조,MR-EVI-LAW,real,
+CRI:CR-15,entity,03_normalized/criterion_list.csv,CR-15,MR-CRI-ART,real,조문 단위의 기준. 기준 종류는 조문 제목
+EVI:LAW:제14조,entity,01_raw/Law/admrul_2100000282102_댐과보등의연계운영규정_현행20260708.xml,제14조,MR-EVI-LAW,real,

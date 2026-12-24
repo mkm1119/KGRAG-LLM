@@ -402,3 +402,15 @@ OPR:5848:1,Operation,광동댐 방류 (2026-07-18 12:00)
 CRI:CR-01,Criterion,소양강댐 홍수기 제한수위
 CRI:CR-02,Criterion,충주댐 홍수기 제한수위
 CRI:CR-03,Criterion,횡성댐 홍수기 제한수위
+CRI:CR-10,Criterion,홍수기 기간
+EVI:LAW:제2조,EvidenceSource,댐과 보 등의 연계운영규정 제2조
+CRI:CR-11,Criterion,홍수기 운영
+EVI:LAW:제6조,EvidenceSource,댐과 보 등의 연계운영규정 제6조
+CRI:CR-12,Criterion,갈수기 운영
+EVI:LAW:제7조,EvidenceSource,댐과 보 등의 연계운영규정 제7조
+CRI:CR-13,Criterion,연계운영 모니터링
+EVI:LAW:제11조,EvidenceSource,댐과 보 등의 연계운영규정 제11조
+CRI:CR-14,Criterion,운영실적 평가
+EVI:LAW:제13조,EvidenceSource,댐과 보 등의 연계운영규정 제13조
+CRI:CR-15,Criterion,비상방류
+EVI:LAW:제14조,EvidenceSource,댐과 보 등의 연계운영규정 제14조

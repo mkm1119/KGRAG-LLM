@@ -52,7 +52,7 @@ def show(e):
     if c == 'Operation':
         return '%s %s' % (p['operationTime'].replace('T', ' '), p['operationType'])
     if c == 'Criterion':
-        return '%s %s %s' % (p['criterionType'], p['criterionValue'], p['unit'])
+        return ' '.join(x for x in (p['criterionType'], p.get('criterionValue', ''), p.get('unit', '')) if x)   # 조문으로 정한 기준은 값과 단위가 없다
     if c == 'HydrometeorologicalState':
         return p['variableType']
     if c == 'EvidenceSource':
