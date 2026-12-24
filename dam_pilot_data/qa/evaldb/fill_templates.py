@@ -6,7 +6,7 @@
  - 정답: 지식그래프 부분은 이 파일이 CSV에서 구하고, 측정값은 eval/make_eval.py의 읽기 약속(시각 라벨, 하루의 범위)을 그대로 쓴다.
  - 점검: 기초 질의의 값을 넣었을 때 기초 질의에 적힌 정답이 다시 나오는지 본다(--check).
 출력: filled.json, filled.csv
-사용: python3 qa/evaldb/fill_templates.py [--check]
+사용: python3 qa/evaldb/fill_templates.py [--check] [kgv4|kgv5] [--structured]
 """
 import calendar, collections, csv, json, os, random, re, sys
 from datetime import datetime, timedelta
@@ -16,6 +16,9 @@ sys.path.insert(0, os.path.join(H, '..', 'eval'))
 import make_eval as M                                                    # 측정값 읽기(D, val, series)와 표기(n4, UNIT)
 
 SEED = 20261224; PER = 3
+KG = next((a for a in sys.argv[1:] if a.startswith('kgv')), 'kgv4')   # 읽을 지식그래프의 판
+ONLY_G = '--structured' in sys.argv                                    # 코드가 뽑은 틀 번호(G…)가 붙은 기초 질의만 쓴다
+TAG = ('' if KG == 'kgv4' else '_' + KG) + ('_structured' if ONLY_G else '')
 rd = lambda f: list(csv.DictReader(open(os.path.join(N, f), encoding='utf-8-sig')))
 DAMS = ['충주댐', '소양강댐', '횡성댐', '광동댐']; CODE = M.CODE; NAME = {v: k for k, v in CODE.items()}
 def J(w, pair):
@@ -27,12 +30,12 @@ VARS = ['수위', '저수량', '강우량', '유입량', '총방류량', '저수
 
 # ---------------------------------------------------------------- 지식그래프 읽기
 P = collections.defaultdict(dict)
-for r in rd('kgv4_properties.csv'):
+for r in rd(KG + '_properties.csv'):
     P[r['entity_id']][r['property']] = r['value']
 REL = collections.defaultdict(list)
-for r in rd('kgv4_relations.csv'):
+for r in rd(KG + '_relations.csv'):
     REL[(r['subject'], r['relation'])].append(r['object'])
-CLS = {r['entity_id']: r['class'] for r in rd('kgv4_entities.csv')}
+CLS = {r['entity_id']: r['class'] for r in rd(KG + '_entities.csv')}
 dam_of = lambda e, rel: NAME[REL[(e, rel)][0].split(':')[1]]
 APR = sorted(({'id': e, 'dam': dam_of(e, 'concernsDam'), 'date': P[e]['approvalTime'], 'content': P[e]['approvalContent'],
                'ops': REL[(e, 'authorizes')]} for e, c in CLS.items() if c == 'Approval'), key=lambda a: (a['date'], int(a['id'].split(':')[1])))
@@ -98,15 +101,15 @@ CD = [d for d in DAMS if d in CRI]                                       # 운�
 adate = lambda R, dam: R.choice(sorted({a['date'] for a in a_of(dam)}))
 one = lambda dam, date: [a for a in a_of(dam) if a['date'] == date]
 
-tpl('CQ5', 1, CD, lambda R, d: {'댐': d}, lambda s: '%s의 홍수기 제한수위는 얼마야?' % s['댐'],
+tpl('CQ5', 1, CD, lambda R, d: {'댐': d}, lambda s: '%s의 %s는 얼마야?' % (s['댐'], CRI[s['댐']][1]['criterionType']),
     lambda s: '%s %s' % (CRI[s['댐']][1]['criterionValue'], CRI[s['댐']][1]['unit']), {'댐': '충주댐'})
 tpl('CQ5', 2, CD, lambda R, d: {'댐': d}, lambda s: '%s에 적용되는 운영기준은 뭐야?' % s['댐'],
     lambda s: '%s %s %s' % (CRI[s['댐']][1]['criterionType'], CRI[s['댐']][1]['criterionValue'], CRI[s['댐']][1]['unit']), {'댐': '소양강댐'})
-tpl('CQ5', 11, None, None, lambda s: '댐별 홍수기 제한수위를 모두 알려줘',
+tpl('CQ5', 11, None, None, lambda s: '댐별 %s를 모두 알려줘' % sorted({p['criterionType'] for _, p in CRI.values()})[0],
     lambda s: ', '.join(sorted((p['criterionValue'] for _, p in CRI.values()), key=float)) + ' EL.m', {})
 
 tpl('CQ4', 3, DAMS, lambda R, d: {'댐': d}, lambda s: '%s의 방류 승인일을 모두 알려줘' % s['댐'],
-    lambda s: (lambda ds: '%s부터 %s까지 %d개 날짜' % (ds[0], ds[-1], len(ds)))(sorted({a['date'] for a in a_of(s['댐'])})), {'댐': '광동댐'})
+    lambda s: (lambda ds: '%s부터 %s까지 %d개 날짜' % (ds[0], ds[-1], len(ds)) + (': ' + ', '.join(ds) if KG != 'kgv4' else ''))(sorted({a['date'] for a in a_of(s['댐'])})), {'댐': '광동댐'})
 tpl('CQ4', 4, DAMS, lambda R, d: {'댐': d}, lambda s: '%s의 첫 방류 승인은 언제야?' % s['댐'], lambda s: a_of(s['댐'])[0]['date'], {'댐': '횡성댐'})
 tpl('CQ4', 5, DAMS, lambda R, d: {'댐': d}, lambda s: '%s의 가장 최근 방류 승인은 언제야?' % s['댐'], lambda s: a_of(s['댐'])[-1]['date'], {'댐': '횡성댐'})
 tpl('CQ4', 6, DAMS, lambda R, d: {'댐': d, '날짜': adate(R, d)}, lambda s: '%s의 %s 방류 승인을 알려줘' % (s['댐'], s['날짜']),
@@ -133,7 +136,7 @@ tpl('CQ3', 8, DAMS, lambda R, d: (lambda dt: {'댐': d, '날짜': dt} if any(a['
 tpl('CQ3', 11, DAMS, lambda R, d: {'댐': d, '종류': R.choice(sorted({o['type'] for o in o_of(d)}))}, lambda s: '%s에서 %s 몇 번 있었어?' % (s['댐'], J(s['종류'], '은는')),
     lambda s: '%d번' % sum(o['type'] == s['종류'] for o in o_of(s['댐'])), {'댐': '광동댐', '종류': '증가방류'})
 
-tpl('CQ6', 1, CD, lambda R, d: {'댐': d}, lambda s: '%s 홍수기 제한수위의 근거 문서는 뭐야?' % s['댐'],
+tpl('CQ6', 1, CD, lambda R, d: {'댐': d}, lambda s: '%s %s의 근거 문서는 뭐야?' % (s['댐'], CRI[s['댐']][1]['criterionType']),
     lambda s: (lambda p: '%s %s' % (p['sourceTitle'], p['sourceLocator']))(src(CRI[s['댐']][0])), {'댐': '충주댐'})
 tpl('CQ6', 3, DAMS, lambda R, d: {'댐': d, '변수': R.choice(VARS)}, lambda s: '%s %s 측정값의 출처는 어디야?' % (s['댐'], s['변수']),
     lambda s: src('HMS:%s:%s' % (CODE[s['댐']], s['변수']))['sourceTitle'], {'댐': '충주댐', '변수': '수위'})
@@ -226,7 +229,7 @@ tpl('CQ1', 13, DAMS, lambda R, d: {'댐': d}, lambda s: '%s의 지금 수문 상
 # ---------------------------------------------------------------- 실행
 def main():
     base = json.load(open(os.path.join(H, 'base_queries.json'), encoding='utf-8'))
-    kept = [(cq, x) for cq, v in base.items() if cq != '설명' for x in v['문항'] if x['판단'] == '남김']
+    kept = [(cq, x) for cq, v in base.items() if cq != '설명' for x in v['문항'] if x['판단'] == '남김' and (x['구조'].startswith('G') or not ONLY_G)]
     if '--check' in sys.argv:                                            # 기초 질의의 값을 넣어 적힌 정답과 견준다(눈으로 확인)
         for cq, x in kept:
             t = TPL[(cq, x['번호'])]
@@ -235,7 +238,7 @@ def main():
     out = []; short = []
     for cq, x in kept:
         t = TPL[(cq, x['번호'])]; R = random.Random('%d-%s-%d' % (SEED, cq, x['번호'])); bid = '%s-%02d' % (cq, x['번호'])
-        out.append({'번호': 'B-' + bid, '종류': '기초', 'CQ': cq, '기초 질의': bid, '질문': x['질문'].replace('[', '').replace(']', ''), '정답': x['정답'], '채운 값': t['base']})
+        out.append({'번호': 'B-' + bid, '종류': '기초', 'CQ': cq, '기초 질의': bid, '질문': x['질문'].replace('[', '').replace(']', ''), '정답': x['정답'] if KG == 'kgv4' else t['ans'](t['base']), '채운 값': t['base']})   # 다른 판에서는 기초 질의의 정답도 다시 구한다
         got = []; seen = [t['base']]
         if t['pick']:
             dams = (t['dams'] or [None])[:]; R.shuffle(dams)
@@ -251,9 +254,9 @@ def main():
             out.append({'번호': 'F-%s-%d' % (bid, i), '종류': '채움', 'CQ': cq, '기초 질의': bid, '질문': t['text'](s), '정답': t['ans'](s), '채운 값': s})
         if len(got) < PER:
             short.append('%s: %d개' % (bid, len(got)))
-    json.dump({'설명': '확장 ① 틀 채우기의 결과. fill_templates.py가 만든다. 씨앗 %d, 틀마다 %d개까지.' % (SEED, PER), '문항': out},
-              open(os.path.join(H, 'filled.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    with open(os.path.join(H, 'filled.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+    json.dump({'설명': '틀 채우기의 결과. fill_templates.py가 만든다. 지식그래프 %s, 씨앗 %d, 틀마다 %d개까지.' % (KG, SEED, PER), '문항': out},
+              open(os.path.join(H, 'filled%s.json' % TAG), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    with open(os.path.join(H, 'filled%s.csv' % TAG), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f); w.writerow(['번호', '종류', 'CQ', '기초 질의', '질문', '정답'])
         w.writerows([o['번호'], o['종류'], o['CQ'], o['기초 질의'], o['질문'], o['정답']] for o in out)
     n = collections.Counter((o['CQ'], o['종류']) for o in out)
