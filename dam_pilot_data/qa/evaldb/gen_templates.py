@@ -8,19 +8,22 @@
 원 논문과 다른 점: 원 논문은 틀을 무작위로 뽑지만, 우리 온톨로지는 작아서 관계 수(MAXE)까지의 틀을 빠짐없이 만든다. 비교 함수는 이상·이하 둘만 둔다.
 식별용 속성(SKIP)은 틀에 넣지 않는다. 시각별 측정값은 지식그래프 밖에 있어 이 단계에서는 다루지 않는다.
 출력: templates.csv (틀, 채운 예, 실행한 답), templates_summary.csv
+사용: python3 gen_templates.py [관계 수] [kgv4|kgv5]
 사용: python3 qa/evaldb/gen_templates.py [관계 수의 상한, 기본 2]"""
 import csv, os, random, sys, collections
 H = os.path.dirname(os.path.abspath(__file__)); N = os.path.join(H, '..', '..', '03_normalized')
 rd = lambda f: list(csv.DictReader(open(os.path.join(N, f), encoding='utf-8-sig')))
-MAXE = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+MAXE = int(next((a for a in sys.argv[1:] if a.isdigit()), 2))
+KG = next((a for a in sys.argv[1:] if a.startswith('kgv')), 'kgv4')   # 읽을 지식그래프의 판. kgv5는 2026-12에 자료를 더해 다시 만든 것
+TAG = '' if KG == 'kgv4' else '_' + KG                                 # kgv4가 아니면 출력 이름에 판을 붙인다(templates_kgv5.csv)
 UNNAMED = {'Approval', 'Operation', 'EvidenceSource'}                # 사용자가 이름으로 부를 수 없는 개체의 클래스(예: '승인 3349'). 날짜나 댐으로 가리켜야 한다
 SKIP = {'damName', 'stationCode', 'sourceLocator'}                      # 식별용 속성: 개체 자체를 가리키는 값이라 틀에 넣으면 같은 질문이 겹친다
-ENT = {r['entity_id']: r for r in rd('kgv4_entities.csv')}; KO = {r['name']: r['label_ko'] for r in rd('kgv4_schema_notes.csv')}
+ENT = {r['entity_id']: r for r in rd(KG + '_entities.csv')}; KO = {r['name']: r['label_ko'] for r in rd('kgv4_schema_notes.csv')}
 PROP = collections.defaultdict(dict); DT = {}
-for p in rd('kgv4_properties.csv'):
+for p in rd(KG + '_properties.csv'):
     PROP[p['entity_id']][p['property']] = p['value']; DT[(ENT[p['entity_id']]['class'], p['property'])] = p['datatype']
 OUT = collections.defaultdict(list); INC = collections.defaultdict(list); OBJ = set()
-for r in rd('kgv4_relations.csv'):
+for r in rd(KG + '_relations.csv'):
     OUT[(r['subject'], r['relation'])].append(r['object']); INC[(r['object'], r['relation'])].append(r['subject'])
     OBJ.add((ENT[r['subject']]['class'], r['relation'], ENT[r['object']]['class']))
 BYCLS = collections.defaultdict(list)
@@ -154,12 +157,12 @@ for t in sorted(trees, key=repr):
         rows.append([nedge(t), f, show(t, ()), answer, len(ans), len(groups), maxans, '; '.join(flags), repr(t)])
 rows.sort(key=lambda r: (r[0], r[2], r[1]))
 clean = collections.Counter(r[0] for r in rows if not r[7]); flagged = collections.Counter(fl for r in rows for fl in r[7].split('; ') if fl)
-with open(os.path.join(H, 'templates.csv'), 'w', encoding='utf-8-sig', newline='') as fo:
+with open(os.path.join(H, 'templates%s.csv' % TAG), 'w', encoding='utf-8-sig', newline='') as fo:
     w = csv.writer(fo); w.writerow(['번호', '관계 수', '함수', '틀(?는 묻는 노드, [ ]는 채운 예)', '실행한 답', '답의 개수', '채울 수 있는 경우의 수', '답 개수의 최대', '자동 점검', '물을 만한가(연구자)', '표준 질문(연구자)', '틀의 구조'])
     for i, r in enumerate(rows, 1):
         w.writerow(['G%04d' % i] + r[:8] + ['', ''] + r[8:])
 cnt = collections.Counter((r[0], r[1]) for r in rows); fs = ['없음', '세기', '가장 큰', '가장 작은', '이상', '이하', '최댓값', '최솟값']
-with open(os.path.join(H, 'templates_summary.csv'), 'w', encoding='utf-8-sig', newline='') as fo:
+with open(os.path.join(H, 'templates_summary%s.csv' % TAG), 'w', encoding='utf-8-sig', newline='') as fo:
     w = csv.writer(fo); w.writerow(['관계 수'] + fs + ['합계'])
     for k in range(1, MAXE + 1):
         w.writerow([k] + [cnt[(k, f)] for f in fs] + [sum(cnt[(k, f)] for f in fs)])
