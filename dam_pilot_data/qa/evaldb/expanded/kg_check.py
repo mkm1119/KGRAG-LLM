@@ -5,6 +5,7 @@
  - 판정
      지식그래프로 답함            개체·속성·관계만으로 답이 나오고 정답과 같음
      글을 풀어야 답함             답이 속성의 글(승인 내용) 안에 뭉쳐 있어 글을 풀어야 나옴
+     지식그래프의 본문을 읽어 답함  조문 본문이 지식그래프의 속성으로 있고, 정답에 인용된 문장이 그 안에 있음(글을 읽어야 답이 됨)
      밖의 자료가 있어야 함        측정값 파일이나 조문 본문이 있어야 답이 나옴. 지식그래프는 찾아갈 곳만 알려 줌
      답 못 함                     지식그래프에도 밖의 자료에도 답이 없음
      범위 밖                      유형 12. 답이 없는 것이 맞음
@@ -41,7 +42,7 @@ def content(a):
     """승인 내용의 글을 푼다. v6에서 속성이 나뉘어 있으면 그것을 쓴다."""
     p = PROP[a]
     if 'approvedDischarge' in p or 'dischargeStart' in p:
-        return {'start': p.get('dischargeStart', ''), 'end': p.get('dischargeEnd', ''), 'amount': p.get('approvedDischarge', ''), 'note': p.get('approvalNote', '')}, False
+        return {'start': p.get('dischargeStart', '').replace('T', ' '), 'end': p.get('dischargeEnd', '').replace('T', ' '), 'amount': p.get('approvedDischarge', ''), 'note': p.get('approvalNote', '')}, False
     s = p['approvalContent']
     g = lambda pat: (re.search(pat, s) or [None, ''])[1]
     return {'start': g(r'방류시작 ([\d\- :]+)'), 'end': g(r'방류종료 ([\d\- :]+)'), 'amount': g(r'접수방류량 ([\d.]+)'), 'note': g(r'비고: (.*)$')}, True
@@ -57,6 +58,7 @@ def src(e):
 
 
 A, A2, B, C, X = '지식그래프로 답함', '글을 풀어야 답함', '밖의 자료가 있어야 함', '답 못 함', '범위 밖'
+A3 = '지식그래프의 본문을 읽어 답함'
 Q = {}
 
 
@@ -114,7 +116,7 @@ def law(qid, ctype, token):
         s = [s for x in c for s in REL[(x, 'supportedBy')]]
         t = ' '.join(PROP[x].get('articleText', '') for x in s)
         if token in t:
-            return (A, '본문 속성에서 찾음: …%s…' % token)
+            return (A3, token)
         return (B, '조문 본문. 지식그래프는 근거 위치(%s)만 알려 줌' % ', '.join(PROP[x].get('sourceLocator', '') for x in s))
     Q[qid] = (f, ())
 
@@ -163,11 +165,12 @@ yn_all = lambda xs: '예 (%d건 모두)' % len(xs) if all(xs) else '아니오'
 @q('E09-10')
 def _():
     a = apr('횡성댐', '2022-08-09'); o = auth(a)
-    if not o and REL[(a, 'revises')]:
-        o = auth(REL[(a, 'revises')][0])
+    chain = [a]
+    while not o and REL[(chain[-1], 'revises')]:
+        chain.append(REL[(chain[-1], 'revises')][0]); o = auth(chain[-1])
     if any(PROP[x]['operationType'] == '감소방류' for x in o):
         return (A, oplist(o))
-    return (C, '이 승인에 이어진 감소방류가 없음' + ('. 변경 승인이 원래 승인과 이어지지 않아 운영행위도 없음' if not o else '. 원래 승인의 운영행위: ' + oplist(o)))
+    return (C, '이 승인에 이어진 감소방류가 없음' + ('. 변경 승인이 원래 승인과 이어지지 않아 운영행위도 없음' if not o else '. 변경 승인을 따라가 찾은 원래 승인(%s)의 운영행위: %s' % (PROP[chain[-1]]['approvalTime'], oplist(o))))
 
 
 # ---- 유형 11
@@ -184,7 +187,9 @@ def meas(extra=''):
         ok = all(len(REL[(DAM[d], 'hasHydrometeorologicalState')]) == 6 for d in DAMS)
         if HASP('observedValue'):
             return (A, '관측값이 지식그래프에 있음')
-        return (B if ok else C, '측정값 파일' + extra + '. 지식그래프는 댐 → 측정 변수 → 관측소 코드까지만 알려 줌' + (' (온톨로지에 관측 시각·값을 가리키는 것이 없음)' if not HASR('hasObservation') and not HASP('observationStore') else ' (온톨로지에 관측값이 있는 곳과 시각·값의 뜻이 적혀 있음)'))
+        if HASP('observationStore'):
+            return (B if ok else C, '측정값 파일' + extra + '. 지식그래프가 값이 있는 파일·열·단위·기간과 시각 읽는 법까지 알려 줌')
+        return (B if ok else C, '측정값 파일' + extra + '. 지식그래프는 댐 → 측정 변수 → 관측소 코드까지만 알려 줌')
     return f
 
 
@@ -209,8 +214,8 @@ def main():
     rows = []; cnt = collections.Counter()
     for qid, g in gold.items():
         v, ans = Q[qid][0]()
-        if v in (A, A2):
-            toks = [t for t in re.split(r'[,~] ?', ans) if t.strip()] if qid not in ('E05-04',) else [ans]
+        if v in (A, A2, A3):
+            toks = [t for t in re.split(r'[,~] ?', ans) if t.strip()] if qid not in ('E05-04',) and v != A3 else [ans]
             if not all(norm(t.rstrip(' (')) in norm(g['정답']) for t in toks):
                 v = '틀림'
         cnt[v] += 1
