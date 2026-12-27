@@ -2,10 +2,11 @@
 """판정 결과를 모은다. 서로 모르는 판정자(LLM) 여럿이 낸 예/아니오를 틀마다 모아 일치한 정도를 센다. stdlib만 사용.
 
  - 판정자는 prompts/judge_relevance.md의 물음과 frames_<판>.csv의 틀만 받는다(자료의 값, 지난 결정은 받지 않는다). 틀의 순서는 판정자마다 다르게 섞는다.
- - 남기는 기준: 과반이 "예"(셋이면 둘 이상). 몇이 "예"를 주었는지를 그대로 적어 두어 기준을 바꿔 볼 수 있게 한다.
+ - 남기는 기준: "예"가 need개 이상. 기본은 과반(셋이면 둘). 몇이 "예"를 주었는지를 그대로 적어 두어 기준을 바꿔 볼 수 있게 한다.
+   2026-12-27 연구자 결정: 판정자 셋이 모두 "예"를 준 틀만 남긴다(need=3). 의견이 갈린 40개는 버린다.
 입력: judgments/<판>_judge<N>.json  (판정자가 낸 JSON 배열 [{"번호", "판정", "이유"}])
 출력: frames_judged_<판>.csv
-사용: python3 judge_merge.py [kgv5]
+사용: python3 judge_merge.py [kgv5] [need=3]
 """
 import collections, csv, glob, itertools, json, os, sys
 
@@ -20,10 +21,10 @@ def main():
         miss = [i for i in ids if i not in d]; extra = [i for i in d if i not in ids]; bad = [i for i in ids if i in d and d[i]['판정'] not in ('예', '아니오')]
         print('%s: %d개 | 빠진 것 %d, 없는 번호 %d, 예/아니오가 아닌 것 %d | 예 %d' % (os.path.basename(fn), len(d), len(miss), len(extra), len(bad), sum(d[i]['판정'] == '예' for i in ids if i in d)))
         J.append(d)
-    n = len(J); out = []
+    n = len(J); out = []; need = int(next((x[5:] for x in sys.argv[1:] if x.startswith('need=')), n // 2 + 1))
     for f in frames:
         v = [j.get(f['번호'], {}).get('판정', '') for j in J]; yes = v.count('예')
-        row = dict(f); row['예의 수'] = yes; row['판정자 수'] = n; row['결과'] = '남김' if yes * 2 > n else '버림'
+        row = dict(f); row['예의 수'] = yes; row['판정자 수'] = n; row['결과'] = '남김' if yes >= need else '버림'
         for k, j in enumerate(J, 1):
             row['판정%d' % k] = v[k - 1]; row['이유%d' % k] = j.get(f['번호'], {}).get('이유', '')
         out.append(row)
