@@ -456,3 +456,28 @@ def fig_goldflow(q, cond, code, raw, ans):
             f.arrow(xs[0] + ws[0] / 2, y + rh + 0.4, xs[0] + ws[0] / 2, y + rh + gy - 0.4, color=NAVY, lw=1.5)
             f.arrow(xs[2] + ws[2] / 2, y + rh + 0.4, xs[2] + ws[2] / 2, y + rh + gy - 0.4, color=NAVY, lw=1.5)
     return f.xml('정답을 구하는 세 단계')
+
+
+def fig_goldmacro(rows, n):
+    """문항마다 계산 방법을 정하고, 코드가 원자료에서 정답을 구하는 것을 전체로 보임. rows = [(질문, 계산 방법, 원자료, 정답)]"""
+    ws = [44, 40, 24, 23, 25]; gp = 4; hh, rh, g = 13, 22, 3
+    xs = [sum(ws[:i]) + gp * i for i in range(5)]
+    f = Fig(W, hh + 2 + len(rows) * (rh + g) + 9)
+    B, C = WHO['LLM'], WHO['코드']
+    heads = [('질문 %d개' % n, ''), ('계산 방법', '문항마다 한 줄'), ('코드', 'LLM이 만듦'), ('원자료', '코드가 읽음'), ('정답 %d개' % n, '')]
+    for (h, s_), x, w in zip(heads, xs, ws):
+        f.box(x, 0, w, hh, [L(h, 10.5, True, 'FFFFFF')] + ([L(s_, 8.5, False, 'FFFFFF')] if s_ else []), fill=NAVY, line=NAVY, adj=10000, inset=0.2, lh=14.5)
+    for r, (q, cond, raw, ans) in enumerate(rows):
+        y = hh + 2 + r * (rh + g)
+        f.box(xs[0], y, ws[0], rh, fill='FFFFFF', line='7F7F7F', lw=1.0, adj=6000)
+        f.text(xs[0] + 1.8, y + 1, ws[0] - 3.6, rh - 2, [L(q, 9)], align='left', lh=13.5)
+        f.box(xs[1], y, ws[1], rh, fill=WHO['연구자'][0], line=WHO['연구자'][1], lw=1.0, adj=6000)
+        f.text(xs[1] + 1.8, y + 1, ws[1] - 3.6, rh - 2, [L(cond, 9, True, INK)], align='left', lh=13.5)
+        f.box(xs[2], y + 4, ws[2], rh - 8, [L('코드', 10, True, 'FFFFFF')], fill=B[1], line=B[1], adj=20000, inset=0.2)
+        f.box(xs[3], y, ws[3], rh, [L(t, 9, True, INK) for t in raw.split('\n')], fill='F2F2F2', line='7F7F7F', lw=1.0, shape='rect', lh=13.5, inset=0.4)
+        f.box(xs[4], y, ws[4], rh, [L(t, 10.5, True, GREEN) for t in ans.split('\n')], fill=C[0], line=C[1], lw=1.25, adj=6000, lh=15, inset=0.4)
+        for i in (1, 2, 3, 4):
+            f.arrow(xs[i] - gp + 0.3, y + rh / 2, xs[i] - 0.3, y + rh / 2, color=NAVY, lw=1.25)
+    yb = hh + 2 + len(rows) * (rh + g)
+    f.text(0, yb, W, 8, [[('⋮   ', 11, True, GRAY), ('%d문항 모두, 문항마다 계산 방법 한 줄과 코드 하나가 있다' % n, 9.5, True, NAVY)]])
+    return f.xml('문항마다 계산 방법과 코드로 정답을 구함')
