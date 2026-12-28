@@ -202,16 +202,26 @@ print('saved', OUT, 'refs', ORDER)
 
 # ------------------------------------------------------------------ 단색(남색 한 가지의 농도)으로 바꿈
 def _gray(out):
-    import zipfile, re, shutil, subprocess, tempfile
-    BASE = (0x1F, 0x38, 0x64)
-    def g(h):
+    import zipfile, re, shutil, subprocess, tempfile, colorsys
+    HUE, SAT = 216 / 360, 0.62
+    def g(h, dark=False):
         r, gg, bl = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
-        v = round(0.299 * r + 0.587 * gg + 0.114 * bl)
         if r == gg == bl:
             return h.upper()          # 검정, 회색, 흰색은 그대로
-        t = (v / 255) ** 1.7          # 중간 농도를 짙게 하여 흰 글자가 잘 보이게 함
-        return '%02X%02X%02X' % tuple(round(c + (255 - c) * t) for c in BASE)
-    pat = re.compile(r'((?:<a:srgbClr val|<w:color w:val|w:fill|w:color|w:themeColor-none)=")([0-9A-Fa-f]{6})(")')
+        v = (0.299 * r + 0.587 * gg + 0.114 * bl) / 255
+        if dark:                      # 선과 글자: 짙게
+            li = 0.20 + 0.25 * v
+        else:                         # 채움: 짙은 것은 더 짙게, 옅은 것은 맑게
+            li = 0.22 + 0.74 * v ** 1.8
+        return '%02X%02X%02X' % tuple(round(c * 255) for c in colorsys.hls_to_rgb(HUE, li, SAT))
+    fillp = re.compile(r'((?:<a:srgbClr val|w:fill)=")([0-9A-Fa-f]{6})(")')
+    darkp = re.compile(r'((?:<w:color w:val|w:color)=")([0-9A-Fa-f]{6})(")')
+    lnp = re.compile(r'<a:ln\b[^>]*>.*?</a:ln>', re.S)
+    def conv(s):
+        s = lnp.sub(lambda m: re.sub(r'<a:srgbClr val="([0-9A-Fa-f]{6})"', lambda k: '<a:srgbClr VAL="%s"' % g(k.group(1), True), m.group(0)), s)
+        s = fillp.sub(lambda m: m.group(1) + g(m.group(2)) + m.group(3), s)
+        s = darkp.sub(lambda m: m.group(1) + g(m.group(2), True) + m.group(3), s)
+        return s.replace('<a:srgbClr VAL="', '<a:srgbClr val="')
     tmp = out + '.tmp'
     zi = zipfile.ZipFile(out)
     with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zo:
@@ -219,12 +229,12 @@ def _gray(out):
             data = zi.read(it.filename)
             if it.filename.endswith('.xml'):
                 s = data.decode('utf8')
-                s = pat.sub(lambda m: m.group(1) + g(m.group(2)) + m.group(3), s)
+                s = conv(s)
                 s = re.sub(r' w:themeColor="[^"]*"| w:themeTint="[^"]*"| w:themeShade="[^"]*"', '', s)
                 data = s.encode('utf8')
             elif it.filename.endswith('.png'):
                 d = tempfile.mkdtemp(); open(d + '/a.png', 'wb').write(data)
-                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', d + '/a.png', '-vf', "format=gray,format=rgb24,lutrgb=r='31+val*224/255':g='56+val*199/255':b='100+val*155/255'", d + '/b.png'], check=True)
+                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', d + '/a.png', '-vf', "format=gray,eq=contrast=1.25,format=rgb24,lutrgb=r='20+val*235/255':g='50+val*205/255':b='110+val*145/255'", d + '/b.png'], check=True)
                 data = open(d + '/b.png', 'rb').read()
             zo.writestr(it, data)
     shutil.move(tmp, out)
