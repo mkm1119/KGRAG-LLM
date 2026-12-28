@@ -392,7 +392,7 @@ def fig_review(n_all, cards, n_keep):
             col = 'BF9000'
         f.box(x, y, w, ch, fill='FFFFFF', line=col, lw=1.0, adj=6000)
         f.box(x, y, 21, ch, [L(kind, 9, True, 'FFFFFF'), L('%d개' % n, 10.5, True, 'FFFFFF')], fill=col, line=col, adj=9000, lh=14, inset=0.2)
-        f.text(x + 23, y + 0.8, w - 25, 7.6, [L(rule, 8.5, True, INK)], align='left')
+        f.text(x + 23, y + 1, w - 24, 8.4, [L(rule, 8.5, True, INK)], align='left')
         f.text(x + 23, y + 9.6, w - 25, 8, [[('예  ', 7.5, True, GRAY), (ex, 8, False, GRAY)]], align='left')
         f.path([(27.5, H_ / 2), (31.5, H_ / 2), (31.5, y + ch / 2), (x - 0.5, y + ch / 2)], color=NAVY, lw=1.0)
         if keep:
