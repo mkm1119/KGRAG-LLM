@@ -212,7 +212,9 @@ def _gray(out):
         if dark:                      # 선과 글자: 짙게
             li = 0.20 + 0.25 * v
         else:                         # 채움: 짙은 것은 더 짙게, 옅은 것은 맑게
-            li = 0.22 + 0.74 * v ** 1.8
+            if v > 0.62:
+                return 'FFFFFF'       # 옅은 채움은 흰 배경으로
+            li = 0.22 + 0.25 * v
         return '%02X%02X%02X' % tuple(round(c * 255) for c in colorsys.hls_to_rgb(HUE, li, SAT))
     fillp = re.compile(r'((?:<a:srgbClr val|w:fill)=")([0-9A-Fa-f]{6})(")')
     darkp = re.compile(r'((?:<w:color w:val|w:color)=")([0-9A-Fa-f]{6})(")')
