@@ -53,7 +53,7 @@ n_na = sum(1 for x in gold if not x['답할 수 있나'])
 n_ver = len(ver) + 2; assert all(r['결과'] == '일치' for r in ver)
 LV = lambda k: collections.Counter((r['환류 판정'], r['없는 것']) for r in k.values())
 c5, c6 = LV(k5), LV(k6)
-assert n_all == 135 and n_keep == len(gold) == 115 and n_na == 0, (n_all, n_keep)
+assert n_all == 135 and n_keep == len(gold) == 114 and n_na == 0, (n_all, n_keep)
 assert c5[('답함', '')] == 27 and c5[('못 답함', '스키마')] == 87 and c6[('답함', '')] == 40 and c6[('저장소를 거쳐 답함', '')] == 74, (c5, c6)
 assert not any(r['환류 판정'] == '답이 틀림' for r in list(k5.values()) + list(k6.values()))
 assert all(k6[k]['환류 판정'] == '답함' for k in k5 if k5[k]['환류 판정'] == '답함')
@@ -128,16 +128,16 @@ UNIT = {'E01-03', 'E01-10', 'E02-02', 'E02-06', 'E03-09', 'E04-01', 'E05-02', 'E
 AMBI = {'E02-08', 'E07-06', 'E10-08', 'E10-09', 'N5-1'}
 fixed = [x for x in gold if x['LLM이 쓴 원래 질문']]
 n_unit = sum(x['번호'] in UNIT for x in fixed); n_ambi = sum(x['번호'] in AMBI for x in fixed); n_when = len(fixed) - n_unit - n_ambi
-assert (len(fixed), n_unit, n_ambi, n_when) == (28, 11, 5, 12), (len(fixed), n_unit, n_ambi, n_when)
+assert (len(fixed), n_unit, n_ambi, n_when) == (27, 11, 5, 11), (len(fixed), n_unit, n_ambi, n_when)
 drop = [r for r in rev if r['남김/버림'] == '버림']
-NA4 = ('E08-05', 'E09-05', 'E09-10', 'N5-2')
+NA4 = ('E08-05', 'E09-05', 'E09-10', 'N5-2', 'E09-03')
 d_out = [r for r in drop if r['번호'].startswith('E12-')]; d_na = [r for r in drop if r['번호'] in NA4]; d_dup = [r for r in drop if r not in d_out and r not in d_na]
-assert (len(d_dup), len(d_out), len(d_na)) == (6, 10, 4)
+assert (len(d_dup), len(d_out), len(d_na)) == (6, 10, 5)
 lis('LLM이 쓴 %d개를 연구자가 유형별로 읽고, 미리 정한 기준에 따라 버리거나 고쳤다. 묻는 내용은 바꾸지 않았다.' % n_all,
     '버리는 기준: 남긴 질문과 같은 꼴인 것, 그리고 지금 가진 자료로 답이 나오지 않는 것(범위 밖을 물은 것, 기록이 없는 것).',
     '고치는 기준: 날짜나 기간이 자료에 없는 것, 단위가 자료와 다른 것, 뜻이 둘 이상으로 읽히는 것.',
     '%d개를 버리고 %d개를 남겼으며, 남긴 것 가운데 %d개를 고쳤다. 그림 %d는 기준마다 실제로 한 판단의 예이다. 전체 목록은 부록 2, 3에 실었다.' % (n_drop, n_keep, len(fixed), _fn[0] + 1),
-    '기록이 없어 버린 %d개는 모두 실제 방류의 시작·종료 시각을 물었다. 지금 자료에는 승인된 내용만 있고 실제로 운영한 시각의 기록이 없다는 점을 보완 후보로 적어 둔다.' % len(d_na))
+    '기록이 없어 버린 %d개는 실제 방류의 시작·종료 시각이나 승인이 난 시각을 물었다. 지금 자료에는 승인된 내용과 승인 날짜만 있고 이 시각들의 기록이 없다는 점을 보완 후보로 적어 둔다.' % len(d_na))
 RQ = {r['번호']: r['질문'] for r in rev}
 assert G['E05-04']['LLM이 쓴 원래 질문'].startswith('충주댐 2013년 7월 15일') and G['E04-01']['LLM이 쓴 원래 질문'] and G['E07-06']['LLM이 쓴 원래 질문']
 FIG(FG.fig_review_cases([
@@ -150,7 +150,7 @@ FIG(FG.fig_review_cases([
     '연구자 검토에서 기준마다 한 판단의 예')
 WHY = {'E11-02': '남긴 "비상방류 기준은 어느 문서 몇 조에 나와 있어?"와 같은 꼴(기준의 근거 조문)', 'E11-03': '남긴 "소양강댐 수위 자료는 출처가 어디야?"와 같은 꼴(자료의 출처)',
        'E11-05': '기준의 근거 조문을 묻는 같은 꼴', 'E11-06': '자료의 출처를 묻는 같은 꼴', 'E11-08': '근거 문서의 가짓수는 운영 판단에 쓰이지 않음', 'E11-10': '자료의 출처를 묻는 같은 꼴',
-       'E08-05': '자료에 없음: 실제 방류 종료 시각의 기록', 'E09-05': '자료에 없음: 실제 방류 종료 시각의 기록', 'E09-10': '자료에 없음: 방류 중 증감 시각의 기록', 'N5-2': '자료에 없음: 실제 방류 시작 시각의 기록',
+       'E08-05': '자료에 없음: 실제 방류 종료 시각의 기록', 'E09-05': '자료에 없음: 실제 방류 종료 시각의 기록', 'E09-10': '자료에 없음: 방류 중 증감 시각의 기록', 'N5-2': '자료에 없음: 실제 방류 시작 시각의 기록', 'E09-03': '자료에 없음: 승인이 난 시각의 기록',
        'E12-01': '범위 밖: 앞날의 방류 계획', 'E12-02': '범위 밖: 수문의 개폐 상태', 'E12-03': '범위 밖: 발전량', 'E12-04': '범위 밖: 하류의 피해', 'E12-05': '범위 밖: 수질',
        'E12-06': '범위 밖: 대상이 아닌 댐', 'E12-07': '범위 밖: 승인 담당자', 'E12-08': '범위 밖: 자료가 시작되기 전의 해', 'E12-09': '범위 밖: 한 시간보다 잘게 나눈 시각', 'E12-10': '범위 밖: 안전점검 결과'}
 assert {r['번호'] for r in drop} == set(WHY)
