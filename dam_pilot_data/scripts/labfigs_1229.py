@@ -30,7 +30,7 @@ def legend(f, x, y):
 
 
 # ---------------------------------------------------------------- 요약
-STAT = {'함': ('E2F0D9', '548235', '385723'), '다음 주': ('FFF2CC', 'BF9000', '7F6000'), '향후': ('F2F2F2', 'A6A6A6', '7F7F7F'), '초안': ('E2F0D9', '548235', '385723')}
+STAT = {'함': ('E2F0D9', '548235', '385723'), '다음 주': ('FFF2CC', 'BF9000', '7F6000'), '향후': ('F2F2F2', 'A6A6A6', '7F7F7F'), '검토 전': ('E2F0D9', '548235', '385723')}
 STEPS = ['온톨로지·\n지식그래프', '기초\n질의응답', 'LLM\n질의 확장', '답변', '전문가\n자문·검토', '평가 DB', '답변 가능\n여부 점검', '온톨로지·\n지식그래프 보완']
 
 
@@ -81,7 +81,7 @@ def fig_loop(n_q, n_keep, status):
            ('03', 'LLM 질의 확장', 'LLM이 새 질문\n%d개를 씀' % n_q, 'LLM', ['LLM']),
            ('04', '답변', '검토해 %d개를 남김\n정답은 원자료에서 계산' % n_keep, '연구자', ['연구자', '코드'])]
     bot = [('05', '실무 전문가 검토', '질문의 실무 적합성과\n답변의 정확성', None, []),
-           ('06', '평가용 질의응답 DB', '%d문항\n전문가 검토 전의 초안' % n_keep, None, []),
+           ('06', '평가용 질의응답 DB', '%d문항\n전문가 검토를 거쳐 확정' % n_keep, None, []),
            ('07', '답변 가능 여부 점검', '기준 답변과 대조해\n누락된 것을 파악', None, []),
            ('08', '보완', '부족한 곳을 보완하고\n다시 점검', None, [])]
 
@@ -111,7 +111,7 @@ def fig_loop(n_q, n_keep, status):
     for i, k in enumerate(('연구자', 'LLM', '코드')):
         tag(f, 27 + i * 17, 80, k)
     f.text(W - 96, 80, 27, 5.2, [L('남은 단계', 8, False, GRAY)], align='right')
-    for i, st in enumerate(('초안', '다음 주', '향후')):
+    for i, st in enumerate(('검토 전', '다음 주', '향후')):
         stat_tag(f, W - 50 + (i - 1) * 17, 80, st)
     return f.xml('구체화한 검증 환류 구조')
 
@@ -303,3 +303,77 @@ def fig_kg(c4, c5, r5):
     f.text(30, 73.5, 34, 5.5, [L('근거 %d' % r5['supportedBy'], 8, True, GRAY)], align='left')
     f.text(xm + bw + 2, 73.5, 62, 5.5, [L('승인·운영행위·기준·측정 변수에서', 8, False, GRAY)], align='left')
     return f.xml('다시 만든 지식그래프')
+
+
+def fig_data_kg(c4, c5, r4, r5):
+    """수집한 자료와, 그 자료로 다시 만든 지식그래프. 늘어난 것을 초록과 +수로 표시."""
+    f = Fig(W, 118); bw, bh = 38, 18; xm, xr = 67, 134; yA, yD, yB = 28, 48, 70; dw = 54
+
+    def data(x, y, title, before, after):
+        f.box(x, y, dw, 19, [L(title, 9, True, INK), [(before + '  →  ', 8, False, GRAY), (after, 8.5, True, GREEN)]], fill='FFFFFF', line='7F7F7F', lw=1.0, shape='rect', lh=13.5)
+        f.box(x, y, dw, 1.6, fill='7F7F7F', line='7F7F7F', shape='rect')
+    data(0, 0, '방류 승인 기록', '80건', '131건')
+    data(W - dw, 0, '측정자료 (시간 자료, 변수 6개)', '9월 28일까지', '11월 30일까지')
+    data(W - dw, 99, '댐과 보 등의 연계운영규정', '제한수위 3건', '조문 6건 추가')
+    f.text(dw + 2, 3, W - 2 * dw - 4, 6, [L('수집한 자료', T, True, GRAY)]); f.text(dw + 2, 9, W - 2 * dw - 4, 6, [L('회색 상자는 자료, 그 아래는 지식그래프', 8, False, GRAY)])
+    pos = {'Approval': (0, yA, '방류 승인'), 'HydrometeorologicalState': (xr, yA, '측정 변수'), 'Dam': (xm, yD, '댐'), 'Operation': (0, yB, '운영행위'), 'Criterion': (xr, yB, '운영기준'), 'EvidenceSource': (xm, yB + 5, '근거 출처')}
+    for k, (x, y, nm) in pos.items():
+        d = c5[k] - c4[k]
+        fill, line = ('E2F0D9', '548235') if d else ('F2F7FC', '2E75B6')
+        if k == 'Dam':
+            fill, line = NAVY, NAVY
+        f.box(x, y, bw, bh, [L(nm, T, True, 'FFFFFF' if k == 'Dam' else NAVY), L('%d개' % c5[k] + ('  (이전 %d)' % c4[k] if d else ''), 8.5, False, 'FFFFFF' if k == 'Dam' else INK)], fill=fill, line=line, lw=1.25, lh=13.5)
+        if d:
+            pill(f, x + 1.5, y - 3.2, 13, '+%d' % d, '548235', h=6, sz=8.5)
+    G_ = lambda x1, y1, x2, y2: f.arrow(x1, y1, x2, y2, color='7F7F7F', lw=1.5)
+    G_(26, 19.6, 26, yA - 0.6); G_(xr + 26, 19.6, xr + 26, yA - 0.6); G_(xr + 26, 98.4, xr + 26, yB + bh + 0.6)
+
+    def edge(x1, y1, x2, y2, k, nm, lx=None, ly=None):
+        f.arrow(x1, y1, x2, y2, color=NAVY, lw=1.25)
+        d = r5[k] - r4[k]
+        cx, cy = (lx if lx is not None else (x1 + x2) / 2), (ly if ly is not None else (y1 + y2) / 2)
+        f.box(cx - 12, cy - 4.6, 24, 9.2, [L(nm, 7.5, True, GRAY), [('%d' % r5[k], 8, True, INK)] + ([(' (+%d)' % d, 8, True, GREEN)] if d else [])], fill='FFFFFF', line=None, shape='rect', lh=11, inset=0.1)
+    edge(bw + 0.5, yA + 12, xm - 0.5, yD + 4, 'concernsDam', '대상 댐')
+    edge(bw + 0.5, yB + 5, xm - 0.5, yD + 14, 'performedOnDam', '수행 대상 댐')
+    edge(10, yA + bh + 0.5, 10, yB - 0.5, 'authorizes', '허가함', lx=23)
+    edge(xm + bw + 0.5, yD + 4, xr - 0.5, yA + 12, 'hasHydrometeorologicalState', '측정 변수를 가짐')
+    edge(xr - 0.5, yB + 5, xm + bw + 0.5, yD + 14, 'appliesToDam', '적용 댐')
+    f.line(bw + 0.5, yB + 14, xm - 0.5, yB + 14, color='7F7F7F', lw=1.0, dash=True); f.line(xr - 0.5, yB + 14, xm + bw + 0.5, yB + 14, color='7F7F7F', lw=1.0, dash=True)
+    d = r5['supportedBy'] - r4['supportedBy']
+    f.text(xm - 16, yB + 24.5, bw + 32, 5.5, [[('근거 %d' % r5['supportedBy'], 8, True, GRAY), (' (+%d)' % d, 8, True, GREEN)]])
+    pill(f, 0, 101, 13, '+수', '548235', h=6, sz=8.5); f.text(15, 101, 50, 6, [L('이전보다 늘어난 수', 8, False, GRAY)], align='left')
+    return f.xml('수집한 자료와 지식그래프')
+
+
+def fig_seeds(seed):
+    """유형 12개와 대표 질문."""
+    cw, ch, g = 84, 17.5, 3
+    f = Fig(W, 6 * ch + 5 * g)
+    for i, s in enumerate(seed):
+        x, y = (i // 6) * (cw + 4), (i % 6) * (ch + g)
+        new = s['번호'] in (8, 9, 10, 11)
+        f.box(x, y, cw, ch, fill='FFFFFF', line='BF9000', lw=1.0, adj=7000)
+        f.box(x, y, 9, ch, [L(str(s['번호']), 11, True, 'FFFFFF')], fill='BF9000', line='BF9000', adj=14000, inset=0.1)
+        f.text(x + 11, y + 0.8, cw - 13, 6, [[(s['유형'], 9.5, True, '7F6000'), ('    ' + s['온톨로지의 어디'], 7.5, False, GRAY)]], align='left')
+        f.text(x + 11, y + 6.6, cw - 12.5, ch - 7.4, [L(s['대표 질문'], 8.5)], align='left', anchor='t', lh=12)
+    return f.xml('유형과 대표 질문')
+
+
+def fig_expand(typ, seedq, news):
+    """한 유형에서 질문이 넓혀진 예. news = [(질문, 달라진 점)]"""
+    rh, g = 14.5, 3; H_ = len(news) * rh + (len(news) - 1) * g
+    f = Fig(W, H_); B, L_ = WHO['LLM'], WHO['연구자']
+    f.box(0, H_ / 2 - 20, 50, 40, fill=L_[0], line=L_[1], lw=1.0, adj=6000)
+    tag(f, 33.5, H_ / 2 - 22.6, '연구자')
+    f.text(2, H_ / 2 - 17, 46, 6.5, [L('대표 질문', 9.5, True, L_[2])]); f.text(2, H_ / 2 - 10.5, 46, 5, [L(typ, 8, False, GRAY)])
+    f.text(3, H_ / 2 - 4, 44, 22, [L(seedq, 8.5)], align='left', anchor='t', lh=12.5)
+    f.box(56, H_ / 2 - 7, 17, 14, [L('LLM', 12, True, 'FFFFFF')], fill=B[1], line=B[1], adj=22000)
+    f.arrow(50.5, H_ / 2, 55.5, H_ / 2, color=NAVY, lw=1.5)
+    x = 80; w = W - x
+    for i, (q, d) in enumerate(news):
+        y = i * (rh + g)
+        f.box(x, y, w, rh, fill=B[0], line=B[1], lw=1.0, adj=7000)
+        f.text(x + 2.5, y + 0.6, w - 5, 7.4, [L(q, 8.5)], align='left')
+        f.text(x + 2.5, y + 7.8, w - 5, 6, [[('달라진 점  ', 7.5, True, B[2]), (d, 8, False, B[2])]], align='left')
+        f.path([(73.5, H_ / 2), (76.5, H_ / 2), (76.5, y + rh / 2), (x - 0.5, y + rh / 2)], color=NAVY, lw=1.0)
+    return f.xml('질문이 넓혀진 예')
