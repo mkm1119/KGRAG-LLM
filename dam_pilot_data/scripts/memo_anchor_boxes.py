@@ -19,6 +19,7 @@ class Page:
     def __init__(self, pn):
         x = subprocess.run(['pdftotext', '-bbox-layout', '-f', str(pn), '-l', str(pn), SRC, '-'], capture_output=True, text=True).stdout
         x = re.sub(r'<!DOCTYPE[^>]*>', '', x).replace('xmlns="http://www.w3.org/1999/xhtml"', '')
+        x = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', x)          # XML에 쓸 수 없는 제어 문자를 뺀다
         root = ET.fromstring(x)
         page = root.find('.//page'); self.H = float(page.get('height'))
         lines = []
