@@ -279,3 +279,27 @@ def fig_concrete(rows):
             f.text(xs[3], y, ws[3], rh - 6, [L(out, 8.5, True, col)])
             stat_tag(f, xs[3] + (ws[3] - 15) / 2, y + rh - 6.4, who if who != '초안' else '초안')
     return f.xml('단계마다 구체화한 내용')
+
+
+def fig_kg(c4, c5, r5):
+    """보충한 자료로 다시 만든 지식그래프. c4, c5 = 개념별 개체 수(이전, 지금), r5 = 관계별 수."""
+    f = Fig(W, 82); bw, bh = 42, 17; xm, xr = 65, 130
+    pos = {'Approval': (0, 5, '방류 승인'), 'Operation': (0, 43, '운영행위'), 'Dam': (xm, 24, '댐'), 'Criterion': (xr, 5, '운영기준'), 'HydrometeorologicalState': (xr, 43, '측정 변수'), 'EvidenceSource': (xm, 64, '근거 출처')}
+    for k, (x, y, nm) in pos.items():
+        up = c5[k] != c4[k]
+        fill, line = ('E2F0D9', '548235') if up else ('F2F7FC', '2E75B6')
+        if k == 'Dam':
+            fill, line = NAVY, NAVY
+        f.box(x, y, bw, bh, [L(nm, T, True, 'FFFFFF' if k == 'Dam' else NAVY), L('%d개' % c5[k] + ('  (이전 %d개)' % c4[k] if up else ''), 8.5, up, 'FFFFFF' if k == 'Dam' else (GREEN if up else INK))], fill=fill, line=line, lw=1.25, lh=13.5)
+    A = lambda x1, y1, x2, y2, **kw: f.arrow(x1, y1, x2, y2, color=NAVY, lw=1.25, **kw)
+    lab = lambda x, y, t, al: f.text(x, y, 22, 5.5, [L(t, 8, True, GRAY)], align=al)
+    A(42.5, 17, xm - 0.5, 28); lab(43, 6.5, '대상 댐 %d' % r5['concernsDam'], 'left')
+    A(42.5, 48, xm - 0.5, 37); f.text(43, 53, 23, 5.5, [L('수행 대상 댐', 8, True, GRAY)], align='left'); f.text(43, 57.5, 23, 5.5, [L('%d' % r5['performedOnDam'], 8, True, GRAY)], align='left')
+    A(14, 22.5, 14, 42.5); f.text(15.5, 29.5, 26, 5.5, [L('허가함 %d' % r5['authorizes'], 8, True, GRAY)], align='left')
+    A(xr - 0.5, 17, xm + bw + 0.5, 28); lab(xr - 22.5, 6.5, '적용 댐 %d' % r5['appliesToDam'], 'right')
+    A(xm + bw + 0.5, 37, xr - 0.5, 48); f.text(xr - 23.5, 53, 23, 5.5, [L('측정 변수를', 8, True, GRAY)], align='right'); f.text(xr - 23.5, 57.5, 23, 5.5, [L('가짐 %d' % r5['hasHydrometeorologicalState'], 8, True, GRAY)], align='right')
+    f.line(28, 60.5, 28, 72.5, color='7F7F7F', lw=1.0, head=False, dash=True); f.line(28, 72.5, xm - 0.5, 72.5, color='7F7F7F', lw=1.0, dash=True)
+    f.line(151, 60.5, 151, 72.5, color='7F7F7F', lw=1.0, head=False, dash=True); f.line(151, 72.5, xm + bw + 0.5, 72.5, color='7F7F7F', lw=1.0, dash=True)
+    f.text(30, 73.5, 34, 5.5, [L('근거 %d' % r5['supportedBy'], 8, True, GRAY)], align='left')
+    f.text(xm + bw + 2, 73.5, 62, 5.5, [L('승인·운영행위·기준·측정 변수에서', 8, False, GRAY)], align='left')
+    return f.xml('다시 만든 지식그래프')
