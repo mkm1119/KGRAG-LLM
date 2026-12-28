@@ -30,17 +30,33 @@ def legend(f, x, y):
 
 
 # ---------------------------------------------------------------- 요약
-def fig_summary(n_keep, n_ans, n_gap_fixed, n_gap_left):
-    f = Fig(W, 98); cw, ch, g = 84, 46, 4
-    cards = [('목적', NAVY, ['온톨로지·지식그래프를 검증할 평가 자료(질문과 정답)를 근거가 있는 방법으로 만든다.', '그 자료로 검증 환류 구조를 적용하여 온톨로지·지식그래프의 빈 곳을 찾고 보완한다.']),
-             ('방법', '2E75B6', ['평가 자료: 연구자가 유형과 대표 질문을 정하고, LLM이 새 질문으로 넓히고, 연구자가 검토하고, 정답은 코드가 원자료에서 계산한다.', '환류: 질문 하나를 시험 하나로 삼아 지식그래프의 정확성과 완전성을 판정하고, 보완한 뒤 전체를 다시 시험한다.']),
-             ('결과', '548235', ['평가 자료 %d문항을 만들었다(부록).' % n_keep, '환류를 한 번 적용하였다. 지식그래프에서 답이 나온 문항은 모두 정답과 같았다. 빈 곳 여섯 가지를 찾아 %d가지를 보완하였고, %d가지는 새 자료가 있어야 한다.' % (n_gap_fixed, n_gap_left)]),
-             ('한계와 다음', 'BF9000', ['전문가 검토를 받지 못하였다. 질문은 LLM이 쓴 것이다.', '다음: 전문가 검토, 새 질문으로 환류를 되풀이, 질의응답 시스템에 쓸 추론 방법(CoT, PoT) 공부.'])]
-    for i, (h, col, ps) in enumerate(cards):
-        x, y = (i % 2) * (cw + g), (i // 2) * (ch + g + 2)
-        f.box(x, y, cw, ch, fill='FFFFFF', line=col, lw=1.25, adj=4000)
-        f.box(x, y, cw, 8.5, [L(h, 11, True, 'FFFFFF')], fill=col, line=col, adj=20000)
-        f.text(x + 3, y + 11, cw - 6, ch - 13, [[('·  ' + p, 9.5, False, INK)] for p in ps], align='left', anchor='t', lh=15.5)
+STAT = {'함': ('E2F0D9', '548235', '385723'), '다음 주': ('FFF2CC', 'BF9000', '7F6000'), '향후': ('F2F2F2', 'A6A6A6', '7F7F7F')}
+STEPS = ['온톨로지·\n지식그래프', '기초\n질의응답', 'LLM\n질의 확장', '답변', '전문가\n자문·검토', '평가 DB', '답변 가능\n여부 점검', '온톨로지·\n지식그래프 보완']
+
+
+def stat_tag(f, x, y, st, w=15):
+    c = STAT[st][1]
+    f.box(x, y, w, 5.2, [L('한 것' if st == '함' else st, 8, True, 'FFFFFF')], fill=c, line=c, adj=40000, inset=0.2)
+
+
+def fig_summary(last, this, nxt, status):
+    """요약: 지난주, 이번 주, 다음 주 + 환류 구조에서 어디까지 했는지."""
+    f = Fig(W, 114); cw, g, ch = 54.6, 4.1, 62
+    cols = [('지난주', '7F7F7F', last), ('이번 주', '2E75B6', this), ('다음 주', 'BF9000', nxt)]
+    for i, (h, col, ps) in enumerate(cols):
+        x = i * (cw + g)
+        f.box(x, 0, cw, ch, fill='FFFFFF', line=col, lw=1.5 if i == 1 else 1.0, adj=4000)
+        f.box(x, 0, cw, 9, [L(h, 11.5, True, 'FFFFFF')], fill=col, line=col, adj=20000)
+        f.text(x + 2.5, 11.5, cw - 5, ch - 13, [[('·  ' + p, 9.5, False, INK)] for p in ps], align='left', anchor='t', lh=15.5)
+    f.text(0, ch + 5, W, 7, [L('검증 환류 구조에서 어디까지 했나', T + 0.5, True, NAVY)], align='left')
+    bw = 19; gap = (W - 8 * bw) / 7; y = ch + 14
+    for i, (nm, st) in enumerate(zip(STEPS, status)):
+        x = i * (bw + gap); fill, line, col = STAT[st]
+        f.box(x, y, bw, 19, [L('%02d' % (i + 1), 9, True, line)] + lines(nm, 8, st == '함', col if st != '함' else INK), fill=fill, line=line, lw=1.0, dash=(st == '향후'), lh=11.5, inset=0.2)
+        if i < 7:
+            f.arrow(x + bw + 0.3, y + 9.5, x + bw + gap - 0.3, y + 9.5, color=NAVY, lw=1.0)
+    for i, st in enumerate(('함', '다음 주', '향후')):
+        stat_tag(f, W - 51 + i * 17, y + 22, st)
     return f.xml('요약')
 
 
@@ -53,39 +69,51 @@ def fig_given():
         f.box(x, 1, bw, 17, [L('%02d' % (i + 1), 9, True, '2E75B6')] + lines(nm, 8), fill='F2F7FC', line='9DC3E6', lw=0.75, lh=11.5, inset=0.2)
         if i < 7:
             f.arrow(x + bw + 0.3, 9.5, x + bw + gap - 0.3, 9.5, color=NAVY, lw=1.0)
-    return f.xml('주신 구조')
+    return f.xml('검증 환류 구조')
 
 
-def fig_loop(n_q, n_keep, n_na):
-    f = Fig(W, 84); bw, bh, gap = 38.5, 27, 6
-    xs = [i * (bw + gap) for i in range(4)]; y1, y2 = 4, 46
+def fig_loop(n_q, n_keep, status):
+    """구체화한 구조. 한 단계는 누가 했는지, 안 한 단계는 다음 주·향후로 표시."""
+    f = Fig(W, 86); bw, bh, gap = 38.5, 28, 6
+    xs = [i * (bw + gap) for i in range(4)]; y1, y2 = 4, 47
     top = [('01', '온톨로지·지식그래프', '개념 6개, 관계 6개\n자료를 보충해 다시 만듦', '바탕', []),
            ('02', '기초 질의응답', '유형 12개와\n유형마다 대표 질문 1개', '연구자', ['연구자']),
            ('03', 'LLM 질의 확장', 'LLM이 새 질문\n%d개를 씀' % n_q, 'LLM', ['LLM']),
            ('04', '답변', '검토해 %d개를 남김\n정답은 원자료에서 계산' % n_keep, '연구자', ['연구자', '코드'])]
-    bot = [('05', '전문가 검토', '아직 하지 못함', '없음', []),
-           ('06', '평가 DB', '질문과 정답\n%d문항' % n_keep, '코드', ['코드']),
-           ('07', '답변 가능 여부 점검', '지식그래프의 답을\n원자료의 정답과 견줌', '코드', ['코드']),
-           ('08', '보완', '빈 곳을 보완하고\n전체를 다시 점검', '연구자', ['연구자'])]
+    bot = [('05', '전문가 자문·검토', '질문을 보태고\n질문과 정답을 확인', None, []),
+           ('06', '평가 DB', '질문, 계산 조건,\n정답을 정리', None, []),
+           ('07', '답변 가능 여부 점검', '질문에 온톨로지와\n지식그래프가 답하는가', None, []),
+           ('08', '보완', '부족한 곳을 보완하고\n다시 점검', None, [])]
 
-    def card(x, y, no, name, sub, who, tags):
-        fill, line, col = WHO[who]
-        f.box(x, y, bw, bh, [[(no + ' ', T, True, line), (name, T if len(name) < 10 else 9, True, col if who != '없음' else GRAY)]] + lines(sub, 8.5, False, INK if who != '없음' else GRAY),
-              fill=fill, line=line, lw=1.0, dash=(who == '없음'), lh=13, inset=0.6)
-        for i, tg in enumerate(tags):
-            tag(f, x + bw - 16.5 - i * 16, y - 2.6, tg)
-    for x, c in zip(xs, top):
-        card(x, y1, *c)
-    for x, c in zip(reversed(xs), bot):
-        card(x, y2, *c)
+    def card(i, x, y, no, name, sub, who, tags):
+        st = status[i]
+        if st == '함':
+            fill, line, col = WHO[who]; tc = INK
+        else:
+            fill, line, col = ('FFFFFF', STAT[st][1], STAT[st][2]); tc = GRAY
+        f.box(x, y, bw, bh, [[(no + ' ', T, True, line), (name, T if len(name) < 10 else 9, True, col)]] + lines(sub, 8.5, False, tc), fill=fill, line=line, lw=1.0, dash=(st == '향후'), lh=13, inset=0.6)
+        if st == '함':
+            for k, tg in enumerate(tags):
+                tag(f, x + bw - 16.5 - k * 16, y - 2.6, tg)
+        else:
+            stat_tag(f, x + bw - 16.5, y - 2.6, st)
+    for i, (x, c) in enumerate(zip(xs, top)):
+        card(i, x, y1, *c)
+    for i, (x, c) in enumerate(zip(reversed(xs), bot)):
+        card(4 + i, x, y2, *c)
     for i in range(3):
         f.arrow(xs[i] + bw + 0.5, y1 + bh / 2, xs[i + 1] - 0.5, y1 + bh / 2, color=NAVY, lw=1.25)
-        f.arrow(xs[i + 1] - 0.5, y2 + bh / 2, xs[i] + bw + 0.5, y2 + bh / 2, color=NAVY, lw=1.25)
-    f.arrow(xs[3] + bw / 2, y1 + bh + 0.5, xs[3] + bw / 2, y2 - 3.2, color=NAVY, lw=1.25)
-    f.arrow(xs[0] + bw / 2, y2 - 0.5, xs[0] + bw / 2, y1 + bh + 0.7, color=RED, lw=1.75)
-    f.text(xs[0] + bw / 2 + 2, y1 + bh + 4.2, 70, 6, [L('보완한 뒤 같은 질문으로 다시 점검', 9, True, RED)], align='left')
-    legend(f, W - 66, 78)
-    return f.xml('구성한 검증 환류 구조')
+        f.arrow(xs[i + 1] - 0.5, y2 + bh / 2, xs[i] + bw + 0.5, y2 + bh / 2, color='A6A6A6', lw=1.25)
+    f.arrow(xs[3] + bw / 2, y1 + bh + 0.5, xs[3] + bw / 2, y2 - 3.2, color='A6A6A6', lw=1.25)
+    f.arrow(xs[0] + bw / 2, y2 - 0.5, xs[0] + bw / 2, y1 + bh + 0.7, color='A6A6A6', lw=1.25, dash=True)
+    f.text(xs[0] + bw / 2 + 2, y1 + bh + 4.4, 70, 6, [L('보완한 뒤 다시 점검', 8.5, False, GRAY)], align='left')
+    f.text(0, 80, 26, 5.2, [L('한 단계를 한 쪽', 8, False, GRAY)], align='left')
+    for i, k in enumerate(('연구자', 'LLM', '코드')):
+        tag(f, 27 + i * 17, 80, k)
+    f.text(W - 78, 80, 26, 5.2, [L('아직 안 한 단계', 8, False, GRAY)], align='right')
+    for i, st in enumerate(('다음 주', '향후')):
+        stat_tag(f, W - 50 + i * 17, 80, st)
+    return f.xml('구체화한 검증 환류 구조')
 
 
 # ---------------------------------------------------------------- 평가 자료를 만드는 순서
