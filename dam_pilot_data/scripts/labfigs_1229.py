@@ -121,7 +121,7 @@ def fig_pipeline(n_seed, n_q, n_keep, n_fix, n_ver):
     f = Fig(W, 52); n = 5; gap = 4.5; bw = (W - (n - 1) * gap) / n
     st = [('연구자', '① 대표 질문', '유형을 나누고\n유형마다 하나씩\n정함', '대표 질문 %d개' % n_seed),
           ('LLM', '② 질문 확장', '대표 질문과\n다른 것을 묻는\n새 질문을 씀', '질문 %d개' % n_q),
-          ('연구자', '③ 검토', '남길지 정하고\n단위·기간·날짜를\n고침', '%d개 남김' % n_keep),
+          ('연구자', '③ 검토', '유형별로 읽고\n남길 질문을\n정함', '%d개 남김' % n_keep),
           ('코드', '④ 정답 계산', '질문마다 정한\n계산 조건대로\n원자료에서 계산', '정답 %d개' % n_keep),
           ('연구자', '⑤ 확인', '계산의 약속을 확인\n표본을 다른 코드로\n다시 계산', '%d문항 모두 일치' % n_ver)]
     for i, (who, name, body, out) in enumerate(st):
@@ -251,3 +251,31 @@ def fig_result(b5, b6, n):
         f.box(x, 38.2, 4.5, 4.5, fill=col, line=col, shape='rect'); f.text(x + 5.5, 37.4, min(46, W - x - 5.5), 6.2, [L(name, 8.5)], align='left')
     f.text(0, 44, W, 6, [L('보완 앞의 "못 답함" 가운데 스키마가 없어서인 것이 %d문항이었다.' % b5[1][1], 8.5, False, GRAY)], align='left')
     return f.xml('보완 앞뒤')
+
+
+def fig_concrete(rows):
+    """주신 체계의 단계마다 구체화한 내용. rows = [(번호, 이름, 주신 체계의 내용, 구체화한 내용, 산출, 누가 또는 진도)]"""
+    ws = [29, 41, 74, 22]; gp = 2; hh, rh = 8, 14.5
+    xs = [sum(ws[:i]) + gp * i for i in range(4)]
+    f = Fig(W, hh + 2 + len(rows) * (rh + 2) - 2)
+    for h, x, w in zip(('단계', '주신 체계의 내용', '구체화한 내용', '산출 · 진도'), xs, ws):
+        f.box(x, 0, w, hh, [L(h, 9, True, 'FFFFFF')], fill=NAVY, line=NAVY, adj=12000, inset=0.3)
+    for r, (no, name, given, ours, out, who) in enumerate(rows):
+        y = hh + 2 + r * (rh + 2)
+        done = who in WHO or '·' in who
+        if done:
+            k = who.split('·')[0]; fill, line, col = WHO[k]
+        else:
+            fill, line, col = ('FFFFFF', STAT[who][1], STAT[who][2])
+        f.box(xs[0], y, ws[0], rh, [L(no, 9, True, line)] + lines(name, 8.5, True, col), fill=fill, line=line, lw=1.0, lh=12, inset=0.4, adj=7000, dash=(who == '향후'))
+        f.box(xs[1], y, ws[1], rh, [L(given, 8, False, GRAY)], fill='FAFAFA', line='BFBFBF', lw=0.75, align='left', lh=12, inset=1.3, adj=7000)
+        f.box(xs[2], y, ws[2], rh, [L(ours, 8.5, False, INK if done else GRAY)], fill='FFFFFF', line=line, lw=1.0, align='left', lh=12.5, inset=1.4, adj=7000, dash=(who == '향후'))
+        f.arrow(xs[2] - gp + 0.1, y + rh / 2, xs[2] - 0.1, y + rh / 2, color=NAVY, lw=1.0)
+        if done:
+            f.text(xs[3], y, ws[3], rh - 6, [L(out, 9, True, col)])
+            for i, t in enumerate(who.split('·')):
+                tag(f, xs[3] + (ws[3] - 11 * len(who.split('·'))) / 2 + i * 11, y + rh - 6.4, t, w=10.6)
+        else:
+            f.text(xs[3], y, ws[3], rh - 6, [L(out, 8.5, True, col)])
+            stat_tag(f, xs[3] + (ws[3] - 15) / 2, y + rh - 6.4, who if who != '초안' else '초안')
+    return f.xml('단계마다 구체화한 내용')
