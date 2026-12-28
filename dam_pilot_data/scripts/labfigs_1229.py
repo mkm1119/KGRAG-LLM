@@ -20,11 +20,11 @@ def lines(t, sz=B_, b=False, c=INK):
 
 def tag(f, x, y, who, w=15):
     fill, line, col = WHO[who]
-    f.box(x, y, w, 5.2, [L(who, 8, True, 'FFFFFF')], fill=line, line=line, adj=40000, inset=0.2)
+    f.box(x, y - 0.8, w, 6.8, [L(who, 8, True, 'FFFFFF')], fill=line, line=line, adj=40000, inset=0.2)
 
 
 def legend(f, x, y):
-    f.text(x, y, 12, 5.2, [L('누가', 8, False, GRAY)], align='right')
+    f.text(x, y - 0.8, 12, 6.8, [L('누가', 8, False, GRAY)], align='right')
     for i, k in enumerate(('연구자', 'LLM', '코드')):
         tag(f, x + 14 + i * 17, y, k)
 
@@ -36,7 +36,7 @@ STEPS = ['온톨로지·\n지식그래프', '기초\n질의응답', 'LLM\n질의
 
 def stat_tag(f, x, y, st, w=15):
     c = STAT[st][1]
-    f.box(x, y, w, 5.2, [L('한 것' if st == '함' else st, 8, True, 'FFFFFF')], fill=c, line=c, adj=40000, inset=0.2)
+    f.box(x, y - 0.8, w, 6.8, [L('한 것' if st == '함' else st, 8, True, 'FFFFFF')], fill=c, line=c, adj=40000, inset=0.2)
 
 
 def fig_summary(last, this, nxt, status):
@@ -107,10 +107,10 @@ def fig_loop(n_q, n_keep, status):
     f.arrow(xs[3] + bw / 2, y1 + bh + 0.5, xs[3] + bw / 2, y2 - 3.2, color='A6A6A6', lw=1.25)
     f.arrow(xs[0] + bw / 2, y2 - 0.5, xs[0] + bw / 2, y1 + bh + 0.7, color='A6A6A6', lw=1.25, dash=True)
     f.text(xs[0] + bw / 2 + 2, y1 + bh + 4.4, 70, 6, [L('보완한 뒤 다시 점검', 8.5, False, GRAY)], align='left')
-    f.text(0, 80, 26, 5.2, [L('한 단계를 한 쪽', 8, False, GRAY)], align='left')
+    f.text(0, 79.2, 26, 6.8, [L('한 단계를 한 쪽', 8, False, GRAY)], align='left')
     for i, k in enumerate(('연구자', 'LLM', '코드')):
         tag(f, 27 + i * 17, 80, k)
-    f.text(W - 96, 80, 27, 5.2, [L('남은 단계', 8, False, GRAY)], align='right')
+    f.text(W - 96, 79.2, 27, 6.8, [L('남은 단계', 8, False, GRAY)], align='right')
     for i, st in enumerate(('검토 전', '다음 주', '향후')):
         stat_tag(f, W - 50 + (i - 1) * 17, 80, st)
     return f.xml('구체화한 검증 환류 구조')
