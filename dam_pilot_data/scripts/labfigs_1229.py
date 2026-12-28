@@ -360,20 +360,20 @@ def fig_seeds(seed):
 
 
 def fig_expand(typ, seedq, news):
-    """한 유형에서 질문이 넓혀진 예. news = [(질문, 달라진 점)]"""
-    rh, g = 14.5, 3; H_ = len(news) * rh + (len(news) - 1) * g
+    """한 유형에서 질문이 넓혀진 예. news = [(질문, 달라진 점)]. Word에서 질문이 두 줄로 넘어가도 잘리지 않게 칸을 넉넉히 둔다."""
+    rh, g = 21, 3; H_ = len(news) * rh + (len(news) - 1) * g
     f = Fig(W, H_); B, L_ = WHO['LLM'], WHO['연구자']
-    f.box(0, H_ / 2 - 20, 50, 40, fill=L_[0], line=L_[1], lw=1.0, adj=6000)
-    tag(f, 33.5, H_ / 2 - 22.6, '연구자')
-    f.text(2, H_ / 2 - 17, 46, 6.5, [L('대표 질문', 9.5, True, L_[2])]); f.text(2, H_ / 2 - 10.5, 46, 5, [L(typ, 8, False, GRAY)])
-    f.text(3, H_ / 2 - 4, 44, 22, [L(seedq, 8.5)], align='left', anchor='t', lh=12.5)
+    f.box(0, H_ / 2 - 23, 50, 46, fill=L_[0], line=L_[1], lw=1.0, adj=6000)
+    tag(f, 33.5, H_ / 2 - 25.6, '연구자')
+    f.text(2, H_ / 2 - 20, 46, 6.5, [L('대표 질문', 9.5, True, L_[2])]); f.text(2, H_ / 2 - 13.5, 46, 5.5, [L(typ, 8, False, GRAY)])
+    f.text(3, H_ / 2 - 6, 44, 27, [L(seedq, 8.5)], align='left', anchor='t', lh=13)
     f.box(56, H_ / 2 - 7, 17, 14, [L('LLM', 12, True, 'FFFFFF')], fill=B[1], line=B[1], adj=22000)
     f.arrow(50.5, H_ / 2, 55.5, H_ / 2, color=NAVY, lw=1.5)
     x = 80; w = W - x
     for i, (q, d) in enumerate(news):
         y = i * (rh + g)
-        f.box(x, y, w, rh, fill=B[0], line=B[1], lw=1.0, adj=7000)
-        f.text(x + 2.5, y + 0.6, w - 5, 7.4, [L(q, 8.5)], align='left')
-        f.text(x + 2.5, y + 7.8, w - 5, 6, [[('달라진 점  ', 7.5, True, B[2]), (d, 8, False, B[2])]], align='left')
+        f.box(x, y, w, rh, fill=B[0], line=B[1], lw=1.0, adj=6000)
+        f.text(x + 2.5, y + 1, w - 5, 12, [L(q, 8.5)], align='left', anchor='t', lh=13)
+        f.text(x + 2.5, y + 13.6, w - 5, 6.4, [[('달라진 점  ', 7.5, True, B[2]), (d, 8, False, B[2])]], align='left')
         f.path([(73.5, H_ / 2), (76.5, H_ / 2), (76.5, y + rh / 2), (x - 0.5, y + rh / 2)], color=NAVY, lw=1.0)
     return f.xml('질문이 넓혀진 예')
