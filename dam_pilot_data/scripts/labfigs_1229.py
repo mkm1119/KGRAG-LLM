@@ -428,3 +428,31 @@ def fig_review_cases(rows, n_all, n_keep):
     yb = hh + 2 + len(rows) * (rh + 2.5) + 1
     f.text(0, yb, W, 6, [[('LLM이 쓴 질문 %d개' % n_all, 10.5, True, NAVY), ('   →   ', 10.5, False, GRAY), ('남긴 질문 %d개' % n_keep, 10.5, True, GREEN)]])
     return f.xml('연구자 검토에서 한 판단')
+
+
+def fig_goldflow(q, cond, code, raw, ans):
+    """정답을 구하는 세 단계를 실제 문항 하나로 보임."""
+    ws = [34, 60, 74]; gp = 2; hh, rh, gy = 8.5, 23, 6
+    xs = [0, ws[0] + gp, ws[0] + ws[1] + 2 * gp]
+    rows = [('질문', '', 'LLM이 쓰고 연구자가 검토한 질문', [L(q, 9.5)], False),
+            ('① 계산 조건', '한 줄로 적음', '정답을 원자료의 어디에서 찾아 어떻게 계산할지를 한 줄로 적음', [L(cond, 10, True, NAVY)], True),
+            ('② 코드', 'LLM이 만듦', '계산 조건대로 계산하는 코드를 문항마다 만듦', [L(code, 9, False, INK)], True),
+            ('③ 정답', '코드를 돌림', '코드를 돌려 원자료에서 값을 찾고 계산함', [L(raw, 9, False, GRAY), L('→  ' + ans, 11, True, GREEN)], True)]
+    f = Fig(W, hh + 2 + len(rows) * rh + (len(rows) - 1) * gy)
+    for h, x, w in zip(('단계', '하는 일', '실제 문항의 예'), xs, ws):
+        f.box(x, 0, w, hh, [L(h, 10, True, 'FFFFFF')], fill=NAVY, line=NAVY, adj=12000, inset=0.3)
+    for r, (name, sub, what, ex, step) in enumerate(rows):
+        y = hh + 2 + r * (rh + gy)
+        col = '2E75B6' if step else '7F7F7F'
+        f.box(xs[0], y, ws[0], rh, [L(name, 11, True, 'FFFFFF')] + ([L(sub, 9, False, 'FFFFFF')] if sub else []), fill=col, line=col, adj=8000, lh=16, inset=0.2)
+        f.box(xs[1], y, ws[1], rh, fill='FFFFFF', line=col, lw=1.0, adj=6000)
+        f.text(xs[1] + 2, y + 1, ws[1] - 4, rh - 2, [L(what, 9.5)], align='left', lh=14.5)
+        last = r == len(rows) - 1
+        f.box(xs[2], y, ws[2], rh, fill='E2F0D9' if last else 'F2F2F2' if not step else 'DDEBF7', line='548235' if last else col, lw=1.25 if last else 1.0, adj=6000)
+        f.text(xs[2] + 2, y + 1, ws[2] - 4, rh - 2, ex, align='left', lh=15)
+        f.arrow(xs[1] - gp + 0.1, y + rh / 2, xs[1] - 0.1, y + rh / 2, color=NAVY, lw=1.0)
+        f.arrow(xs[2] - gp + 0.1, y + rh / 2, xs[2] - 0.1, y + rh / 2, color=NAVY, lw=1.0)
+        if not last:
+            f.arrow(xs[0] + ws[0] / 2, y + rh + 0.4, xs[0] + ws[0] / 2, y + rh + gy - 0.4, color=NAVY, lw=1.5)
+            f.arrow(xs[2] + ws[2] / 2, y + rh + 0.4, xs[2] + ws[2] / 2, y + rh + gy - 0.4, color=NAVY, lw=1.5)
+    return f.xml('정답을 구하는 세 단계')
