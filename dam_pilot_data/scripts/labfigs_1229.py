@@ -142,11 +142,9 @@ def fig_prompt(n_types, n_per, n_new_types, n_total):
     f.text(0, 0, 58, 6, [L('준 것', T + 0.5, True, NAVY)], align='left')
     given = [('범위', '묻는 사람: 댐 운영 담당자\n대상: 네 댐, 운영에 쓰이는 사실'), ('온톨로지', '개념 6개와 속성, 관계 6개\n참고용. 이 안에만 묶지 않음'), ('유형 %d개와 대표 질문' % n_types, '유형마다 대표 질문 1개\n연구자가 정한 것')]
     for i, (h, s_) in enumerate(given):
-        f.box(0, 7 + i * 18.6, 58, 16.6, [L(h, 9.5, True, L_[2])] + lines(s_, 8.5), fill=L_[0], line=L_[1], lw=1.0, align='left', lh=12.5, inset=1.6)
-    f.text(0, 63, 58, 6, [L('주지 않은 것', T + 0.5, True, GRAY)], align='left')
-    f.box(0, 70, 58, 17, [L('자료의 값과 기간', 9, True, GRAY), L('이 연구의 대화, 코드, 지식그래프', 9, True, GRAY), L('가진 자료에 맞춘 질문만 나오지 않게', 8, False, GRAY)], fill=G_[0], line=G_[1], lw=1.0, dash=True, align='left', lh=12.5, inset=1.6)
-    f.box(65, 22, 21, 18, [L('LLM', 14, True, 'FFFFFF')], fill=B[1], line=B[1], adj=22000)
-    f.arrow(58.6, 31, 64.4, 31, color=NAVY, lw=1.5); f.arrow(86.6, 31, 92.4, 31, color=NAVY, lw=1.5)
+        f.box(0, 7 + i * 27.5, 58, 25, [L(h, 10.5, True, L_[2])] + lines(s_, 9.5), fill=L_[0], line=L_[1], lw=1.0, align='left', lh=15, inset=2)
+    f.box(65, 25, 21, 18, [L('LLM', 14, True, 'FFFFFF')], fill=B[1], line=B[1], adj=22000)
+    f.arrow(58.6, 34, 64.4, 34, color=NAVY, lw=1.5); f.arrow(86.6, 34, 92.4, 34, color=NAVY, lw=1.5)
     x = 93; w = W - x
     f.text(x, 0, w, 6, [L('시킨 일', T + 0.5, True, NAVY)], align='left')
     f.box(x, 7, w, 53.8, fill=B[0], line=B[1], lw=1.0, adj=4000)
@@ -361,20 +359,20 @@ def fig_seeds(seed):
 
 def fig_expand(typ, seedq, news):
     """한 유형에서 질문이 넓혀진 예. news = [(질문, 달라진 점)]. Word에서 질문이 두 줄로 넘어가도 잘리지 않게 칸을 넉넉히 둔다."""
-    rh, g = 21, 3; H_ = len(news) * rh + (len(news) - 1) * g
+    rh, g = 25, 3; H_ = len(news) * rh + (len(news) - 1) * g
     f = Fig(W, H_); B, L_ = WHO['LLM'], WHO['연구자']
     f.box(0, H_ / 2 - 23, 50, 46, fill=L_[0], line=L_[1], lw=1.0, adj=6000)
     tag(f, 33.5, H_ / 2 - 25.6, '연구자')
-    f.text(2, H_ / 2 - 20, 46, 6.5, [L('대표 질문', 9.5, True, L_[2])]); f.text(2, H_ / 2 - 13.5, 46, 5.5, [L(typ, 8, False, GRAY)])
-    f.text(3, H_ / 2 - 6, 44, 27, [L(seedq, 8.5)], align='left', anchor='t', lh=13)
+    f.text(2, H_ / 2 - 20, 46, 6.5, [L('대표 질문', 11, True, L_[2])]); f.text(2, H_ / 2 - 13.5, 46, 5.5, [L(typ, 9, False, GRAY)])
+    f.text(3, H_ / 2 - 6, 44, 27, [L(seedq, 10)], align='left', anchor='t', lh=15.5)
     f.box(56, H_ / 2 - 7, 17, 14, [L('LLM', 12, True, 'FFFFFF')], fill=B[1], line=B[1], adj=22000)
     f.arrow(50.5, H_ / 2, 55.5, H_ / 2, color=NAVY, lw=1.5)
     x = 80; w = W - x
     for i, (q, d) in enumerate(news):
         y = i * (rh + g)
         f.box(x, y, w, rh, fill=B[0], line=B[1], lw=1.0, adj=6000)
-        f.text(x + 2.5, y + 1, w - 5, 12, [L(q, 8.5)], align='left', anchor='t', lh=13)
-        f.text(x + 2.5, y + 13.6, w - 5, 6.4, [[('달라진 점  ', 7.5, True, B[2]), (d, 8, False, B[2])]], align='left')
+        f.text(x + 2.5, y + 1.2, w - 5, 15, [L(q, 10)], align='left', anchor='t', lh=15.5)
+        f.text(x + 2.5, y + 16.8, w - 5, 7, [[('달라진 점  ', 9, True, B[2]), (d, 9.5, False, B[2])]], align='left')
         f.path([(73.5, H_ / 2), (76.5, H_ / 2), (76.5, y + rh / 2), (x - 0.5, y + rh / 2)], color=NAVY, lw=1.0)
     return f.xml('질문이 넓혀진 예')
 
@@ -407,26 +405,26 @@ def fig_review(n_all, cards, n_keep):
 
 def fig_review_cases(rows, n_all, n_keep):
     """연구자 검토에서 실제로 한 판단. rows = [(종류, 수, 기준, LLM이 쓴 질문, 판단, 결과 글, 결과 종류)]. 결과 종류: 버림/고침/남김"""
-    ws = [21, 57, 44, 44]; gp = 2; hh, rh = 8, 26
+    ws = [21, 55, 45, 45]; gp = 2; hh, rh = 8.5, 28
     xs = [sum(ws[:i]) + gp * i for i in range(4)]
     f = Fig(W, hh + 2 + len(rows) * (rh + 2.5) - 2.5 + 9)
-    for h, x, w in zip(('기준', 'LLM이 쓴 질문', '연구자의 판단', '결과'), xs, ws):
-        f.box(x, 0, w, hh, [L(h, 9, True, 'FFFFFF')], fill=NAVY, line=NAVY, adj=12000, inset=0.3)
+    for h, x, w in zip(('기준', 'LLM이 쓴 질문 (그중 한 예)', '연구자의 판단', '결과'), xs, ws):
+        f.box(x, 0, w, hh, [L(h, 10, True, 'FFFFFF')], fill=NAVY, line=NAVY, adj=12000, inset=0.3)
     COL = {'버림': ('C00000', 'FBE5E5'), '고침': ('BF9000', 'FFF2CC'), '남김': ('548235', 'E2F0D9')}
     for r, (kind, n, rule, q, judge, res, rk) in enumerate(rows):
         y = hh + 2 + r * (rh + 2.5); col, pale = COL[kind]
-        f.box(xs[0], y, ws[0], rh, [L(kind, 9.5, True, 'FFFFFF'), L(rule, 8, True, 'FFFFFF'), L('%d개' % n, 9, True, 'FFFFFF')], fill=col, line=col, adj=8000, lh=13.5, inset=0.2)
+        f.box(xs[0], y, ws[0], rh, [L(kind, 11, True, 'FFFFFF'), L(rule, 9.5, True, 'FFFFFF'), L('%d개' % n, 10.5, True, 'FFFFFF')], fill=col, line=col, adj=8000, lh=16, inset=0.2)
         f.box(xs[1], y, ws[1], rh, fill='FFFFFF', line='9DC3E6', lw=1.0, adj=6000)
-        f.text(xs[1] + 2, y + 1.5, ws[1] - 4, rh - 3, [L(q, 8.5)], align='left', anchor='t', lh=13)
+        f.text(xs[1] + 2, y + 1.5, ws[1] - 4, rh - 3, [[('예  ', 8.5, True, GRAY), (q, 9.5, False, INK)]], align='left', anchor='t', lh=14.5)
         f.box(xs[2], y, ws[2], rh, fill='FFFFFF', line=col, lw=1.0, adj=6000)
-        f.text(xs[2] + 2, y + 1.5, ws[2] - 4, rh - 3, [L(judge, 8.5)], align='left', anchor='t', lh=13)
+        f.text(xs[2] + 2, y + 1.5, ws[2] - 4, rh - 3, [L(judge, 9.5)], align='left', anchor='t', lh=14.5)
         f.box(xs[3], y, ws[3], rh, fill=pale, line=col, lw=1.0, adj=6000)
         if rk == '고침':
-            f.text(xs[3] + 2, y + 1.5, ws[3] - 4, rh - 3, [[(t, 8.5, b, GREEN if b else INK) for t, b in res]], align='left', anchor='t', lh=13)
+            f.text(xs[3] + 2, y + 1.5, ws[3] - 4, rh - 3, [[(t, 9.5, b, GREEN if b else INK) for t, b in res]], align='left', anchor='t', lh=14.5)
         else:
-            f.text(xs[3] + 2, y, ws[3] - 4, rh, [L(res, 10, True, col)])
+            f.text(xs[3] + 2, y, ws[3] - 4, rh, [L(res, 12, True, col)])
         for i in (1, 2, 3):
             f.arrow(xs[i] - gp + 0.1, y + rh / 2, xs[i] - 0.1, y + rh / 2, color=NAVY, lw=1.0)
     yb = hh + 2 + len(rows) * (rh + 2.5) + 1
-    f.text(0, yb, W, 6, [[('LLM이 쓴 질문 %d개' % n_all, 9, True, NAVY), ('   →   ', 9, False, GRAY), ('남긴 질문 %d개' % n_keep, 9, True, GREEN)]])
+    f.text(0, yb, W, 6, [[('LLM이 쓴 질문 %d개' % n_all, 10.5, True, NAVY), ('   →   ', 10.5, False, GRAY), ('남긴 질문 %d개' % n_keep, 10.5, True, GREEN)]])
     return f.xml('연구자 검토에서 한 판단')
