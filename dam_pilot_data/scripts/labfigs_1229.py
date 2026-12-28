@@ -481,3 +481,29 @@ def fig_goldmacro(rows, n):
     yb = hh + 2 + len(rows) * (rh + g)
     f.text(0, yb, W, 8, [[('⋮   ', 11, True, GRAY), ('%d문항 모두, 문항마다 계산 방법 한 줄과 코드 하나가 있다' % n, 9.5, True, NAVY)]])
     return f.xml('문항마다 계산 방법과 코드로 정답을 구함')
+
+
+def fig_goldall(rows, n):
+    """유형마다 실제 문항 하나씩: 질문 → 계산 방법 → 코드 → 원자료 → 정답. rows = [(유형, 질문, 계산 방법, 원자료, 정답)]"""
+    ws = [21, 39, 38, 13, 27, 22]; gp = 2.4; hh, rh, g = 13, 27, 3
+    xs = [sum(ws[:i]) + gp * i for i in range(6)]
+    f = Fig(W, hh + 2 + len(rows) * (rh + g) + 8)
+    B, C, R_ = WHO['LLM'], WHO['코드'], WHO['연구자']
+    heads = [('유형', ''), ('질문 %d개' % n, '유형마다 한 예'), ('계산 방법', '문항마다 한 줄'), ('코드', ''), ('원자료', '코드가 읽음'), ('정답', '')]
+    for (h, s_), x, w in zip(heads, xs, ws):
+        f.box(x, 0, w, hh, [L(h, 10, True, 'FFFFFF')] + ([L(s_, 8, False, 'FFFFFF')] if s_ else []), fill=NAVY, line=NAVY, adj=10000, inset=0.2, lh=14)
+    for r, (typ, q, cond, raw, ans) in enumerate(rows):
+        y = hh + 2 + r * (rh + g)
+        f.box(xs[0], y, ws[0], rh, [L(t, 9, True, NAVY) for t in typ.split('\n')], fill='DEEBF7', line='2E75B6', lw=1.0, adj=8000, lh=13.5, inset=0.3)
+        f.box(xs[1], y, ws[1], rh, fill='FFFFFF', line='7F7F7F', lw=1.0, adj=6000)
+        f.text(xs[1] + 1.6, y + 1, ws[1] - 3.2, rh - 2, [L(q, 9)], align='left', lh=13.5)
+        f.box(xs[2], y, ws[2], rh, fill=R_[0], line=R_[1], lw=1.0, adj=6000)
+        f.text(xs[2] + 1.6, y + 1, ws[2] - 3.2, rh - 2, [L(cond, 9, True, INK)], align='left', lh=13.5)
+        f.box(xs[3], y + 7, ws[3], rh - 14, [L('코드', 9.5, True, 'FFFFFF')], fill=B[1], line=B[1], adj=20000, inset=0.1)
+        f.box(xs[4], y, ws[4], rh, [L(t, 9, i == 0, INK) for i, t in enumerate(raw.split('\n'))], fill='F2F2F2', line='7F7F7F', lw=1.0, shape='rect', lh=13.5, inset=0.4)
+        f.box(xs[5], y, ws[5], rh, [L(t, 10, True, GREEN) for t in ans.split('\n')], fill=C[0], line=C[1], lw=1.25, adj=6000, lh=14.5, inset=0.3)
+        for i in (2, 3, 4, 5):
+            f.arrow(xs[i] - gp + 0.2, y + rh / 2, xs[i] - 0.2, y + rh / 2, color=NAVY, lw=1.25)
+    yb = hh + 2 + len(rows) * (rh + g)
+    f.text(0, yb, W, 7, [[('⋮   ', 11, True, GRAY), ('%d문항 모두, 문항마다 계산 방법 한 줄과 코드 하나가 있다' % n, 9.5, True, NAVY)]])
+    return f.xml('유형마다 본 정답 계산')
