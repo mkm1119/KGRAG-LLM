@@ -220,7 +220,7 @@ def _gray(out):
     darkp = re.compile(r'((?:<w:color w:val|w:color)=")([0-9A-Fa-f]{6})(")')
     lnp = re.compile(r'<a:ln\b[^>]*>.*?</a:ln>', re.S)
     def conv(s):
-        s = lnp.sub(lambda m: re.sub(r'<a:srgbClr val="([0-9A-Fa-f]{6})"', lambda k: '<a:srgbClr VAL="%s"' % g(k.group(1), True), m.group(0)), s)
+        s = lnp.sub(lambda m: re.sub(r'<a:srgbClr val="([0-9A-Fa-f]{6})"', lambda k: '<a:srgbClr VAL="%s"' % (k.group(1).upper() if len(set(k.group(1).upper()[i:i+2] for i in (0, 2, 4))) == 1 else '000000'), m.group(0)), s)
         s = fillp.sub(lambda m: m.group(1) + g(m.group(2)) + m.group(3), s)
         s = darkp.sub(lambda m: m.group(1) + g(m.group(2), True) + m.group(3), s)
         return s.replace('<a:srgbClr VAL="', '<a:srgbClr val="')
