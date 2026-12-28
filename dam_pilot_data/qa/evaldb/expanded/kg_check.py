@@ -28,7 +28,7 @@ for r in rd('relations'):
 DAM = {PROP[e]['damName']: e for e in CLS if CLS[e] == 'Dam'}
 DAMS = ['충주댐', '소양강댐', '횡성댐', '광동댐']
 HASP = lambda p: any(p in v for v in PROP.values())          # 이 속성이 지식그래프에 있는가
-HASR = lambda r: any(k[1] == r for k in REL)
+HASR = lambda r: any(k[1] == r and v for k, v in list(REL.items()))
 
 aprs = lambda dam: sorted(INV[(DAM[dam], 'concernsDam')], key=lambda a: PROP[a]['approvalTime'])
 ops = lambda dam: sorted(INV[(DAM[dam], 'performedOnDam')], key=lambda o: PROP[o]['operationTime'])
@@ -208,25 +208,76 @@ for i in range(1, 11):
 norm = lambda s: re.sub(r'[\s,]', '', s)
 
 
+MEAS = [k for k, (fn, _) in Q.items() if fn.__qualname__.startswith('meas.')]
+_ptr = []
+
+
+def pointer_ok():
+    """지식그래프가 가리키는 곳(파일, 열, 시각 읽는 법)으로 측정값을 읽어, 정답 계산에 쓴 값과 모두 같은지 본다.
+    측정 변수 24개 전부에 대해 같으면 참. 같은 값으로 같은 계산을 하면 정답도 같으므로, 이것으로 측정값 문항을 '저장소를 거쳐 답함'으로 본다."""
+    if _ptr:
+        return _ptr[0]
+    if not HASP('observationStore'):
+        _ptr.append(False); return False
+    import gzip, make_gold as MG
+    from datetime import datetime, timedelta
+    cache = {}; ok = True; n = 0
+    for h in [e for e in CLS if CLS[e] == 'HydrometeorologicalState']:
+        p = PROP[h]; code = p['stationCode']; col = re.search(r'값 (.+)$', p['observationColumn']).group(1)
+        got = {}
+        for f in p['observationStore'].split('; '):
+            if f not in cache:
+                cache[f] = list(csv.DictReader(gzip.open(os.path.join(N, f), 'rt', encoding='utf-8-sig')))
+            for r in cache[f]:
+                if r['DAM_CD'] == code and r[col] != '':
+                    x = r['SDATE_raw']; t = datetime(int(x[:4]), int(x[4:6]), int(x[6:8])) + timedelta(hours=int(x[8:10]))
+                    got.setdefault(t, float(r[col]))
+        ref = {t: float(v[p['variableType']]) for (c, t), v in MG.D.items() if c == code and v[p['variableType']] != ''}
+        ok = ok and got == ref and min(got).strftime('%Y-%m-%dT%H:%M') == p['observedFrom'] and max(got).strftime('%Y-%m-%dT%H:%M') == p['observedTo']
+        n += 1
+    print('  가리키는 저장소 확인: 측정 변수 %d개, %s' % (n, '모두 같음' if ok else '다른 것이 있음'))
+    _ptr.append(ok); return ok
+
+
+def loop_verdict(qid, v):
+    """환류 구조의 판정. 정확성(답이 정답과 같은가)과 완전성(없다면 무엇이 없는가: 스키마, 속성, 개체, 연결)."""
+    if v in (A, A3):
+        return '답함', ''
+    if v == '틀림':
+        return '답이 틀림', '정확성'
+    if v == X:
+        return '범위 밖', ''
+    if v == A2:
+        return '못 답함', '스키마'          # 필요한 속성이 온톨로지에 없고 글 속에 묻혀 있음
+    if v == B:
+        if qid in MEAS and pointer_ok():
+            return '저장소를 거쳐 답함', ''
+        return '못 답함', '스키마'          # 관측값의 시각·값, 조문 본문을 담을 개념·속성이 없음
+    if qid == 'E09-03':
+        return '못 답함', '속성'            # 승인 시각이라는 값이 없음(원자료에도 없음)
+    if qid == 'E09-10' and not HASR('revises'):
+        return '못 답함', '연결'            # 변경 승인이 원래 승인과 이어지지 않음
+    return '못 답함', '개체'                # 실제 운영행위(종료, 감소)라는 개체가 없음
+
+
 def main():
     gold = {x['번호']: x for x in json.load(open(os.path.join(HERE, 'gold_run1.json'), encoding='utf-8'))}
     assert set(gold) == set(Q), set(gold) ^ set(Q)
-    rows = []; cnt = collections.Counter()
+    rows = []; cnt = collections.Counter(); cnt2 = collections.Counter()
     for qid, g in gold.items():
         v, ans = Q[qid][0]()
         if v in (A, A2, A3):
             toks = [t for t in re.split(r'[,~] ?', ans) if t.strip()] if qid not in ('E05-04',) and v != A3 else [ans]
             if not all(norm(t.rstrip(' (')) in norm(g['정답']) for t in toks):
                 v = '틀림'
-        cnt[v] += 1
-        rows.append([qid, g['유형'], g['질문'], g['정답'][:120], v, ans[:160]])
+        lv, cause = loop_verdict(qid, v)
+        cnt[v] += 1; cnt2[(lv, cause)] += 1
+        rows.append([qid, g['유형'], g['질문'], g['정답'][:120], v, ans[:160], lv, cause])
     w = csv.writer(open(os.path.join(HERE, 'kg_check_%s.csv' % KG), 'w', newline='', encoding='utf-8-sig'))
-    w.writerow(['번호', '유형', '질문', '정답(원자료)', '판정', '지식그래프에서 뽑은 답 또는 이유']); w.writerows(rows)
-    print(KG, dict(cnt))
+    w.writerow(['번호', '유형', '질문', '정답(원자료)', '판정', '지식그래프에서 뽑은 답 또는 이유', '환류 판정', '없는 것']); w.writerows(rows)
+    print(KG, dict(cnt)); print(KG, {'%s%s' % (a, ' · ' + b if b else ''): n for (a, b), n in cnt2.items()})
     return rows
 
 
 if __name__ == '__main__':
-    for r in main():
-        if r[4] not in (B, X):
-            print(r[0], '|', r[4], '|', r[5][:90], '|| 정답:', r[3][:70])
+    main()
