@@ -258,4 +258,4 @@ def _gray(out):
                 data = open(d + '/b.png', 'rb').read()
             zo.writestr(it, data)
     shutil.move(tmp, out)
-_gray(OUT)
+# _gray(OUT)   # 색을 바꾸지 않고 원래 색으로 둔다 (2026-12-28)
