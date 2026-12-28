@@ -206,8 +206,8 @@ def _gray(out):
     HUE, SAT = 216 / 360, 0.62
     def g(h, dark=False):
         r, gg, bl = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
-        if r == gg == bl:
-            return h.upper()          # 검정, 회색, 흰색은 그대로
+        if r == gg == bl or h.upper() in ('D9EAF7', 'EEF5FA'):
+            return h.upper()          # 검정, 회색, 흰색과 표의 하늘색은 그대로
         v = (0.299 * r + 0.587 * gg + 0.114 * bl) / 255
         if dark:                      # 선과 글자: 짙게
             li = 0.20 + 0.25 * v
@@ -219,7 +219,7 @@ def _gray(out):
     fillp = re.compile(r'((?:<a:srgbClr val|w:fill)=")([0-9A-F]{6})(")')
     darkp = re.compile(r'((?:<w:color w:val|w:color)=")([0-9A-Fa-f]{6})(")')
     lnp = re.compile(r'<a:ln\b[^>]*>.*?</a:ln>', re.S)
-    SKY = 'BDE0F5'
+    SKY = 'D9EAF7'                # 처음 문서의 표 제목 칸에 쓴 하늘색
     def lum(h):
         return (0.299 * int(h[0:2], 16) + 0.587 * int(h[2:4], 16) + 0.114 * int(h[4:6], 16)) / 255
     def isgray(h):
