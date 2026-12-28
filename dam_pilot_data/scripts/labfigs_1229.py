@@ -121,7 +121,7 @@ def fig_pipeline(n_seed, n_q, n_keep, n_fix, n_ver):
     f = Fig(W, 52); n = 5; gap = 4.5; bw = (W - (n - 1) * gap) / n
     st = [('연구자', '① 대표 질문', '유형을 나누고\n유형마다 하나씩\n정함', '대표 질문 %d개' % n_seed),
           ('LLM', '② 질문 확장', '대표 질문과\n다른 것을 묻는\n새 질문을 씀', '질문 %d개' % n_q),
-          ('연구자', '③ 검토', '유형별로 읽고\n남길 질문을\n정함', '%d개 남김' % n_keep),
+          ('연구자', '③ 검토', '남길 것을 정하고\n기준에 따라\n고침', '%d개 남김' % n_keep),
           ('코드', '④ 정답 계산', '질문마다 정한\n계산 조건대로\n원자료에서 계산', '정답 %d개' % n_keep),
           ('연구자', '⑤ 확인', '계산의 약속을 확인\n표본을 다른 코드로\n다시 계산', '%d문항 모두 일치' % n_ver)]
     for i, (who, name, body, out) in enumerate(st):
@@ -377,3 +377,29 @@ def fig_expand(typ, seedq, news):
         f.text(x + 2.5, y + 13.6, w - 5, 6.4, [[('달라진 점  ', 7.5, True, B[2]), (d, 8, False, B[2])]], align='left')
         f.path([(73.5, H_ / 2), (76.5, H_ / 2), (76.5, y + rh / 2), (x - 0.5, y + rh / 2)], color=NAVY, lw=1.0)
     return f.xml('질문이 넓혀진 예')
+
+
+def fig_review(n_all, cards, n_keep):
+    """연구자 검토에서 한 일. cards = [(종류, 수, 기준, 예, 남기나)]"""
+    ch, g = 19, 3; H_ = len(cards) * ch + (len(cards) - 1) * g
+    f = Fig(W, H_); B = WHO['LLM']; R_ = WHO['연구자']
+    f.box(0, H_ / 2 - 12, 27, 24, [L('LLM이 쓴', 8.5, False, B[2]), L('질문', 8.5, False, B[2]), L('%d개' % n_all, 12, True, B[2])], fill=B[0], line=B[1], lw=1.0, lh=14)
+    x = 36; w = 100; keep_y = []
+    for i, (kind, n, rule, ex, keep) in enumerate(cards):
+        y = i * (ch + g)
+        col = '548235' if keep else 'C00000'
+        if kind.startswith('고침'):
+            col = 'BF9000'
+        f.box(x, y, w, ch, fill='FFFFFF', line=col, lw=1.0, adj=6000)
+        f.box(x, y, 21, ch, [L(kind, 9, True, 'FFFFFF'), L('%d개' % n, 10.5, True, 'FFFFFF')], fill=col, line=col, adj=9000, lh=14, inset=0.2)
+        f.text(x + 23, y + 0.8, w - 25, 7.6, [L(rule, 8.5, True, INK)], align='left')
+        f.text(x + 23, y + 9.6, w - 25, 8, [[('예  ', 7.5, True, GRAY), (ex, 8, False, GRAY)]], align='left')
+        f.path([(27.5, H_ / 2), (31.5, H_ / 2), (31.5, y + ch / 2), (x - 0.5, y + ch / 2)], color=NAVY, lw=1.0)
+        if keep:
+            keep_y.append(y + ch / 2)
+    xr = 145
+    for yy in keep_y:
+        f.path([(x + w + 0.5, yy), (140, yy), (140, H_ / 2), (xr - 0.5, H_ / 2)], color='548235', lw=1.25)
+    f.box(xr, H_ / 2 - 12, 27, 24, [L('남긴 질문', 8.5, False, GREEN), L('%d개' % n_keep, 12, True, GREEN)], fill='E2F0D9', line='548235', lw=1.25, lh=15)
+    tag(f, xr + 11, H_ / 2 - 14.6, '연구자')
+    return f.xml('연구자 검토')
