@@ -216,14 +216,32 @@ def _gray(out):
                 return 'FFFFFF'       # 옅은 채움은 흰 배경으로
             li = 0.22 + 0.25 * v
         return '%02X%02X%02X' % tuple(round(c * 255) for c in colorsys.hls_to_rgb(HUE, li, SAT))
-    fillp = re.compile(r'((?:<a:srgbClr val|w:fill)=")([0-9A-Fa-f]{6})(")')
+    fillp = re.compile(r'((?:<a:srgbClr val|w:fill)=")([0-9A-F]{6})(")')
     darkp = re.compile(r'((?:<w:color w:val|w:color)=")([0-9A-Fa-f]{6})(")')
     lnp = re.compile(r'<a:ln\b[^>]*>.*?</a:ln>', re.S)
+    SKY = 'BDE0F5'
+    def lum(h):
+        return (0.299 * int(h[0:2], 16) + 0.587 * int(h[2:4], 16) + 0.114 * int(h[4:6], 16)) / 255
+    def isgray(h):
+        return h[0:2].upper() == h[2:4].upper() == h[4:6].upper()
+    def shape(m):
+        x = m.group(0)
+        sp = re.search(r'<wps:spPr.*?</wps:spPr>', x, re.S)
+        if not sp:
+            return x
+        body = re.sub(r'<a:ln\b.*?</a:ln>', '', sp.group(0), flags=re.S)
+        f = re.search(r'<a:solidFill><a:srgbClr val="([0-9A-Fa-f]{6})"', body)
+        if f and not isgray(f.group(1)) and lum(f.group(1)) <= 0.62:      # 짙은 채움 → 하늘색 채움에 검은 글자
+            nsp = sp.group(0).replace(f.group(0), '<a:solidFill><a:srgbClr val="%s"' % SKY.lower(), 1)
+            x = x.replace(sp.group(0), nsp, 1)
+            x = re.sub(r'(<w:color w:val=")(?:FFFFFF|ffffff)(")', r'\g<1>000000\2', x)
+        return x
     def conv(s):
+        s = re.sub(r'<wps:wsp\b.*?</wps:wsp>', shape, s, flags=re.S)
         s = lnp.sub(lambda m: re.sub(r'<a:srgbClr val="([0-9A-Fa-f]{6})"', lambda k: '<a:srgbClr VAL="%s"' % (k.group(1).upper() if len(set(k.group(1).upper()[i:i+2] for i in (0, 2, 4))) == 1 else '000000'), m.group(0)), s)
         s = fillp.sub(lambda m: m.group(1) + g(m.group(2)) + m.group(3), s)
         s = darkp.sub(lambda m: m.group(1) + g(m.group(2), True) + m.group(3), s)
-        return s.replace('<a:srgbClr VAL="', '<a:srgbClr val="')
+        return s.replace('<a:srgbClr VAL="', '<a:srgbClr val="').replace('val="%s"' % SKY.lower(), 'val="%s"' % SKY)
     tmp = out + '.tmp'
     zi = zipfile.ZipFile(out)
     with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zo:
