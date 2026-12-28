@@ -403,3 +403,30 @@ def fig_review(n_all, cards, n_keep):
     f.box(xr, H_ / 2 - 12, 27, 24, [L('남긴 질문', 8.5, False, GREEN), L('%d개' % n_keep, 12, True, GREEN)], fill='E2F0D9', line='548235', lw=1.25, lh=15)
     tag(f, xr + 11, H_ / 2 - 14.6, '연구자')
     return f.xml('연구자 검토')
+
+
+def fig_review_cases(rows, n_all, n_keep):
+    """연구자 검토에서 실제로 한 판단. rows = [(종류, 수, 기준, LLM이 쓴 질문, 판단, 결과 글, 결과 종류)]. 결과 종류: 버림/고침/남김"""
+    ws = [21, 57, 44, 44]; gp = 2; hh, rh = 8, 26
+    xs = [sum(ws[:i]) + gp * i for i in range(4)]
+    f = Fig(W, hh + 2 + len(rows) * (rh + 2.5) - 2.5 + 9)
+    for h, x, w in zip(('기준', 'LLM이 쓴 질문', '연구자의 판단', '결과'), xs, ws):
+        f.box(x, 0, w, hh, [L(h, 9, True, 'FFFFFF')], fill=NAVY, line=NAVY, adj=12000, inset=0.3)
+    COL = {'버림': ('C00000', 'FBE5E5'), '고침': ('BF9000', 'FFF2CC'), '남김': ('548235', 'E2F0D9')}
+    for r, (kind, n, rule, q, judge, res, rk) in enumerate(rows):
+        y = hh + 2 + r * (rh + 2.5); col, pale = COL[kind]
+        f.box(xs[0], y, ws[0], rh, [L(kind, 9.5, True, 'FFFFFF'), L(rule, 8, True, 'FFFFFF'), L('%d개' % n, 9, True, 'FFFFFF')], fill=col, line=col, adj=8000, lh=13.5, inset=0.2)
+        f.box(xs[1], y, ws[1], rh, fill='FFFFFF', line='9DC3E6', lw=1.0, adj=6000)
+        f.text(xs[1] + 2, y + 1.5, ws[1] - 4, rh - 3, [L(q, 8.5)], align='left', anchor='t', lh=13)
+        f.box(xs[2], y, ws[2], rh, fill='FFFFFF', line=col, lw=1.0, adj=6000)
+        f.text(xs[2] + 2, y + 1.5, ws[2] - 4, rh - 3, [L(judge, 8.5)], align='left', anchor='t', lh=13)
+        f.box(xs[3], y, ws[3], rh, fill=pale, line=col, lw=1.0, adj=6000)
+        if rk == '고침':
+            f.text(xs[3] + 2, y + 1.5, ws[3] - 4, rh - 3, [[(t, 8.5, b, GREEN if b else INK) for t, b in res]], align='left', anchor='t', lh=13)
+        else:
+            f.text(xs[3] + 2, y, ws[3] - 4, rh, [L(res, 10, True, col)])
+        for i in (1, 2, 3):
+            f.arrow(xs[i] - gp + 0.1, y + rh / 2, xs[i] - 0.1, y + rh / 2, color=NAVY, lw=1.0)
+    yb = hh + 2 + len(rows) * (rh + 2.5) + 1
+    f.text(0, yb, W, 6, [[('LLM이 쓴 질문 %d개' % n_all, 9, True, NAVY), ('   →   ', 9, False, GRAY), ('남긴 질문 %d개' % n_keep, 9, True, GREEN)]])
+    return f.xml('연구자 검토에서 한 판단')
