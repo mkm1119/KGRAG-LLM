@@ -315,7 +315,7 @@ def main(src, tjson, dst, mode='review'):
     used = set(' ?…·“”')
     for v in tr.values():
         for e in v:
-            used |= set(e.get('lead', '')) | set(e['ko'])
+            used |= set(e.get('lead', '')) | set(e.get('ko', ''))
     used |= set('해석메모쪽원문문단 ()0123456789/p.-')
     new = {}
     nxt = [size]
@@ -373,6 +373,8 @@ def main(src, tjson, dst, mode='review'):
         WT = W + TRANS_W + MEMO_W
         entries = tr.get(str(pi), [])
         num = 0
+        cont = [e for e in entries if e.get('cont')]      # 앞 쪽 메모의 문장이 이 쪽으로 넘어온 부분: 같은 색으로 칠하기만 함
+        entries = [e for e in entries if not e.get('cont')]
         for e in entries:
             if e.get('anchors'):
                 num += 1; e['_n'] = num
@@ -475,6 +477,11 @@ def main(src, tjson, dst, mode='review'):
                 c.append(b'BT /FKR %.2f Tf %s rg %.2f %.2f Td %s ET' % (s, col, X1 + dx, y, tj(line)))
             y -= 3.5 + GAP if kind == 'k' else 1.5 if kind == 'l' else 3
         hl = []                                # 원문 아래에 깔 형광펜(글자보다 먼저 그림)
+        for e in cont:
+            tint = tuple(1 - TINT * (1 - v) for v in COLORS[(e['cont'] - 1) % len(COLORS)])
+            for a in e['anchors']:
+                bx0, by0, bx1, by1 = map(float, a[4:].split(','))
+                hl.append(b'%.3f %.3f %.3f rg ' % tint + b'%.2f %.2f %.2f %.2f re f' % (bx0, by0, bx1 - bx0, by1 - by0))
         for e in entries:                      # 원문 쪽에 같은 번호 표시
             if not e.get('_n'):
                 continue
