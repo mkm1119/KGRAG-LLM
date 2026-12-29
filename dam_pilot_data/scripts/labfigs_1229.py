@@ -507,3 +507,16 @@ def fig_goldall(rows, n):
     yb = hh + 2 + len(rows) * (rh + g)
     f.text(0, yb, W, 7, [[('⋮   ', 11, True, GRAY), ('%d문항 모두, 문항마다 계산 방법 한 줄과 코드 하나가 있다' % n, 9.5, True, NAVY)]])
     return f.xml('유형마다 본 정답 계산')
+
+
+def fig_newtypes(rows):
+    """LLM이 제안한 새 유형과 질문의 예. rows = [(번호, 유형, 설명, 질문)]"""
+    ch, g = 17.5, 3; B = WHO['LLM']
+    f = Fig(W, len(rows) * ch + (len(rows) - 1) * g)
+    for i, (no, typ, desc, q) in enumerate(rows):
+        y = i * (ch + g)
+        f.box(0, y, W, ch, fill='FFFFFF', line=B[1], lw=1.0, adj=7000)
+        f.box(0, y, 12, ch, [L(no, 11, True, 'FFFFFF')], fill=B[1], line=B[1], adj=14000, inset=0.1)
+        f.text(14, y + 0.8, W - 16, 6, [[(typ, 10, True, B[2]), ('    ' + desc, 8.5, False, GRAY)]], align='left')
+        f.text(14, y + 6.8, W - 16, ch - 7.6, [[('예  ', 9, True, B[2]), (q, 9.5, False, INK)]], align='left', anchor='t', lh=13)
+    return f.xml('LLM이 제안한 새 유형')
